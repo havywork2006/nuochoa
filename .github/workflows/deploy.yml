@@ -1,0 +1,45 @@
+# Tự động đưa website lên VPS mỗi khi push vào nhánh main.
+# CHỈ chạy sau khi bạn tạo 4 secret trong GitHub: Settings > Secrets and variables > Actions
+#   DEPLOY_HOST  : IP hoặc tên miền của VPS
+#   DEPLOY_USER  : tài khoản SSH (không dùng root nếu có thể)
+#   DEPLOY_PATH  : thư mục web, ví dụ /var/www/stamv/
+#   DEPLOY_KEY   : private key SSH dành riêng cho việc deploy
+# Hướng dẫn chi tiết: docs/DEPLOY.md
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiểm tra liên kết nội bộ không bị hỏng
+        run: |
+          missing=0
+          for f in index.html pages/*.html; do
+            dir=$(dirname "$f")
+            for ref in $(grep -oE '(href|src)="[^"#:?]+' "$f" | sed -E 's/^(href|src)="//' | grep -vE '^(https?|mailto|tel|data)'); do
+              if [ ! -e "$dir/$ref" ]; then echo "THIẾU: $f -> $ref"; missing=1; fi
+            done
+          done
+          exit $missing
+
+      - name: Upload bằng rsync qua SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/id_deploy
+          echo "$DEPLOY_KEY" > ~/.ssh/id_deploy
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete \
+            --exclude '.git' --exclude '.github' --exclude 'docs' --exclude 'tests' \
+            --exclude 'scripts' --exclude 'deploy' --exclude 'README.md' \
+            -e "ssh -i ~/.ssh/id_deploy" ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
