@@ -1,9 +1,11 @@
 # Tự động đưa website lên VPS mỗi khi push vào nhánh main.
-# CHỈ chạy sau khi bạn tạo 4 secret trong GitHub: Settings > Secrets and variables > Actions
-#   DEPLOY_HOST  : IP hoặc tên miền của VPS
-#   DEPLOY_USER  : tài khoản SSH (không dùng root nếu có thể)
-#   DEPLOY_PATH  : thư mục web, ví dụ /var/www/stamv/
-#   DEPLOY_KEY   : private key SSH dành riêng cho việc deploy
+# CHỈ chạy sau khi bạn tạo 6 secret trong GitHub: Settings > Secrets and variables > Actions
+#   DEPLOY_HOST        : IP hoặc tên miền của VPS
+#   DEPLOY_PORT        : cổng SSH (bỏ trống = 22)
+#   DEPLOY_USER        : tài khoản SSH (không dùng root nếu có thể)
+#   DEPLOY_PATH        : thư mục web, ví dụ /var/www/stamv/ (server dùng rrsync thì ghi /)
+#   DEPLOY_KEY         : private key SSH dành riêng cho việc deploy
+#   DEPLOY_KNOWN_HOSTS : dòng host key của VPS (ghim host key, không tin mù bằng ssh-keyscan)
 # Hướng dẫn chi tiết: docs/DEPLOY.md
 name: Deploy to VPS
 
@@ -11,6 +13,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -33,13 +42,18 @@ jobs:
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
-          install -m 600 -D /dev/null ~/.ssh/id_deploy
-          echo "$DEPLOY_KEY" > ~/.ssh/id_deploy
-          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
-          rsync -az --delete \
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rltz --delete --chmod=D2755,F644 \
             --exclude '.git' --exclude '.github' --exclude 'docs' --exclude 'tests' \
-            --exclude 'scripts' --exclude 'deploy' --exclude 'README.md' \
-            -e "ssh -i ~/.ssh/id_deploy" ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+            --exclude 'scripts' --exclude 'deploy' --exclude 'README.md' --exclude 'CONTRIBUTING.md' \
+            --exclude '.editorconfig' --exclude '.gitattributes' --exclude '.gitignore' \
+            -e "ssh -i $HOME/.ssh/id_deploy -p ${DEPLOY_PORT:-22} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
