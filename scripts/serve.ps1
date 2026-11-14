@@ -25,23 +25,29 @@ Write-Host "STAMV dev server: http://localhost:$Port/  (Ctrl+C de dung)"
 try {
   while ($listener.IsListening) {
     $ctx = $listener.GetContext()
-    $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
-    if ($rel -eq '') { $rel = 'index.html' }
-    $file = [IO.Path]::GetFullPath((Join-Path $root $rel))
+    # Mỗi request có try/catch riêng: trình duyệt hủy giữa chừng không làm sập cả server
+    try {
+      $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
+      if ($rel -eq '') { $rel = 'index.html' }
+      $file = [IO.Path]::GetFullPath((Join-Path $root $rel))
 
-    # Chặn path traversal: file phải nằm trong thư mục dự án
-    if (-not $file.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $file -PathType Leaf)) {
-      $ctx.Response.StatusCode = 404
-      $bytes = [Text.Encoding]::UTF8.GetBytes('404 Not Found')
-    } else {
-      $ext = [IO.Path]::GetExtension($file).ToLower()
-      $ctx.Response.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' }
-      $bytes = [IO.File]::ReadAllBytes($file)
+      # Chặn path traversal: file phải nằm trong thư mục dự án
+      if (-not $file.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        $ctx.Response.StatusCode = 404
+        $bytes = [Text.Encoding]::UTF8.GetBytes('404 Not Found')
+      } else {
+        $ext = [IO.Path]::GetExtension($file).ToLower()
+        $ctx.Response.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' }
+        $bytes = [IO.File]::ReadAllBytes($file)
+      }
+      $ctx.Response.ContentLength64 = $bytes.Length
+      $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+      $ctx.Response.Close()
+      Write-Host ("{0} {1}" -f $ctx.Response.StatusCode, $ctx.Request.Url.AbsolutePath)
+    } catch {
+      Write-Host ("LOI request: " + $_.Exception.Message)
+      try { $ctx.Response.Abort() } catch {}
     }
-    $ctx.Response.ContentLength64 = $bytes.Length
-    $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
-    $ctx.Response.Close()
-    Write-Host ("{0} {1}" -f $ctx.Response.StatusCode, $ctx.Request.Url.AbsolutePath)
   }
 } finally {
   $listener.Stop()
