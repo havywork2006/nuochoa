@@ -55,6 +55,8 @@ Hoặc dùng tiện ích **Live Server** của VS Code, hoặc `python -m http.s
 
 ## Cấu trúc thư mục
 
+> Muốn đọc code nhanh? Xem [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (thứ tự đọc, bản đồ trang → JS, luồng dữ liệu) và [CONTRIBUTING.md](CONTRIBUTING.md) (Git flow, quy ước).
+
 ```
 stamv-perfume/
 ├── index.html
@@ -65,7 +67,9 @@ stamv-perfume/
 │   │                 product-detail, calculator, validation, contact
 │   ├── data/         products.json (100 bản ghi)
 │   └── images/       logo, ảnh sản phẩm (tên không dấu, chữ thường)
-├── docs/             PROPOSAL, TESTCASES, AI_USAGE, DEPLOY, REPORT_OUTLINE, wireframes/
+├── docs/             ARCHITECTURE, PROPOSAL, TESTCASES, AI_USAGE, DEPLOY, REPORT_OUTLINE, wireframes/
+├── CONTRIBUTING.md   quy ước Git và mã nguồn
+├── .editorconfig
 ├── tests/            unit.html, smoke.html
 ├── deploy/nginx.conf
 ├── scripts/serve.ps1
