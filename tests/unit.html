@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unit tests | STAMV Perfume</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      .pass { color: #1f7a4d; }
+      .fail { color: #c0182b; font-weight: 700; }
+      #summary { font-size: 1.2rem; margin-bottom: 1rem; }
+    </style>
+  </head>
+  <body data-root="../">
+    <h1>Kiểm thử đơn vị (mở qua máy chủ web: /tests/unit.html)</h1>
+    <p id="summary">Đang chạy...</p>
+    <ul id="results"></ul>
+
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/core.js"></script>
+    <script src="../assets/js/calculator.js"></script>
+    <script src="../assets/js/validation.js"></script>
+    <script>
+      (function () {
+        var passed = 0;
+        var failed = 0;
+
+        function check(name, actual, expected) {
+          var ok = JSON.stringify(actual) === JSON.stringify(expected);
+          ok ? passed++ : failed++;
+          var li = document.createElement("li");
+          li.className = ok ? "pass" : "fail";
+          li.textContent = (ok ? "PASS " : "FAIL ") + name + (ok ? "" : " -> nhận " + JSON.stringify(actual) + ", mong đợi " + JSON.stringify(expected));
+          document.getElementById("results").appendChild(li);
+        }
+
+        var S = window.Stamv;
+        var calc = S.calc;
+        function pick(r) { return r.ok ? [r.unit, r.subtotal, r.discount, r.shipping, r.total] : [r.field]; }
+
+        /* --- Công cụ tính giá (TC01-TC15) --- */
+        check("TC01 100ml x1, không mã", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 1, coupon: "" })), [3400000, 3400000, 0, 30000, 3430000]);
+        check("TC02 50ml x1 (60% giá)", pick(calc.compute({ basePrice: 3400000, size: 50, qty: 1, coupon: "" })), [2040000, 2040000, 0, 30000, 2070000]);
+        check("TC03 x2 trên 5 triệu: miễn phí ship", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 2, coupon: "" })), [3400000, 6800000, 0, 0, 6800000]);
+        check("TC04 x2 + STAMV10", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 2, coupon: "STAMV10" })), [3400000, 6800000, 680000, 0, 6120000]);
+        check("TC05 biên đúng 5.000.000 -> miễn phí ship", pick(calc.compute({ basePrice: 2500000, size: 100, qty: 2, coupon: "" })), [2500000, 5000000, 0, 0, 5000000]);
+        check("TC06 WELCOME5 làm tụt dưới ngưỡng -> có phí ship", pick(calc.compute({ basePrice: 2500000, size: 100, qty: 2, coupon: "WELCOME5" })), [2500000, 5000000, 250000, 30000, 4780000]);
+        check("TC07 số lượng 0 bị từ chối", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 0, coupon: "" })), ["qty"]);
+        check("TC08 số lượng 21 bị từ chối", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 21, coupon: "" })), ["qty"]);
+        check("TC09 số lượng thập phân 1.5 bị từ chối", pick(calc.compute({ basePrice: 3400000, size: 100, qty: "1.5", coupon: "" })), ["qty"]);
+        check("TC10 số lượng rỗng bị từ chối", pick(calc.compute({ basePrice: 3400000, size: 100, qty: "", coupon: "" })), ["qty"]);
+        check("TC11 số lượng chữ (NaN) bị từ chối", pick(calc.compute({ basePrice: 3400000, size: 100, qty: "abc", coupon: "" })), ["qty"]);
+        check("TC12 mã giảm giá sai bị từ chối", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 1, coupon: "abc" })), ["coupon"]);
+        check("TC13 mã chữ thường + khoảng trắng vẫn hợp lệ", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 1, coupon: " stamv10 " })), [3400000, 3400000, 340000, 30000, 3090000]);
+        check("TC14 dung tích 70ml không hợp lệ", pick(calc.compute({ basePrice: 3400000, size: 70, qty: 1, coupon: "" })), ["size"]);
+        check("TC15 chưa chọn sản phẩm (giá 0)", pick(calc.compute({ basePrice: 0, size: 100, qty: 1, coupon: "" })), ["product"]);
+
+        /* --- Validator biểu mẫu (TC16-TC27) --- */
+        var r = S.validation.rules;
+        var run = S.validation.validateValue;
+        check("TC16 required: rỗng -> lỗi", run("   ", [r.required("L")]), "L");
+        check("TC17 required: có giá trị -> hợp lệ", run("An", [r.required("L")]), "");
+        check("TC18 email hợp lệ", run("ten@gmail.com", [r.email("L")]), "");
+        check("TC19 email thiếu @", run("tengmail.com", [r.email("L")]), "L");
+        check("TC20 SĐT 0912345678 hợp lệ", run("0912345678", [r.phoneVN("L")]), "");
+        check("TC21 SĐT +84912345678 hợp lệ", run("+84 912 345 678", [r.phoneVN("L")]), "");
+        check("TC22 SĐT đầu 01 không hợp lệ", run("0123456789", [r.phoneVN("L")]), "L");
+        check("TC23 SĐT thiếu số", run("091234567", [r.phoneVN("L")]), "L");
+        check("TC24 minLength 10 với 'ngắn'", run("ngắn", [r.minLength(10, "L")]), "L");
+        check("TC25 maxLength 5 với 'sáu ký'", run("sáu ký", [r.maxLength(5, "L")]), "L");
+        check("TC26 checkbox chưa tick", run(false, [r.checked("L")]), "L");
+        check("TC27 luật đầu tiên lỗi thì dừng", run("", [r.required("A"), r.minLength(3, "B")]), "A");
+
+        /* --- Tiện ích --- */
+        check("TC28 formatVND(3400000)", S.formatVND(3400000), "3.400.000đ");
+        check("TC29 formatVND(0)", S.formatVND(0), "0đ");
+        check("TC30 priceForSize 50ml làm tròn nghìn", S.priceForSize(2999000, 50), 1799000);
+        check("TC31 normalizeText bỏ dấu + đ", S.normalizeText("  Đào Hương  "), "dao huong");
+
+        document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
+        document.getElementById("summary").className = failed ? "fail" : "pass";
+      })();
+    </script>
+  </body>
+</html>
