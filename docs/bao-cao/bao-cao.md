@@ -12,7 +12,7 @@ lang: vi-VN
 
 **Repository:** https://github.com/havywork2006/nuochoa
 
-**Website demo:** TODO – dán URL sau khi triển khai lên server
+**Website demo:** https://nuochoa.zafago.com
 
 > **Lưu ý khi hoàn thiện:** các mục đánh dấu `TODO` là thông tin chỉ nhóm mới có (tên thành viên, URL, số commit, kết quả kiểm tra thủ công). Nhóm cần điền bằng số liệu thật và đọc lại toàn bộ nội dung để chỉnh theo thực tế của nhóm trước khi nộp.
 
@@ -318,7 +318,7 @@ Website là file tĩnh nên chỉ cần máy chủ web. Nhóm triển khai trên
 - Việc đưa code lên có thể làm thủ công bằng `scp`/`rsync` hoặc tự động bằng GitHub Actions (`.github/workflows/deploy.yml`) mỗi lần đẩy code lên nhánh `main`. Quy trình xác thực dùng khóa SSH riêng dành cho việc triển khai, khóa bí mật được lưu trong GitHub Secrets và không nằm trong mã nguồn.
 - Quy trình chi tiết ở `docs/DEPLOY.md`. Đường dẫn tài nguyên dùng chữ thường và tương đối nên không lỗi chữ hoa, chữ thường trên Linux.
 
-URL website: TODO.
+URL website: https://nuochoa.zafago.com (máy chủ do người quản lý Zafago cung cấp; trang có `noindex` nên không xuất hiện trên Google, nhưng giảng viên vẫn mở bình thường).
 
 # Ý tưởng và cơ hội phát triển
 
