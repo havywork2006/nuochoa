@@ -1,11 +1,11 @@
-# Hệ điều hành / trình soạn thảo
+# Há»‡ Ä‘iá»u hÃ nh / trÃ¬nh soáº¡n tháº£o
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
 
-# File tạm và bí mật (không bao giờ commit)
+# File táº¡m vÃ  bÃ­ máº­t (khÃ´ng bao giá» commit)
 *.log
 *.tmp
 *.bak
@@ -15,9 +15,9 @@ desktop.ini
 *.key
 id_rsa*
 
-# Video nền dung lượng lớn (nếu dùng, nén lại hoặc dùng Git LFS)
+# Video ná»n dung lÆ°á»£ng lá»›n (náº¿u dÃ¹ng, nÃ©n láº¡i hoáº·c dÃ¹ng Git LFS)
 *.mp4
 *.mov
 
-# T?p kh�a t?m c?a Microsoft Office
+# Tệp khóa tạm của Microsoft Office
 ~$*
