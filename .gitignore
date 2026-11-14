@@ -18,3 +18,6 @@ id_rsa*
 # Video nền dung lượng lớn (nếu dùng, nén lại hoặc dùng Git LFS)
 *.mp4
 *.mov
+
+# T?p kh�a t?m c?a Microsoft Office
+~$*
