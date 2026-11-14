@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chi tiết sản phẩm | STAMV Perfume</title>
+    <meta name="description" content="Thông tin chi tiết nước hoa: giá theo dung tích, thông số, vận chuyển và đổi trả (dữ liệu mô phỏng)." />
+    <link rel="icon" href="../assets/images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+  <body data-root="../">
+    <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+    <div class="top-bar" role="note">
+      <span>Miễn phí vận chuyển từ 5.000.000đ</span>
+      <span>Ưu đãi mô phỏng mỗi ngày</span>
+      <span>Website học tập - dữ liệu giả lập</span>
+    </div>
+
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg container" aria-label="Điều hướng chính">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/images/logo.jpg" alt="STAMV Perfume - về trang chủ" width="82" height="46" />
+        </a>
+
+        <div class="header-actions order-lg-3">
+          <button type="button" class="icon-btn js-open-cart" aria-label="Mở giỏ hàng">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span class="cart-count">0</span>
+          </button>
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-toggle="collapse"
+            data-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Mở menu"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+            <li class="nav-item"><a class="nav-link" href="calculator.html">Tính giá</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="faq.html">Câu hỏi thường gặp</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Đường dẫn">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="../index.html">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="products.html">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="breadcrumbName">Chi tiết</li>
+          </ol>
+        </nav>
+      </div>
+
+      <section class="section" aria-label="Thông tin sản phẩm">
+        <div class="container">
+          <div id="detailState" aria-live="polite"></div>
+
+          <div id="detailContent" hidden>
+            <div class="row">
+              <div class="col-md-5 mb-4">
+                <div class="detail-media">
+                  <img id="detailImage" src="" alt="" width="480" height="480" />
+                </div>
+              </div>
+
+              <div class="col-md-7">
+                <p class="product-card__brand" id="detailBrand"></p>
+                <h1 class="detail-title" id="detailTitle"></h1>
+                <p id="detailChips"></p>
+
+                <p class="mb-1">
+                  <span class="price detail-price" id="detailPrice"></span>
+                  <span class="price-old" id="detailOldPrice"></span>
+                </p>
+                <p class="disclaimer" id="priceNote"></p>
+
+                <fieldset class="mb-3">
+                  <legend class="h6">Dung tích</legend>
+                  <label class="size-option"><input type="radio" name="size" value="50" /><span>50ml</span></label>
+                  <label class="size-option"><input type="radio" name="size" value="100" checked /><span>100ml</span></label>
+                </fieldset>
+
+                <div class="mb-3">
+                  <label for="qtyInput" class="h6 d-block">Số lượng</label>
+                  <div class="qty-control">
+                    <button type="button" id="qtyDec" aria-label="Giảm số lượng">−</button>
+                    <input type="text" id="qtyInput" value="1" inputmode="numeric" maxlength="2" aria-label="Số lượng" />
+                    <button type="button" id="qtyInc" aria-label="Tăng số lượng">+</button>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <button type="button" id="addToCart" class="btn btn-brand mr-2 mb-2">Thêm vào giỏ</button>
+                  <button type="button" id="buyNow" class="btn btn-outline-brand mr-2 mb-2">Mua ngay</button>
+                  <a id="detailCalcLink" class="btn btn-link mb-2" href="calculator.html">Tính giá chi tiết</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <ul class="nav nav-tabs" id="detailTabs" role="tablist">
+                <li class="nav-item">
+                  <a class="nav-link active" id="tab-desc" data-toggle="tab" href="#pane-desc" role="tab" aria-controls="pane-desc" aria-selected="true">Mô tả</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" id="tab-spec" data-toggle="tab" href="#pane-spec" role="tab" aria-controls="pane-spec" aria-selected="false">Thông số</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" id="tab-ship" data-toggle="tab" href="#pane-ship" role="tab" aria-controls="pane-ship" aria-selected="false">Vận chuyển &amp; đổi trả</a>
+                </li>
+              </ul>
+              <div class="tab-content bg-white border border-top-0 p-3">
+                <div class="tab-pane fade show active" id="pane-desc" role="tabpanel" aria-labelledby="tab-desc">
+                  <p id="detailDesc" class="mb-0"></p>
+                </div>
+                <div class="tab-pane fade" id="pane-spec" role="tabpanel" aria-labelledby="tab-spec">
+                  <table class="table table-sm mb-0">
+                    <caption class="sr-only">Thông số sản phẩm</caption>
+                    <tbody>
+                      <tr><th scope="row" style="width: 40%">Thương hiệu</th><td id="specBrand"></td></tr>
+                      <tr><th scope="row">Nồng độ</th><td id="specConcentration"></td></tr>
+                      <tr><th scope="row">Dành cho</th><td id="specGender"></td></tr>
+                      <tr><th scope="row">Dung tích đang chọn</th><td id="specVolume"></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tab-pane fade" id="pane-ship" role="tabpanel" aria-labelledby="tab-ship">
+                  <p class="mb-0">
+                    Miễn phí vận chuyển cho đơn từ 5.000.000đ, đơn dưới mức này phí 30.000đ. Chính sách
+                    đổi trả mô phỏng: đổi trong 7 ngày nếu sản phẩm chưa mở seal.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5" id="relatedSection">
+              <div class="section-title">
+                <span class="eyebrow">Cùng thương hiệu</span>
+                <h2>Sản phẩm liên quan</h2>
+              </div>
+              <div id="relatedGrid" class="product-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h2>STAMV Perfume</h2>
+            <p>
+              Website nước hoa mô phỏng, xây dựng cho học phần Thiết kế Web (IS19A). Giá, ưu đãi và
+              thông tin sản phẩm là dữ liệu giả lập, không phải tư vấn hay bán hàng thật.
+            </p>
+          </div>
+          <div class="col-6 col-lg-2 mb-4">
+            <h2>Khám phá</h2>
+            <ul>
+              <li><a href="products.html">Sản phẩm</a></li>
+              <li><a href="calculator.html">Tính giá đơn hàng</a></li>
+              <li><a href="about.html">Giới thiệu</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2 mb-4">
+            <h2>Hỗ trợ</h2>
+            <ul>
+              <li><a href="faq.html">Câu hỏi thường gặp</a></li>
+              <li><a href="contact.html">Đăng ký tư vấn</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <h2>Liên hệ (mẫu)</h2>
+            <ul>
+              <li><i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>Hà Nội (địa chỉ mô phỏng)</li>
+              <li><i class="fa-solid fa-phone mr-2" aria-hidden="true"></i>0900 000 000</li>
+              <li><i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>lienhe@stamv.example</li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-bottom mb-0">
+          &copy; 2026 STAMV Perfume - Dự án học tập. Thư viện: Bootstrap 4.6.2, jQuery 3.6.4, Font
+          Awesome 6.5.2, Google Fonts. Hình ảnh sản phẩm thuộc về các thương hiệu tương ứng, chỉ dùng
+          cho mục đích học tập.
+        </p>
+      </div>
+    </footer>
+
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/core.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/product-detail.js"></script>
+  </body>
+</html>
