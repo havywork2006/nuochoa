@@ -1,5 +1,22 @@
 # Triển khai lên VPS Linux (Nginx)
 
+## Cấu hình đang chạy thật (nuochoa.zafago.com)
+
+Website đang chạy tại **https://nuochoa.zafago.com** trên server do người quản lý Zafago vận hành. Phần dưới đây là hướng dẫn chung; với server này cần lưu ý:
+
+| Hạng mục | Giá trị / quy tắc |
+|---|---|
+| Cổng SSH | Cổng riêng (không phải 22), lưu trong secret `DEPLOY_PORT` |
+| Tài khoản deploy | Chỉ được `rsync` vào thư mục web, **không có shell**; `DEPLOY_PATH` = `/` |
+| Host key | Ghim trong secret `DEPLOY_KNOWN_HOSTS` (workflow dùng `StrictHostKeyChecking=yes`) |
+| Nginx | Cấu hình riêng của server. File `deploy/nginx.conf` trong repo **không được dùng**; cần đổi gì thì nhờ người quản lý |
+| CSP | `script-src 'self'`: **không viết script inline và không dùng `onclick=`**. Chỉ cho phép tải style/font từ chính site, Google Fonts và `cdnjs.cloudflare.com`; không gọi API ngoài. Muốn thêm CDN phải nhờ người quản lý mở |
+| Công cụ tìm kiếm | Site có `noindex` |
+| Dung lượng | Thư mục web tối đa 1 GB |
+| Không đưa lên server | `tests/`, `docs/`, `scripts/`, `deploy/`, các file ẩn, `README.md`, `CONTRIBUTING.md` (workflow tự loại) |
+
+Khóa deploy dùng trong GitHub Actions là khóa riêng tạo ngoài thư mục dự án và **không bao giờ commit**; khóa công khai do người quản lý server gắn vào tài khoản deploy.
+
 Website là file tĩnh nên chỉ cần Nginx (hoặc Apache) – không cần Node, PHP hay database.
 
 ## 1. Chuẩn bị VPS (một lần)
