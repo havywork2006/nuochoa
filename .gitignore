@@ -1,0 +1,20 @@
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# File tạm và bí mật (không bao giờ commit)
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+
+# Video nền dung lượng lớn (nếu dùng, nén lại hoặc dùng Git LFS)
+*.mp4
+*.mov
