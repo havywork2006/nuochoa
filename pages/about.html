@@ -3,244 +3,356 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Giới thiệu & ý tưởng dự án | STAMV Perfume</title>
-    <meta name="description" content="Vấn đề, người dùng, giá trị và hướng phát triển của STAMV Perfume - website nước hoa học tập." />
+    <title>Giới thiệu | STAMV Perfume</title>
+    <meta name="description" content="Câu chuyện thương hiệu, tầm nhìn và sứ mệnh của STAMV Perfume." />
     <link rel="icon" href="../assets/images/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/bootstrap-lite.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/style2.css" />
+    <link rel="stylesheet" href="../assets/css/app.css" />
   </head>
   <body data-root="../">
     <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
-    <div class="top-bar" role="note">
-      <span>Miễn phí vận chuyển từ 5.000.000đ</span>
-      <span>Ưu đãi mô phỏng mỗi ngày</span>
-      <span>Website học tập - dữ liệu giả lập</span>
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN </span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG - CHẤT LƯỢNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
     </div>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
 
-    <header class="site-header">
-      <nav class="navbar navbar-expand-lg container" aria-label="Điều hướng chính">
-        <a class="navbar-brand" href="../index.html">
-          <img src="../assets/images/logo.jpg" alt="STAMV Perfume - về trang chủ" width="82" height="46" />
+    <header class="header">
+      <!-- LOGO -->
+
+      <div class="logo">
+        <a href="../index.html">
+          <!-- bấm logo quay lại trang chủ -- -->
+          <img src="../assets/images/logo.jpg" alt="PerfumeShop" />
+        </a>
+      </div>
+
+      <!-- MENU -->
+      <nav class="main-menu collapse" id="main-menu">
+        <a href="../index.html" > Trang chủ </a>
+
+        <a href="about.html" class="active"> Giới thiệu </a>
+
+        <a href="products.html"> Sản phẩm </a>
+
+        <a href="products.html?flash=1"> Flash Sale </a>
+
+        <a href="about.html">
+          Tin tức
+          <i class="fa-solid fa-chevron-down"></i>
         </a>
 
-        <div class="header-actions order-lg-3">
-          <button type="button" class="icon-btn js-open-cart" aria-label="Mở giỏ hàng">
-            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-            <span class="cart-count">0</span>
-          </button>
-          <button
-            class="navbar-toggler border-0"
-            type="button"
-            data-toggle="collapse"
-            data-target="#mainNav"
-            aria-controls="mainNav"
-            aria-expanded="false"
-            aria-label="Mở menu"
-          >
-            <i class="fa-solid fa-bars" aria-hidden="true"></i>
-          </button>
-        </div>
+        <a href="contact.html"> Liên hệ </a>
 
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav mx-auto">
-            <li class="nav-item"><a class="nav-link" href="../index.html">Trang chủ</a></li>
-            <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
-            <li class="nav-item"><a class="nav-link" href="calculator.html">Tính giá</a></li>
-            <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
-            <li class="nav-item"><a class="nav-link" href="faq.html">Câu hỏi thường gặp</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
-          </ul>
-        </div>
+        <a href="faq.html"> Câu hỏi thường gặp </a>
       </nav>
+
+      <!-- CÁC NÚT BÊN PHẢI -->
+      <button type="button" class="nav-toggle" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Mở menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <div class="header-actions">
+        <a href="../index.html#custom" class="fragrance-button">
+      
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span>
+            Custom<br />
+            Nước hoa
+          </span>
+        </a>
+
+        <a href="products.html?focus=search" class="action-icon" aria-label="Tìm kiếm sản phẩm">
+          <i class="fa-solid fa-magnifying-glass"></i></a>
+<a href="#" class="action-icon js-user" aria-label="Tài khoản">
+          <i class="fa-regular fa-user"></i> 
+        </a>
+
+        <a href="#" class="action-icon cart-icon js-open-cart" role="button" aria-label="Giỏ hàng">
+          <i class="fa-solid fa-bag-shopping"></i>
+           
+
+          <span class="cart-count">0</span>
+        </a>
+      </div>
     </header>
 
     <main id="main">
-      <section class="page-banner">
-        <div class="container">
-          <h1>Về STAMV Perfume</h1>
-          <p>Mỗi mùi hương là một câu chuyện</p>
-        </div>
-      </section>
+  
+    <!-- BANNER -->
+    <section class="hero">
+      <p class="tag">WELCOME TO STAMV</p>
 
-      <div class="container">
-        <nav class="breadcrumb-nav" aria-label="Đường dẫn">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../index.html">Trang chủ</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Giới thiệu</li>
-          </ol>
-        </nav>
+      <h1>
+        KHÁM PHÁ THẾ GIỚI<br />
+        <span>HƯƠNG THƠM TINH TẾ</span>
+      </h1>
+
+      <p>
+        Mỗi mùi hương đều mang trong mình một câu chuyện, một sắc thái cảm xúc
+        và một cách thể hiện cá tính riêng. STAMV mong muốn đồng hành cùng bạn
+        khám phá thế giới nước hoa, để mỗi lựa chọn không chỉ là một hương thơm
+        yêu thích mà còn là dấu ấn tinh tế phản chiếu phong cách và con người
+        bạn.
+      </p>
+
+      <a href="products.html" class="button"> Khám phá bộ sưu tập → </a>
+    </section>
+
+    <!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+    <section class="section story">
+      <div class="story-image">
+        <img src="../assets/images/diorgioithieu.avif" alt="Bộ sưu tập nước hoa STAMV" />
       </div>
 
-      <section class="section" aria-labelledby="storyTitle">
-        <div class="container">
-          <div class="row align-items-center">
-            <div class="col-md-5 mb-4">
-              <img
-                class="rounded shadow-sm"
-                src="../assets/images/nuoc-hoa.jpg"
-                alt="Các chai nước hoa mini của Dior và YSL đặt cạnh nhau"
-                width="480"
-                height="580"
-                loading="lazy"
-              />
-            </div>
-            <div class="col-md-7 mb-4">
-              <div class="section-title text-left">
-                <span class="eyebrow">Câu chuyện</span>
-                <h2 id="storyTitle">Giúp bạn chọn đúng mùi hương</h2>
-              </div>
-              <p>
-                STAMV Perfume là website mô phỏng được xây dựng trong học phần Thiết kế Web. Dự án hướng
-                tới việc giúp người mới tìm hiểu nước hoa chọn sản phẩm dễ hơn: xem giá minh bạch, lọc
-                theo nhu cầu và đăng ký nhận tư vấn.
-              </p>
-              <p class="disclaimer">
-                Toàn bộ giá, ưu đãi, mã giảm giá và thông tin liên hệ trên website là dữ liệu giả lập.
-                Website không bán hàng, không thu thập hay lưu dữ liệu cá nhân thật.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div class="story-text">
+        <p class="tag">OUR STORY</p>
 
-      <section class="section section--white" aria-labelledby="ideaTitle">
-        <div class="container">
-          <div class="section-title">
-            <span class="eyebrow">Ý tưởng</span>
-            <h2 id="ideaTitle">Vấn đề, người dùng và giá trị</h2>
-          </div>
-          <div class="row">
-            <div class="col-md-4 feature-box">
-              <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
-              <h3>Vấn đề</h3>
-              <p>
-                Người mới khó chọn giữa hàng trăm mùi hương, bảng giá rải rác và không rõ tổng chi phí
-                cuối cùng (dung tích, giảm giá, phí giao hàng).
-              </p>
-            </div>
-            <div class="col-md-4 feature-box">
-              <i class="fa-solid fa-users" aria-hidden="true"></i>
-              <h3>Người dùng</h3>
-              <p>
-                Sinh viên và người trẻ lần đầu mua nước hoa, và người đi làm cần chọn quà tặng trong
-                một mức ngân sách nhất định.
-              </p>
-            </div>
-            <div class="col-md-4 feature-box">
-              <i class="fa-solid fa-gem" aria-hidden="true"></i>
-              <h3>Giá trị mang lại</h3>
-              <p>
-                Tìm nhanh bằng bộ lọc, biết trước tổng tiền bằng công cụ tính giá và nhận gợi ý qua biểu
-                mẫu tư vấn.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        <h2> MỖI MÙI HƯƠNG <br />LÀ MỘT CÂU CHUYỆN</h2>
 
-      <section class="section" aria-labelledby="growTitle">
-        <div class="container">
-          <div class="section-title">
-            <span class="eyebrow">Hướng phát triển</span>
-            <h2 id="growTitle">Cơ hội mở rộng</h2>
-          </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <h3 class="h5">Giai đoạn học phần (hiện tại)</h3>
-              <ul>
-                <li>Giao diện đáp ứng, tìm kiếm, lọc, sắp xếp và giỏ hàng lưu trong trình duyệt.</li>
-                <li>Công cụ tính giá đơn hàng và biểu mẫu tư vấn có kiểm tra dữ liệu.</li>
-              </ul>
-            </div>
-            <div class="col-md-6 mb-3">
-              <h3 class="h5">Hướng phát triển</h3>
-              <ul>
-                <li>Bài trắc nghiệm gợi ý mùi hương theo tính cách và dịp sử dụng.</li>
-                <li>Thêm backend và cơ sở dữ liệu để quản lý kho, đơn hàng và tài khoản thật.</li>
-                <li>Dịch vụ chiết nước hoa mini để người dùng thử trước khi mua chai đầy đủ.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+        <p>
+          Có những mùi hương gợi nhắc về một kỷ niệm đẹp, có những nốt hương
+          mang đến sự tự tin trong những khoảnh khắc quan trọng, và cũng có
+          những dấu hương nhẹ nhàng nhưng đủ sức khiến người khác nhớ mãi. Bởi
+          đôi khi, điều làm nên sức hút của một người không chỉ nằm ở diện mạo,
+          mà còn ở hương thơm tinh tế đồng hành cùng họ.
+        </p>
 
-      <section class="section section--white" aria-labelledby="teamTitle">
-        <div class="container">
-          <div class="section-title">
-            <span class="eyebrow">Nhóm thực hiện</span>
-            <h2 id="teamTitle">Thành viên</h2>
-          </div>
-          <div class="row">
-            <div class="col-sm-6 col-lg-3 mb-3">
-              <div class="team-card"><div class="avatar" aria-hidden="true">A</div><h3 class="h6">Thành viên 1</h3><p class="mb-0 text-muted">Nhóm trưởng - Giao diện &amp; CSS</p></div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3">
-              <div class="team-card"><div class="avatar" aria-hidden="true">B</div><h3 class="h6">Thành viên 2</h3><p class="mb-0 text-muted">JavaScript &amp; công cụ tính giá</p></div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3">
-              <div class="team-card"><div class="avatar" aria-hidden="true">C</div><h3 class="h6">Thành viên 3</h3><p class="mb-0 text-muted">Dữ liệu JSON &amp; tìm kiếm/lọc</p></div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3">
-              <div class="team-card"><div class="avatar" aria-hidden="true">D</div><h3 class="h6">Thành viên 4</h3><p class="mb-0 text-muted">Tài liệu, kiểm thử &amp; triển khai</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+        <p>
+          STAMV được xây dựng từ mong muốn đưa thế giới nước hoa đến gần hơn với
+          những người yêu cái đẹp và trân trọng giá trị của sự khác biệt. Chúng
+          tôi hướng đến một không gian khám phá hương thơm hiện đại, nơi khách
+          hàng có thể dễ dàng tìm hiểu thông tin sản phẩm, khám phá nhiều phong
+          cách mùi hương và tìm thấy lựa chọn phù hợp với sở thích, nhu cầu cũng
+          như dấu ấn cá nhân.
+        </p>
 
-
-    <footer class="site-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-4 mb-4">
-            <h2>STAMV Perfume</h2>
-            <p>
-              Website nước hoa mô phỏng, xây dựng cho học phần Thiết kế Web (IS19A). Giá, ưu đãi và
-              thông tin sản phẩm là dữ liệu giả lập, không phải tư vấn hay bán hàng thật.
-            </p>
-          </div>
-          <div class="col-6 col-lg-2 mb-4">
-            <h2>Khám phá</h2>
-            <ul>
-              <li><a href="products.html">Sản phẩm</a></li>
-              <li><a href="calculator.html">Tính giá đơn hàng</a></li>
-              <li><a href="about.html">Giới thiệu</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-2 mb-4">
-            <h2>Hỗ trợ</h2>
-            <ul>
-              <li><a href="faq.html">Câu hỏi thường gặp</a></li>
-              <li><a href="contact.html">Đăng ký tư vấn</a></li>
-            </ul>
-          </div>
-          <div class="col-lg-4 mb-4">
-            <h2>Liên hệ (mẫu)</h2>
-            <ul>
-              <li><i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>Hà Nội (địa chỉ mô phỏng)</li>
-              <li><i class="fa-solid fa-phone mr-2" aria-hidden="true"></i>0900 000 000</li>
-              <li><i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>lienhe@stamv.example</li>
-            </ul>
-          </div>
-        </div>
-        <p class="footer-bottom mb-0">
-          &copy; 2026 STAMV Perfume - Dự án học tập. Thư viện: Bootstrap 4.6.2, jQuery 3.6.4, Font
-          Awesome 6.5.2, Google Fonts. Hình ảnh sản phẩm thuộc về các thương hiệu tương ứng, chỉ dùng
-          cho mục đích học tập.
+        <p>
+          Từ nét tươi mát đầy năng lượng, vẻ thanh lịch tối giản đến sự ngọt
+          ngào, quyến rũ hay bí ẩn đầy cuốn hút, STAMV tin rằng mỗi người đều có
+          một thế giới hương thơm của riêng mình. Và hành trình lựa chọn nước
+          hoa chính là cơ hội để bạn khám phá bản thân, tự tin thể hiện cá tính
+          và lưu lại những ấn tượng thật đặc biệt.
         </p>
       </div>
-    </footer>
+    </section>
+
+    <!-- NGHỆ THUẬT MÙI HƯƠNG -->
+    <section class="fragrance">
+      <p class="tag">THE ART OF FRAGRANCE</p>
+
+      <h2>NGHỆ THUẬT NẰM TRONG TỪNG TẦNG HƯƠNG</h2>
+
+      <p class="intro">
+        Một chai nước hoa không chỉ là sự hòa quyện của những nguyên liệu tạo
+        hương, mà còn là một hành trình cảm xúc được mở ra theo thời gian. Từ ấn
+        tượng đầu tiên đến chiều sâu lắng đọng sau cùng, từng tầng hương cùng
+        nhau tạo nên nét đặc trưng khiến mỗi mùi hương trở nên đáng nhớ.
+      </p>
+
+      <div class="notes">
+        <div>
+          <span>01</span>
+          <h3>Hương đầu</h3>
+          <p>
+            Là lời chào đầu tiên khi nước hoa chạm vào làn da, thường mang sắc
+            thái tươi mát, nhẹ nhàng hoặc sảng khoái. Những nốt hương mở đầu tạo
+            nên ấn tượng ban đầu, khơi gợi sự tò mò và dẫn lối cho hành trình
+            khám phá những tầng hương tiếp theo.
+          </p>
+        </div>
+
+        <div>
+          <span>02</span>
+          <h3>Hương giữa</h3>
+          <p>
+            Được ví như trái tim của mùi hương, tầng hương giữa dần bộc lộ nét
+            đặc trưng thông qua sự hòa quyện của các nốt hương hoa cỏ, trái cây,
+            gia vị hoặc những sắc thái mềm mại, ấm áp. Đây là phần góp phần thể
+            hiện rõ nhất tinh thần và phong cách mà mùi hương muốn truyền tải.
+          </p>
+        </div>
+
+        <div>
+          <span>03</span>
+          <h3>Hương cuối</h3>
+          <p>
+            Khi những nốt hương đầu dần dịu xuống, hương cuối để lại dư âm sâu
+            lắng với các sắc thái gỗ, xạ hương, hổ phách hoặc vani. Lớp hương
+            này góp phần tạo nên chiều sâu, cảm giác lưu luyến và nét riêng khó
+            nhầm lẫn của một mùi hương.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIÁ TRỊ THƯƠNG HIỆU -->
+    <section class="section values">
+      <p class="tag">WHY STAMV</p>
+
+      <h2>Điều STAMV hướng đến</h2>
+
+      <p class="values-intro">
+        Không chỉ dừng lại ở việc giới thiệu những chai nước hoa, STAMV hướng
+        đến việc tạo nên một hành trình khám phá hương thơm đầy cảm hứng, nơi
+        mỗi khách hàng có thể tìm thấy phong cách phù hợp, thể hiện cá tính
+        riêng và lưu giữ dấu ấn của mình qua từng lựa chọn.
+      </p>
+
+      <div class="value-list">
+        <div class="value-card">
+          <span>✦</span>
+
+          <h3>Đa dạng phong cách</h3>
+
+          <p>
+            STAMV hướng đến việc mang đến thế giới hương thơm đa dạng, từ tươi
+            mát, trẻ trung, thanh lịch đến ngọt ngào, quyến rũ và mạnh mẽ. Qua
+            đó, khách hàng có thêm nhiều lựa chọn phù hợp với sở thích, hoàn
+            cảnh sử dụng và phong cách riêng, dù là trong những ngày thường hay
+            các dịp đặc biệt.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <span>♡</span>
+
+          <h3>Lựa chọn phù hợp</h3>
+
+          <p>
+            Chúng tôi mong muốn giúp việc lựa chọn nước hoa trở nên dễ dàng và
+            gần gũi hơn thông qua thông tin sản phẩm rõ ràng, đặc điểm tầng
+            hương và những gợi ý hữu ích. STAMV hướng đến việc để khách hàng chủ
+            động khám phá, so sánh và tìm ra mùi hương thực sự phù hợp với nhu
+            cầu và cá tính của mình.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <span>◇</span>
+
+          <h3>Trải nghiệm tinh tế</h3>
+
+          <p>
+            STAMV chú trọng xây dựng giao diện trực quan, bố cục hài hòa và trải
+            nghiệm tìm kiếm thuận tiện, giúp khách hàng dễ dàng tiếp cận thông
+            tin sản phẩm trong một không gian mua sắm hiện đại. Chúng tôi mong
+            mỗi lần ghé thăm website không chỉ là quá trình tìm kiếm nước hoa,
+            mà còn là một trải nghiệm khám phá đầy cảm hứng.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LỜI KẾT -->
+    <section class="cta">
+      <p class="tag">FIND YOUR SIGNATURE SCENT</p>
+
+      <h2>
+        HƯƠNG THƠM CỦA BẠN.<br />
+        PHONG CÁCH CỦA RIÊNG BẠN.
+      </h2>
+
+      <p>
+        Mỗi người đều sở hữu một nét cuốn hút riêng, và một mùi hương phù hợp có
+        thể giúp nét cuốn hút ấy được thể hiện theo cách tinh tế nhất. Hãy cùng
+        STAMV khám phá những tầng hương, lựa chọn phong cách bạn yêu thích và
+        tìm ra dấu hương khiến bạn cảm thấy tự tin, khác biệt và là chính mình
+        trong mọi khoảnh khắc.
+      </p>
+
+      <a href="products.html" class="button white"> Tạo dấu ấn riêng → </a>
+    </section>
+<!-- =========================
+     PHẦN 3: CHÂN TRANG
+     ========================= -->
+</main>
+
+<footer class="chan-trang-web">
+
+  <div class="cac-cot-chan-trang">
+
+    <!-- CỘT 1 -->
+    <div class="cot-chan-trang cot-thuong-hieu">
+      <a href="../index.html" class="logo-thuong-hieu-chan-trang">
+        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
+        <span class="logo-nuoc-hoa">PERFUME</span>
+      </a>
+
+      <p class="mo-ta-chan-trang">
+        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
+      </p>
+
+      <div class="mang-xa-hoi">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <!-- CỘT 2 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
+      <ul class="danh-muc-chan-trang">
+        <li><a href="../index.html">Trang chủ</a></li> 
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="products.html">Sản phẩm</a></li>
+        <li><a href="products.html">Thương hiệu</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 3 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
+      <ul class="danh-muc-chan-trang">
+        <li><a href="faq.html">Câu hỏi thường gặp</a></li>
+        <li><a href="faq.html">Chính sách giao hàng</a></li> 
+        <li><a href="faq.html">Chính sách đổi trả</a></li>
+        <li><a href="faq.html">Điều khoản sử dụng</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 4 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
+      <ul class="danh-sach-lien-he">
+        <li>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            📍 Hà Nội, Việt Nam
+          </a>
+        </li>
+        <li>
+          <a href="tel:0123456789">
+            📞 0123 456 789
+          </a>
+        </li>
+        <li>
+          <a href="mailto:stamvperfume@gmail.com">
+            ✉ stamvperfume@gmail.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="ban-quyen">
+    © 2026 STAMV Perfume. All Rights Reserved.
+  </div>
+
+</footer>
 
     <script src="../assets/js/jquery.min.js"></script>
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
