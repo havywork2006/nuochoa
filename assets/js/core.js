@@ -1,6 +1,6 @@
 /**
  * core.js - Tiện ích dùng chung: định dạng tiền, tải dữ liệu JSON (AJAX),
- * giỏ hàng (localStorage) và thông báo toast.
+ * giỏ hàng (localStorage), thông báo toast và đọc dữ liệu từ thẻ sản phẩm.
  * Phụ thuộc: jQuery (nạp trước file này).
  */
 (function (window, $) {
@@ -13,13 +13,20 @@
 
   /** Hệ số giá theo dung tích (giá niêm yết trong JSON là của chai 100ml). */
   Stamv.SIZE_FACTOR = { 50: 0.6, 100: 1 };
+  Stamv.DEFAULT_SIZE = 100;
+  Stamv.GENDER_LABEL = { nam: "Nước hoa nam", nu: "Nước hoa nữ", unisex: "Nước hoa unisex" };
 
   /* ---------- Định dạng & chuỗi ---------- */
 
-  /** 3400000 -> "3.400.000đ" */
-  Stamv.formatVND = function (value) {
+  /** 3400000 -> "3.400.000đ" (suffix mặc định "đ", trang chủ dùng " VNĐ"). */
+  Stamv.formatVND = function (value, suffix) {
     var n = Math.round(Number(value) || 0);
-    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (suffix == null ? "đ" : suffix);
+  };
+
+  /** Lấy số nguyên từ chuỗi giá: "3.400.000 VNĐ" -> 3400000. */
+  Stamv.parsePrice = function (text) {
+    return parseInt(String(text || "").replace(/\D/g, ""), 10) || 0;
   };
 
   /** Giá theo dung tích, làm tròn đến nghìn đồng. */
@@ -58,38 +65,48 @@
     return new URLSearchParams(window.location.search).get(name);
   };
 
-  Stamv.GENDER_LABEL = { nam: "Nước hoa nam", nu: "Nước hoa nữ", unisex: "Unisex" };
+  /** Bỏ các "../" ở đầu để lưu đường dẫn ảnh tính từ thư mục gốc website. */
+  Stamv.rootRelative = function (path) {
+    return String(path || "").replace(/^(\.\.\/|\.\/)+/, "");
+  };
 
-  /* ---------- Dữ liệu sản phẩm (AJAX, có cache) ---------- */
+  /* ---------- Dữ liệu (AJAX, có cache) ---------- */
 
-  var productsRequest = null;
+  var requests = {};
 
-  /**
-   * Tải products.json một lần duy nhất. Trả về jQuery promise.
-   * Mỗi sản phẩm được gắn thêm `imageUrl` (đã ghép tiền tố đường dẫn).
-   */
-  Stamv.loadProducts = function () {
-    if (!productsRequest) {
-      productsRequest = $.ajax({
-        url: Stamv.root + "assets/data/products.json",
+  function loadJson(name) {
+    if (!requests[name]) {
+      requests[name] = $.ajax({
+        url: Stamv.root + "assets/data/" + name + ".json",
         dataType: "json",
         cache: true,
       }).then(function (data) {
-        if (!$.isArray(data)) {
-          return $.Deferred().reject("invalid").promise();
-        }
-        return $.map(data, function (p) {
-          p.imageUrl = Stamv.root + p.image;
-          p.discount = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-          return p;
-        });
+        return data && typeof data === "object" ? data : $.Deferred().reject("invalid").promise();
       });
       // Nếu lỗi, cho phép thử lại ở lần gọi sau.
-      productsRequest.fail(function () {
-        productsRequest = null;
+      requests[name].fail(function () {
+        requests[name] = null;
       });
     }
-    return productsRequest;
+    return requests[name];
+  }
+
+  /** Danh mục sản phẩm (mảng). Mỗi sản phẩm có thêm `discount` (% giảm). */
+  Stamv.loadProducts = function () {
+    return loadJson("products").then(function (data) {
+      if (!$.isArray(data)) {
+        return $.Deferred().reject("invalid").promise();
+      }
+      return $.map(data, function (p) {
+        p.discount = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+        return p;
+      });
+    });
+  };
+
+  /** Dữ liệu các khối sản phẩm trên trang chủ: { "sp-noi-bat": [...], ... }. */
+  Stamv.loadHome = function () {
+    return loadJson("home");
   };
 
   Stamv.findProduct = function (products, id) {
@@ -101,12 +118,12 @@
     return null;
   };
 
-  /* ---------- Giao diện trạng thái (loading / rỗng / lỗi) ---------- */
+  /* ---------- Trạng thái tải / rỗng / lỗi ---------- */
 
   Stamv.stateBox = function (type, message) {
     var $box = $("<div>", { class: "state-box", role: type === "error" ? "alert" : "status" });
     if (type === "loading") {
-      $box.append($("<div>", { class: "spinner-brand", "aria-hidden": "true" }));
+      $box.append($("<div>", { class: "spinner-border text-danger", "aria-hidden": "true" }));
     } else {
       var icon = type === "error" ? "fa-triangle-exclamation" : "fa-magnifying-glass";
       $box.append($("<i>", { class: "fa-solid " + icon, "aria-hidden": "true" }));
@@ -118,48 +135,67 @@
     return $box;
   };
 
-  /* ---------- Thẻ sản phẩm (dùng ở trang chủ, danh mục, chi tiết) ---------- */
+  /* ---------- Thẻ sản phẩm: dữ liệu <-> DOM ---------- */
 
-  Stamv.productCard = function (p) {
-    var detailUrl = Stamv.root + "pages/product-detail.html?id=" + encodeURIComponent(p.id);
-    var $card = $("<article>", { class: "product-card" });
-
-    var $media = $("<a>", { class: "product-card__media", href: detailUrl, "aria-label": "Xem " + p.name });
-    $media.append($("<img>", { src: p.imageUrl, alt: p.brand + " " + p.name, loading: "lazy", width: 300, height: 300 }));
-    $card.append($media);
-
-    if (p.discount > 0) {
-      $card.append($("<span>", { class: "product-card__badge" }).text("-" + p.discount + "%"));
+  /**
+   * Gắn dữ liệu gốc vào thẻ .san-pham để thêm giỏ hàng / đổi dung tích.
+   * Dùng cho cả thẻ viết sẵn trong HTML (trang chủ) lẫn thẻ tạo bằng JS.
+   */
+  Stamv.initCard = function ($card) {
+    if ($card.attr("data-base")) {
+      return;
     }
+    var priceText = $card.find(".sale-price, .gia-san-pham").first().text();
+    var oldText = $card.find(".old-price").first().text();
+    var tab = $card.closest(".danh-sach-san-pham[id^='san-pham-']").attr("id") || "";
+    var tabBrands = { gucci: "GUCCI", chanel: "CHANEL", dior: "DIOR", tomford: "TOM FORD", ysl: "YSL" };
+    $card.attr({
+      "data-base": Stamv.parsePrice(priceText),
+      "data-old": Stamv.parsePrice(oldText),
+      "data-suffix": /VN/i.test(priceText) ? " VNĐ" : /đ/.test(priceText) ? "đ" : " đ",
+      "data-brand": $.trim($card.find(".ten-thuong-hieu, .thuong-hieu").first().text()) || tabBrands[tab.replace("san-pham-", "")] || "",
+    });
+  };
 
-    var $body = $("<div>", { class: "product-card__body" });
-    $body.append($("<p>", { class: "product-card__brand" }).text(p.brand));
-    $body.append(
-      $("<h3>", { class: "product-card__title" }).append($("<a>", { href: detailUrl }).text(p.name))
-    );
+  /** Đọc thông tin sản phẩm từ thẻ để đưa vào giỏ hàng hoặc mở trang chi tiết. */
+  Stamv.cardInfo = function ($card) {
+    Stamv.initCard($card);
+    var name = $.trim($card.find(".ten-san-pham, h3").first().text()).replace(/\s+/g, " ");
+    var imgSrc = $card.find(".anh-san-pham img").first().attr("src") || "";
+    var sizeText = $card.find(".select-dung-tich").val() || "100ml";
+    return {
+      id: $card.attr("data-id") || "",
+      key: $card.attr("data-id") || name.toLowerCase(),
+      name: name,
+      brand: $card.attr("data-brand") || "",
+      image: Stamv.rootRelative(imgSrc),
+      price: parseInt($card.attr("data-base"), 10) || 0,
+      oldPrice: parseInt($card.attr("data-old"), 10) || 0,
+      size: parseInt(sizeText, 10) || Stamv.DEFAULT_SIZE,
+    };
+  };
 
-    var $price = $("<p>", { class: "mb-2" }).append($("<span>", { class: "price" }).text(Stamv.formatVND(p.price)));
-    if (p.oldPrice > p.price) {
-      $price.append($("<span>", { class: "price-old" }).text(Stamv.formatVND(p.oldPrice)));
+  /** Địa chỉ trang chi tiết cho một thẻ sản phẩm. */
+  Stamv.detailUrl = function (info) {
+    var base = Stamv.root + "pages/product-detail.html?";
+    if (info.id) {
+      return base + "id=" + encodeURIComponent(info.id);
     }
-    $body.append($price);
-
-    var $actions = $("<div>", { class: "product-card__actions" });
-    $actions.append(
-      $("<button>", { type: "button", class: "btn btn-outline-brand btn-add-cart", "data-id": p.id }).append(
-        $("<i>", { class: "fa-solid fa-bag-shopping mr-2", "aria-hidden": "true" }),
-        document.createTextNode("Thêm vào giỏ")
-      )
+    return (
+      base +
+      new URLSearchParams({
+        ten: info.name,
+        thuongHieu: info.brand,
+        hinhAnh: info.image,
+        gia: String(info.price),
+        giaCu: String(info.oldPrice || ""),
+      }).toString()
     );
-    $body.append($actions);
-    $card.append($body);
-
-    return $("<div>", { class: "product-col" }).append($card);
   };
 
   /* ---------- Giỏ hàng (localStorage) ---------- */
 
-  var CART_KEY = "stamv_cart_v1";
+  var CART_KEY = "stamv_cart_v2";
 
   function readCart() {
     try {
@@ -183,39 +219,48 @@
   Stamv.cart = {
     items: readCart,
 
-    add: function (id, size, qty) {
+    /** @param {{key,name,brand,image,price}} item  price là giá chai 100ml */
+    add: function (item, size, qty) {
       var items = readCart();
-      size = Number(size) || 100;
+      size = Number(size) || Stamv.DEFAULT_SIZE;
       qty = Math.max(1, Math.min(20, parseInt(qty, 10) || 1));
       var found = false;
-      $.each(items, function (_, item) {
-        if (item.id === id && item.size === size) {
-          item.qty = Math.min(20, item.qty + qty);
+      $.each(items, function (_, line) {
+        if (line.key === item.key && line.size === size) {
+          line.qty = Math.min(20, line.qty + qty);
           found = true;
         }
       });
       if (!found) {
-        items.push({ id: id, size: size, qty: qty });
+        items.push({
+          key: String(item.key),
+          name: String(item.name),
+          brand: String(item.brand || ""),
+          image: String(item.image || ""),
+          price: Number(item.price) || 0,
+          size: size,
+          qty: qty,
+        });
       }
       writeCart(items);
     },
 
-    setQty: function (id, size, qty) {
-      var items = $.grep(readCart(), function (item) {
-        return !(item.id === id && item.size === size && qty < 1);
+    setQty: function (key, size, qty) {
+      var items = $.grep(readCart(), function (line) {
+        return !(line.key === key && line.size === size && qty < 1);
       });
-      $.each(items, function (_, item) {
-        if (item.id === id && item.size === size) {
-          item.qty = Math.min(20, qty);
+      $.each(items, function (_, line) {
+        if (line.key === key && line.size === size) {
+          line.qty = Math.min(20, qty);
         }
       });
       writeCart(items);
     },
 
-    remove: function (id, size) {
+    remove: function (key, size) {
       writeCart(
-        $.grep(readCart(), function (item) {
-          return !(item.id === id && item.size === size);
+        $.grep(readCart(), function (line) {
+          return !(line.key === key && line.size === size);
         })
       );
     },
@@ -226,8 +271,8 @@
 
     count: function () {
       var total = 0;
-      $.each(readCart(), function (_, item) {
-        total += item.qty;
+      $.each(readCart(), function (_, line) {
+        total += line.qty;
       });
       return total;
     },
