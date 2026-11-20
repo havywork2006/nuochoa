@@ -3,210 +3,265 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Liên hệ & đăng ký tư vấn | STAMV Perfume</title>
-    <meta name="description" content="Đăng ký tư vấn chọn nước hoa: biểu mẫu có kiểm tra dữ liệu (mô phỏng, không lưu thông tin)." />
+    <title>Liên hệ | STAMV Perfume</title>
+    <meta name="description" content="Gửi thông tin để STAMV Perfume tư vấn mùi hương phù hợp (biểu mẫu mô phỏng, không lưu dữ liệu)." />
     <link rel="icon" href="../assets/images/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/bootstrap-lite.css" />
+    <link rel="stylesheet" href="../assets/css/lienhestyle.css" />
+    <link rel="stylesheet" href="../assets/css/app.css" />
   </head>
   <body data-root="../">
     <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
-    <div class="top-bar" role="note">
-      <span>Miễn phí vận chuyển từ 5.000.000đ</span>
-      <span>Ưu đãi mô phỏng mỗi ngày</span>
-      <span>Website học tập - dữ liệu giả lập</span>
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN </span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG - CHẤT LƯỢNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
     </div>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
 
-    <header class="site-header">
-      <nav class="navbar navbar-expand-lg container" aria-label="Điều hướng chính">
-        <a class="navbar-brand" href="../index.html">
-          <img src="../assets/images/logo.jpg" alt="STAMV Perfume - về trang chủ" width="82" height="46" />
+    <header class="header">
+      <!-- LOGO -->
+
+      <div class="logo">
+        <a href="../index.html">
+          <!-- bấm logo quay lại trang chủ -- -->
+          <img src="../assets/images/logo.jpg" alt="PerfumeShop" />
+        </a>
+      </div>
+
+      <!-- MENU -->
+      <nav class="main-menu collapse" id="main-menu">
+        <a href="../index.html" > Trang chủ </a>
+
+        <a href="about.html"> Giới thiệu </a>
+
+        <a href="products.html"> Sản phẩm </a>
+
+        <a href="products.html?flash=1"> Flash Sale </a>
+
+        <a href="about.html">
+          Tin tức
+          <i class="fa-solid fa-chevron-down"></i>
         </a>
 
-        <div class="header-actions order-lg-3">
-          <button type="button" class="icon-btn js-open-cart" aria-label="Mở giỏ hàng">
-            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-            <span class="cart-count">0</span>
-          </button>
-          <button
-            class="navbar-toggler border-0"
-            type="button"
-            data-toggle="collapse"
-            data-target="#mainNav"
-            aria-controls="mainNav"
-            aria-expanded="false"
-            aria-label="Mở menu"
-          >
-            <i class="fa-solid fa-bars" aria-hidden="true"></i>
-          </button>
-        </div>
+        <a href="contact.html" class="active"> Liên hệ </a>
 
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav mx-auto">
-            <li class="nav-item"><a class="nav-link" href="../index.html">Trang chủ</a></li>
-            <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
-            <li class="nav-item"><a class="nav-link" href="calculator.html">Tính giá</a></li>
-            <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
-            <li class="nav-item"><a class="nav-link" href="faq.html">Câu hỏi thường gặp</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
-          </ul>
-        </div>
+        <a href="faq.html"> Câu hỏi thường gặp </a>
       </nav>
+
+      <!-- CÁC NÚT BÊN PHẢI -->
+      <button type="button" class="nav-toggle" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Mở menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <div class="header-actions">
+        <a href="../index.html#custom" class="fragrance-button">
+      
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span>
+            Custom<br />
+            Nước hoa
+          </span>
+        </a>
+
+        <a href="products.html?focus=search" class="action-icon" aria-label="Tìm kiếm sản phẩm">
+          <i class="fa-solid fa-magnifying-glass"></i></a>
+<a href="#" class="action-icon js-user" aria-label="Tài khoản">
+          <i class="fa-regular fa-user"></i> 
+        </a>
+
+        <a href="#" class="action-icon cart-icon js-open-cart" role="button" aria-label="Giỏ hàng">
+          <i class="fa-solid fa-bag-shopping"></i>
+           
+
+          <span class="cart-count">0</span>
+        </a>
+      </div>
     </header>
 
     <main id="main">
-      <section class="page-banner">
-        <div class="container">
-          <h1>Liên hệ &amp; đăng ký tư vấn</h1>
-          <p>Cho chúng tôi biết bạn cần gì, chúng tôi gợi ý mùi hương phù hợp</p>
-        </div>
-      </section>
+ 
 
-      <div class="container">
-        <nav class="breadcrumb-nav" aria-label="Đường dẫn">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../index.html">Trang chủ</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Liên hệ</li>
-          </ol>
-        </nav>
+<!-- =====================================================
+         PHẦN LIÊN HỆ
+    ====================================================== -->
+<section class="lien-he">
+  <div class="lien-he-content">
+    <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+    <p>
+      STAMV luôn sẵn sàng hỗ trợ bạn tìm ra mùi hương phù hợp. Hãy gửi thông tin để chúng tôi có thể tư vấn và giải đáp những thắc mắc của bạn.
+    </p>
+    <div id="contact-result" aria-live="polite"></div>
+    <p class="ghi-chu-mo-phong">Biểu mẫu mô phỏng cho bài tập học tập: dữ liệu chỉ được kiểm tra trên trình duyệt, không được gửi hay lưu. Vui lòng không nhập thông tin cá nhân thật.</p>
+    <form id="contact-form" action="#" method="post" novalidate>
+    <div class="form-row">
+    <div class="form-group o-nhap o-nhap--nua">
+      <input type="text" name="hoten" placeholder="Họ và tên" aria-label="Họ và tên" autocomplete="off" maxlength="60" required>
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group o-nhap o-nhap--nua">
+      <input type="tel" name="dienthoai" placeholder="Điện thoại" aria-label="Điện thoại" autocomplete="off" inputmode="tel" required>
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group o-nhap">
+      <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="off">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group o-nhap">
+      <input type="text" name="diachi" placeholder="Địa chỉ" aria-label="Địa chỉ" autocomplete="off" maxlength="120">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group o-nhap">
+      <textarea name="noidung" placeholder="Nội dung" aria-label="Nội dung" maxlength="520" required></textarea>
+      <div class="invalid-feedback"></div>
+      <small id="message-count" class="dem-ky-tu">0/500</small>
+    </div>
+    <button type="submit">Gửi tin nhắn</button>
+    </div>
+    </form>
+
+<div class="lien-he-info">
+  <h4>Thông tin liên hệ</h4>
+
+  <div class="info-container">
+    <div class="info-box">
+      <div class="info-icon">
+        <i class="fa-solid fa-location-dot"></i>
       </div>
+      <h5>Địa chỉ</h5>
+      <p>Hà Nội, Việt Nam</p>
+    </div>
 
-      <section class="section" aria-label="Biểu mẫu liên hệ">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-4 mb-4">
-              <div class="contact-card">
-                <h2 class="h5">Thông tin (mẫu)</h2>
-                <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Hà Nội (địa chỉ mô phỏng)</p>
-                <p><i class="fa-solid fa-phone" aria-hidden="true"></i> 0900 000 000</p>
-                <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> lienhe@stamv.example</p>
-                <p><i class="fa-solid fa-clock" aria-hidden="true"></i> 8:00 – 21:00 mỗi ngày</p>
-                <hr />
-                <h2 class="h6">Có thể bạn cần</h2>
-                <ul class="pl-3 mb-3">
-                  <li><a href="faq.html">Xem câu hỏi thường gặp</a> về dung tích, phí ship, mã giảm giá.</li>
-                  <li><a href="calculator.html">Tính giá đơn hàng</a> để biết trước tổng tiền.</li>
-                  <li><a href="products.html">Lọc sản phẩm</a> theo hãng, giới tính và khoảng giá.</li>
-                </ul>
-                <p class="disclaimer mb-0">
-                  Đây là dự án học tập. Vui lòng không nhập thông tin cá nhân thật vào biểu mẫu.
-                </p>
-              </div>
-            </div>
-
-            <div class="col-lg-8 mb-4">
-              <div id="contactResult" aria-live="polite"></div>
-
-              <form id="contactForm" class="calc-card" novalidate>
-                <div class="form-row">
-                  <div class="form-group col-md-6">
-                    <label for="fullName">Họ và tên <span class="required-mark" aria-hidden="true">*</span></label>
-                    <input type="text" id="fullName" name="fullName" class="form-control" autocomplete="off" maxlength="60" required />
-                    <div class="invalid-feedback"></div>
-                  </div>
-                  <div class="form-group col-md-6">
-                    <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" class="form-control" autocomplete="off" placeholder="ten@example.com" required />
-                    <div class="invalid-feedback"></div>
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="form-group col-md-6">
-                    <label for="phone">Số điện thoại <span class="required-mark" aria-hidden="true">*</span></label>
-                    <input type="tel" id="phone" name="phone" class="form-control" autocomplete="off" inputmode="tel" placeholder="09xxxxxxxx" required />
-                    <div class="invalid-feedback"></div>
-                  </div>
-                  <div class="form-group col-md-6">
-                    <label for="topic">Chủ đề <span class="required-mark" aria-hidden="true">*</span></label>
-                    <select id="topic" name="topic" class="custom-select" required>
-                      <option value="">-- Chọn chủ đề --</option>
-                      <option value="chon-mui">Tư vấn chọn mùi hương</option>
-                      <option value="qua-tang">Chọn quà tặng</option>
-                      <option value="gia-don">Hỏi về giá và đơn hàng</option>
-                      <option value="khac">Khác</option>
-                    </select>
-                    <div class="invalid-feedback"></div>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="message">Nội dung <span class="required-mark" aria-hidden="true">*</span></label>
-                  <textarea id="message" name="message" class="form-control" rows="5" maxlength="520" required></textarea>
-                  <div class="invalid-feedback"></div>
-                  <small class="form-text text-muted text-right" id="messageCount">0/500</small>
-                </div>
-
-                <div class="form-group">
-                  <div class="custom-control custom-checkbox">
-                    <input type="checkbox" class="custom-control-input" id="agree" name="agree" required />
-                    <label class="custom-control-label" for="agree">Tôi hiểu đây là website mô phỏng và đồng ý gửi yêu cầu thử nghiệm. <span class="required-mark" aria-hidden="true">*</span></label>
-                    <div class="invalid-feedback"></div>
-                  </div>
-                </div>
-
-                <button type="submit" class="btn btn-brand mr-2">Gửi yêu cầu</button>
-                <button type="reset" class="btn btn-outline-brand">Nhập lại</button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-
-    <footer class="site-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-4 mb-4">
-            <h2>STAMV Perfume</h2>
-            <p>
-              Website nước hoa mô phỏng, xây dựng cho học phần Thiết kế Web (IS19A). Giá, ưu đãi và
-              thông tin sản phẩm là dữ liệu giả lập, không phải tư vấn hay bán hàng thật.
-            </p>
-          </div>
-          <div class="col-6 col-lg-2 mb-4">
-            <h2>Khám phá</h2>
-            <ul>
-              <li><a href="products.html">Sản phẩm</a></li>
-              <li><a href="calculator.html">Tính giá đơn hàng</a></li>
-              <li><a href="about.html">Giới thiệu</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-2 mb-4">
-            <h2>Hỗ trợ</h2>
-            <ul>
-              <li><a href="faq.html">Câu hỏi thường gặp</a></li>
-              <li><a href="contact.html">Đăng ký tư vấn</a></li>
-            </ul>
-          </div>
-          <div class="col-lg-4 mb-4">
-            <h2>Liên hệ (mẫu)</h2>
-            <ul>
-              <li><i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>Hà Nội (địa chỉ mô phỏng)</li>
-              <li><i class="fa-solid fa-phone mr-2" aria-hidden="true"></i>0900 000 000</li>
-              <li><i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>lienhe@stamv.example</li>
-            </ul>
-          </div>
-        </div>
-        <p class="footer-bottom mb-0">
-          &copy; 2026 STAMV Perfume - Dự án học tập. Thư viện: Bootstrap 4.6.2, jQuery 3.6.4, Font
-          Awesome 6.5.2, Google Fonts. Hình ảnh sản phẩm thuộc về các thương hiệu tương ứng, chỉ dùng
-          cho mục đích học tập.
-        </p>
+    <div class="info-box">
+      <div class="info-icon">
+        <i class="fa-solid fa-phone"></i>
       </div>
-    </footer>
+      <h5>Hotline</h5>
+      <p>0123 456 789</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-icon">
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+      <h5>Email</h5>
+      <p>stamvperfume@gmail.com</p>
+    </div>
+  </div>
+
+  <div class="follow-us">
+    <h5>Follow Us</h5>
+    <div class="theo-doi">
+      <a href="https://facebook.com" target="_blank"
+         rel="noopener noreferrer" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+
+      <a href="https://instagram.com" target="_blank"
+         rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a href="https://tiktok.com" target="_blank"
+         rel="noopener noreferrer" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+  <div class="hinh-anh-lien-he">
+     <img src="../assets/images/lienhe.jpg" alt="Hình ảnh liên hệ">
+  </div>
+</section>
+
+<!-- =========================
+     PHẦN 3: CHÂN TRANG
+     ========================= -->
+</main>
+
+<footer class="chan-trang-web">
+
+  <div class="cac-cot-chan-trang">
+
+    <!-- CỘT 1 -->
+    <div class="cot-chan-trang cot-thuong-hieu">
+      <a href="../index.html" class="logo-thuong-hieu-chan-trang">
+        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
+        <span class="logo-nuoc-hoa">PERFUME</span>
+      </a>
+
+      <p class="mo-ta-chan-trang">
+        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
+      </p>
+
+      <div class="mang-xa-hoi">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <!-- CỘT 2 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
+      <ul class="danh-muc-chan-trang">
+        <li><a href="../index.html">Trang chủ</a></li> 
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="products.html">Sản phẩm</a></li>
+        <li><a href="products.html">Thương hiệu</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 3 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
+      <ul class="danh-muc-chan-trang">
+        <li><a href="faq.html">Câu hỏi thường gặp</a></li>
+        <li><a href="faq.html">Chính sách giao hàng</a></li> 
+        <li><a href="faq.html">Chính sách đổi trả</a></li>
+        <li><a href="faq.html">Điều khoản sử dụng</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 4 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
+      <ul class="danh-sach-lien-he">
+        <li>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            📍 Hà Nội, Việt Nam
+          </a>
+        </li>
+        <li>
+          <a href="tel:0123456789">
+            📞 0123 456 789
+          </a>
+        </li>
+        <li>
+          <a href="mailto:stamvperfume@gmail.com">
+            ✉ stamvperfume@gmail.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="ban-quyen">
+    © 2026 STAMV Perfume. All Rights Reserved.
+  </div>
+
+</footer>
 
     <script src="../assets/js/jquery.min.js"></script>
     <script src="../assets/js/bootstrap.bundle.min.js"></script>

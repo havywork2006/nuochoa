@@ -3,218 +3,1244 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>STAMV Perfume - Nước hoa chính hãng 5 thương hiệu nổi tiếng</title>
-    <meta name="description" content="Khám phá nước hoa Gucci, Chanel, Dior, Tom Ford, YSL tại STAMV Perfume. Website mô phỏng phục vụ học phần Thiết kế Web." />
+    <title>STAMV Perfume - Nước hoa chính hãng Gucci, Chanel, Dior, Tom Ford, YSL</title>
+    <meta name="description" content="STAMV Perfume - khám phá nước hoa Gucci, Chanel, Dior, Tom Ford, YSL. Website mô phỏng phục vụ học phần Thiết kế Web." />
     <link rel="icon" href="assets/images/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/bootstrap-lite.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
   </head>
   <body data-root="">
     <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
-    <div class="top-bar" role="note">
-      <span>Miễn phí vận chuyển từ 5.000.000đ</span>
-      <span>Ưu đãi mô phỏng mỗi ngày</span>
-      <span>Website học tập - dữ liệu giả lập</span>
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN </span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG - CHẤT LƯỢNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
     </div>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
 
-    <header class="site-header">
-      <nav class="navbar navbar-expand-lg container" aria-label="Điều hướng chính">
-        <a class="navbar-brand" href="index.html">
-          <img src="assets/images/logo.jpg" alt="STAMV Perfume - về trang chủ" width="82" height="46" />
+    <header class="header">
+      <!-- LOGO -->
+
+      <div class="logo">
+        <a href="index.html">
+          <!-- bấm logo quay lại trang chủ -- -->
+          <img src="assets/images/logo.jpg" alt="PerfumeShop" />
+        </a>
+      </div>
+
+      <!-- MENU -->
+      <nav class="main-menu collapse" id="main-menu">
+        <a href="index.html" class="active"> Trang chủ </a>
+
+        <a href="pages/about.html"> Giới thiệu </a>
+
+        <a href="pages/products.html"> Sản phẩm </a>
+
+        <a href="pages/products.html?flash=1"> Flash Sale </a>
+
+        <a href="pages/about.html">
+          Tin tức
+          <i class="fa-solid fa-chevron-down"></i>
         </a>
 
-        <div class="header-actions order-lg-3">
-          <button type="button" class="icon-btn js-open-cart" aria-label="Mở giỏ hàng">
-            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-            <span class="cart-count">0</span>
-          </button>
-          <button
-            class="navbar-toggler border-0"
-            type="button"
-            data-toggle="collapse"
-            data-target="#mainNav"
-            aria-controls="mainNav"
-            aria-expanded="false"
-            aria-label="Mở menu"
-          >
-            <i class="fa-solid fa-bars" aria-hidden="true"></i>
-          </button>
-        </div>
+        <a href="pages/contact.html"> Liên hệ </a>
 
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav mx-auto">
-            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
-            <li class="nav-item"><a class="nav-link" href="pages/products.html">Sản phẩm</a></li>
-            <li class="nav-item"><a class="nav-link" href="pages/calculator.html">Tính giá</a></li>
-            <li class="nav-item"><a class="nav-link" href="pages/about.html">Giới thiệu</a></li>
-            <li class="nav-item"><a class="nav-link" href="pages/faq.html">Câu hỏi thường gặp</a></li>
-            <li class="nav-item"><a class="nav-link" href="pages/contact.html">Liên hệ</a></li>
-          </ul>
-        </div>
+        <a href="pages/faq.html"> Câu hỏi thường gặp </a>
       </nav>
+
+      <!-- CÁC NÚT BÊN PHẢI -->
+      <button type="button" class="nav-toggle" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Mở menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <div class="header-actions">
+        <a href="index.html#custom" class="fragrance-button">
+      
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span>
+            Custom<br />
+            Nước hoa
+          </span>
+        </a>
+
+        <a href="pages/products.html?focus=search" class="action-icon" aria-label="Tìm kiếm sản phẩm">
+          <i class="fa-solid fa-magnifying-glass"></i></a>
+<a href="#" class="action-icon js-user" aria-label="Tài khoản">
+          <i class="fa-regular fa-user"></i> 
+        </a>
+
+        <a href="#" class="action-icon cart-icon js-open-cart" role="button" aria-label="Giỏ hàng">
+          <i class="fa-solid fa-bag-shopping"></i>
+           
+
+          <span class="cart-count">0</span>
+        </a>
+      </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="heroTitle">
-        <div class="container">
-          <p class="eyebrow">KHÁM PHÁ THẾ GIỚI MÙI HƯƠNG</p>
-          <h1 id="heroTitle">Tỏa sáng theo <span>phong cách riêng của bạn</span></h1>
-          <p class="lead">
-            Tìm mùi hương hợp với cá tính từ năm thương hiệu nổi tiếng: Gucci, Chanel, Dior, Tom
-            Ford và Yves Saint Laurent.
-          </p>
-          <a class="btn btn-brand mr-2 mb-2" href="pages/products.html">Khám phá bộ sưu tập</a>
-          <a class="btn btn-outline-light mb-2" href="pages/calculator.html">Tính giá đơn hàng</a>
-        </div>
-      </section>
+  
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-content">
+      <p class="banner-subtitle">KHÁM PHÁ THẾ GIỚI MÙI HƯƠNG</p>
+      <h1>
+        TỎA SÁNG THEO<br />
+        <span>PHONG CÁCH CỦA RIÊNG BẠN</span>
+      </h1>
+      <p class="banner-description">
+        Thỏa thích khám phá những dòng nước hoa chính hãng đến từ các thương
+        hiệu nổi tiếng trên thế giới.
+      </p>
+      <a href="pages/about.html" class="banner-button">
+        TÌM HIỂU NGAY
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
 
-      <section class="section" aria-labelledby="brandTitle">
-        <div class="container">
-          <div class="section-title">
-            <span class="eyebrow">Thương hiệu</span>
-            <h2 id="brandTitle">Mua sắm theo thương hiệu</h2>
-          </div>
-          <div class="row justify-content-center">
-            <div class="col-6 col-md-4 col-lg-2">
-              <a class="brand-card" href="pages/products.html?brand=GUCCI">
-                <img src="assets/images/guccibloom.webp" alt="" loading="lazy" /><span>GUCCI</span>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-              <a class="brand-card" href="pages/products.html?brand=CHANEL">
-                <img src="assets/images/chnaelcoco.jpg" alt="" loading="lazy" /><span>CHANEL</span>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-              <a class="brand-card" href="pages/products.html?brand=DIOR">
-                <img src="assets/images/diorsauvage.webp" alt="" loading="lazy" /><span>DIOR</span>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-              <a class="brand-card" href="pages/products.html?brand=TOM%20FORD">
-                <img src="assets/images/tomfordnoir.webp" alt="" loading="lazy" /><span>TOM FORD</span>
-              </a>
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-              <a class="brand-card" href="pages/products.html?brand=YSL">
-                <img src="assets/images/yslmyslf.webp" alt="" loading="lazy" /><span>YSL</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- =====================================================
+     PHẦN GIỚI THIỆU STAMV
+===================================================== -->
 
-      <section class="section section--white" aria-labelledby="featuredTitle">
-        <div class="container">
-          <div class="section-title">
-            <span class="eyebrow">Được yêu thích</span>
-            <h2 id="featuredTitle">Sản phẩm nổi bật</h2>
-          </div>
-          <div id="featuredGrid" class="product-grid" aria-live="polite"></div>
-          <p class="text-center mt-3">
-            <a class="btn btn-outline-brand" href="pages/products.html">Xem tất cả sản phẩm</a>
-          </p>
-        </div>
-      </section>
+<section class="about-stamv">
 
-      <section class="section" aria-labelledby="whyTitle">
-        <div class="container">
-          <div class="section-title">
-            <span class="eyebrow">Vì sao chọn STAMV</span>
-            <h2 id="whyTitle">Trải nghiệm chọn nước hoa dễ dàng</h2>
-          </div>
-          <div class="row">
-            <div class="col-sm-6 col-lg-3 feature-box">
-              <i class="fa-solid fa-filter" aria-hidden="true"></i>
-              <h3>Tìm nhanh, lọc đúng</h3>
-              <p>Tìm theo tên, hãng, giới tính và khoảng giá chỉ với vài thao tác.</p>
-            </div>
-            <div class="col-sm-6 col-lg-3 feature-box">
-              <i class="fa-solid fa-calculator" aria-hidden="true"></i>
-              <h3>Tính giá minh bạch</h3>
-              <p>Công cụ tính giá cho thấy dung tích, giảm giá và phí giao hàng rõ ràng.</p>
-            </div>
-            <div class="col-sm-6 col-lg-3 feature-box">
-              <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
-              <h3>Dùng tốt trên điện thoại</h3>
-              <p>Giao diện đáp ứng trên máy tính, máy tính bảng và điện thoại.</p>
-            </div>
-            <div class="col-sm-6 col-lg-3 feature-box">
-              <i class="fa-solid fa-headset" aria-hidden="true"></i>
-              <h3>Đăng ký tư vấn</h3>
-              <p>Để lại thông tin để nhận gợi ý mùi hương phù hợp với ngân sách và dịp dùng.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- TIÊU ĐỀ -->
 
-      <section class="cta-band" aria-labelledby="ctaTitle">
-        <div class="container">
-          <h2 id="ctaTitle">Chưa biết chọn mùi nào?</h2>
-          <p>Để lại thông tin, chúng tôi sẽ gợi ý mùi hương hợp với bạn (mô phỏng).</p>
-          <a class="btn btn-light" href="pages/contact.html">Đăng ký tư vấn</a>
-        </div>
-      </section>
-    </main>
+    <div class="product-intro-header">
 
-
-    <footer class="site-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-4 mb-4">
-            <h2>STAMV Perfume</h2>
-            <p>
-              Website nước hoa mô phỏng, xây dựng cho học phần Thiết kế Web (IS19A). Giá, ưu đãi và
-              thông tin sản phẩm là dữ liệu giả lập, không phải tư vấn hay bán hàng thật.
-            </p>
-          </div>
-          <div class="col-6 col-lg-2 mb-4">
-            <h2>Khám phá</h2>
-            <ul>
-              <li><a href="pages/products.html">Sản phẩm</a></li>
-              <li><a href="pages/calculator.html">Tính giá đơn hàng</a></li>
-              <li><a href="pages/about.html">Giới thiệu</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-2 mb-4">
-            <h2>Hỗ trợ</h2>
-            <ul>
-              <li><a href="pages/faq.html">Câu hỏi thường gặp</a></li>
-              <li><a href="pages/contact.html">Đăng ký tư vấn</a></li>
-            </ul>
-          </div>
-          <div class="col-lg-4 mb-4">
-            <h2>Liên hệ (mẫu)</h2>
-            <ul>
-              <li><i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>Hà Nội (địa chỉ mô phỏng)</li>
-              <li><i class="fa-solid fa-phone mr-2" aria-hidden="true"></i>0900 000 000</li>
-              <li><i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>lienhe@stamv.example</li>
-            </ul>
-          </div>
-        </div>
-        <p class="footer-bottom mb-0">
-          &copy; 2026 STAMV Perfume - Dự án học tập. Thư viện: Bootstrap 4.6.2, jQuery 3.6.4, Font
-          Awesome 6.5.2, Google Fonts. Hình ảnh sản phẩm thuộc về các thương hiệu tương ứng, chỉ dùng
-          cho mục đích học tập.
+        <p class="intro-subtitle">
+            CÂU CHUYỆN THƯƠNG HIỆU
         </p>
+
+        <h1 class="intro-main-title">
+            GIỚI THIỆU VỀ STAMV
+        </h1>
+
+        <p class="intro-description">
+            Nơi nghệ thuật mùi hương gặp gỡ phong cách và những ký ức riêng.
+        </p>
+
+    </div>
+
+
+    <!-- ABOUT US -->
+
+    <div class="about-grid">
+
+        <!-- ẢNH -->
+
+        <div class="about-image">
+
+            <img
+                src="assets/images/nuoc-hoa.jpg"
+                alt="Câu chuyện STAMV Perfume"
+            >
+
+            <div class="experience-badge">
+
+                <span class="number">
+                    100%
+                </span>
+
+                <span class="text">
+                    Authentic &<br>
+                    Haute Parfumerie
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NỘI DUNG -->
+
+        <div class="about-content-right">
+
+            <div class="brand-header-box">
+
+                <div class="brand-subtitle">
+                    <span class="text">
+                        CÂU CHUYỆN THƯƠNG HIỆU
+                    </span>
+                </div>
+
+                <h2 class="brand-title-main">
+                    STAMV – SCENT ART & TIMELESS MEMORIES
+                </h2>
+
+                <div class="brand-quote-card">
+
+                    <p>
+                        "STAMV mang đến những dòng nước hoa chính hãng,
+                        tinh tế và phù hợp với từng cá tính. Chúng tôi không
+                        chỉ bán hương thơm, mà còn giúp bạn thể hiện phong cách
+                        và cảm xúc qua từng lựa chọn mùi hương."
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+
+            <div class="story-card-standalone">
+                  <img 
+                       src="assets/images/do.jpg" 
+                       alt="STAMV - Nghệ thuật của mùi hương"
+                       class="story-background"
+    >
+
+                <div class="story-block">
+
+                    <h3>
+                        STAMV – Nghệ Thuật Của Mùi Hương
+                    </h3>
+
+                    <p>
+                        STAMV được tạo nên từ tình yêu dành cho nước hoa và
+                        niềm tin rằng mùi hương có thể kể một câu chuyện mà
+                        ngôn từ không thể diễn tả hết. Lấy cảm hứng từ sự
+                        giao thoa giữa nghệ thuật, cảm xúc và ký ức, STAMV
+                        mang đến những dòng nước hoa được tuyển chọn kỹ lưỡng,
+                        nơi mỗi tầng hương đều mang một sắc thái riêng – từ
+                        những nốt hương nhẹ nhàng, thanh lịch đến những dư âm
+                        quyến rũ, đầy cá tính.
+                    </p>
+
+                    <p>
+                        Chúng tôi không tìm kiếm một mùi hương dành cho tất
+                        cả mọi người. STAMV tìm kiếm mùi hương dành riêng
+                        cho bạn. Bởi mỗi người đều có một phong cách, một
+                        cảm xúc và một câu chuyện khác nhau; và nước hoa
+                        chính là cách tinh tế để bạn thể hiện điều đó mà
+                        không cần nói thành lời.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TẦM NHÌN & SỨ MỆNH -->
+
+            <div class="vision-mission-standalone">
+                
+                  
+
+                <div class="vm-box-standalone">
+                    
+
+                    <div class="vm-icon">
+                        🎯
+                    </div>
+
+                    <h4>
+                        Tầm nhìn chiến lược
+                    </h4>
+
+                    <p>
+                        Trở thành điểm đến nước hoa cao cấp dành cho những
+                        người tìm kiếm một hương thơm mang đậm dấu ấn cá nhân.
+                        STAMV hướng đến việc kết hợp nghệ thuật chế tác hương
+                        với trải nghiệm cá nhân hóa, để mỗi lựa chọn đều trở
+                        thành một phần trong phong cách riêng của bạn.
+                    </p>
+
+                </div>
+
+
+                <div class="vm-box-standalone">
+
+                    <div class="vm-icon">
+                        🚀
+                    </div>
+
+                    <h4>
+                        Sứ mệnh của STAMV
+                    </h4>
+
+                    <p>
+                        Mang nghệ thuật nước hoa đến gần hơn với mỗi cá nhân,
+                        giúp bạn khám phá, lựa chọn và sở hữu hương thơm phù
+                        hợp với khí chất riêng. Tại STAMV, chúng tôi không chỉ
+                        trao đi một chai nước hoa — chúng tôi tạo nên những
+                        trải nghiệm hương thơm đáng nhớ.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 4 ĐIỂM KHÁC BIỆT -->
+
+    <div class="usps-container">
+
+        <div class="usp-title-featured">
+
+            <p>
+                WHY CHOOSE STAMV
+            </p>
+
+            <h3>
+                4 ĐIỂM KHÁC BIỆT TẠO NÊN STAMV
+            </h3>
+
+            <div class="title-accent-line"></div>
+
+        </div>
+
+
+        <div class="usps-grid">
+
+            <div class="usp-card">
+
+                <div class="usp-icon">
+                    🤖
+                </div>
+
+                <h4>
+                    Trợ lý khứu giác AI 4.0
+                </h4>
+
+                <p>
+                    Công nghệ AI tinh tế phân tích phong cách, cảm xúc và
+                    sở thích của bạn, từ đó gợi mở những tầng hương phù hợp
+                    với cá tính và dấu ấn riêng.
+                </p>
+
+            </div>
+
+
+            <div class="usp-card">
+
+                <div class="usp-icon">
+                    ✒️
+                </div>
+
+                <h4>
+                    Nghệ thuật khắc dấu ấn
+                </h4>
+
+                <p>
+                    Cá nhân hóa từng chai nước hoa bằng nghệ thuật khắc
+                    tinh xảo, biến món quà thành một kỷ vật mang dấu ấn
+                    riêng của bạn và người bạn trân quý.
+                </p>
+
+            </div>
+
+
+            <div class="usp-card">
+
+                <div class="usp-icon">
+                    🛡️
+                </div>
+
+                <h4>
+                    Cam kết bảo đảm chính hãng
+                </h4>
+
+                <p>
+                    Mỗi sản phẩm tại STAMV đều được tuyển chọn và kiểm định
+                    kỹ lưỡng, với nguồn gốc rõ ràng và cam kết về chất lượng
+                    để bạn an tâm tận hưởng trọn vẹn giá trị của từng hương thơm.
+                </p>
+
+            </div>
+
+
+            <div class="usp-card">
+
+                <div class="usp-icon">
+                    💎
+                </div>
+
+                <h4>
+                    Trải nghiệm khám phá hương thơm
+                </h4>
+
+                <p>
+                    Khám phá thế giới hương thơm theo cách của riêng bạn.
+                    Trải nghiệm thử hương tại nhà và cảm nhận từng tầng hương
+                    trước khi lựa chọn mùi hương thực sự thuộc về mình.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+<section class="thuong-hieu-nuoc-hoa">
+    
+    <!-- 1. KHỐI TIÊU ĐỀ TRANG -->
+    <div class="tieu-de-thuong-hieu">
+      <h2 class="tieu-de-chinh">THƯƠNG HIỆU NƯỚC HOA</h2>
+      <p class="mo-ta-chung">Mỗi thương hiệu nước hoa đều có một câu chuyện độc đáo và một phong cách riêng biệt, mang đến cho người dùng trải nghiệm độc đáo và tinh tế trong mỗi tầng hương</p>
+    </div>
+
+    <!-- 2. KHỐI HIỂN THỊ THÔNG TIN & VIDEO NỀN THƯƠNG HIỆU -->
+    <div class="the-thuong-hieu">
+      
+      <!-- Video nền chạy ngầm -->
+      <video class="video-nen" autoplay loop muted playsinline id="video-nen-thuong-hieu"> <!-- id được sử dụng để tham chiếu đến phần tử video trong JavaScript -->
+        <source src="assets/video/gucci.mp4" type="video/mp4">
+      </video>
+
+    </div>
+
+    <!-- 3. KHỐI THANH NÚT CHUYỂN TAB -->
+    <div class="thanh-chuyen-tab">
+      <button class="nut-tab dang-chon" data-brand="gucci">GUCCI</button> <!-- data-brand được sử dụng để xác định thương hiệu tương ứng với mỗi nút tab. Khi người dùng nhấp vào một nút tab, JavaScript sẽ sử dụng giá trị data-brand để hiển thị danh sách sản phẩm tương ứng với thương hiệu đó và ẩn các danh sách sản phẩm của các thương hiệu khác. -->
+      <button class="nut-tab" data-brand="chanel">CHANEL</button>
+      <button class="nut-tab" data-brand="dior">DIOR</button>
+      <button class="nut-tab" data-brand="tomford">TOM FORD</button>
+      <button class="nut-tab" data-brand="ysl">YSL</button>
+    </div>
+
+    <!-- 4. KHỐI DANH SÁCH SẢN PHẨM (NẰM DƯỚI THANH TAB) -->
+    <div class="khu-vuc-san-pham">
+      
+      <!-- SẢN PHẨM GUCCI -->
+      <div class="danh-sach-san-pham dang-chon" id="san-pham-gucci"> 
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/gucciflora.webp" alt="Gucci Flora EDT">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+          </div>
+          <h4 class="ten-san-pham">Gucci Flora EDT</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">3.500.000 VNĐ</p>
+    <p class="sale-price">2.900.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/guccibloom.webp" alt="Gucci Bloom EDT">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+
+          </div> 
+          <h4 class="ten-san-pham">Gucci Bloom EDT</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">6.200.000 VNĐ</p>
+    <p class="sale-price">5.500.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/gucciguilty.jpg" alt="Gucci Guilty Pour Femme">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+          </div>
+          <h4 class="ten-san-pham">Gucci Guilty Pour Femme</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">4.200.000 VNĐ</p>
+    <p class="sale-price">3.600.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+        <div class="san-pham">
+  <div class="anh-san-pham">
+    <img src="assets/images/guccipourhomme.jpg" alt="Gucci Guilty Cologne Pour Homme">
+     <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+
+  </div>
+  <h4 class="ten-san-pham">Gucci Guilty
+ Cologne Pour Homme </h4>
+  <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">5.000.000 VNĐ</p>
+    <p class="sale-price">4.500.000 VNĐ</p>
+</div>
+  <div class="nhom-nut">
+    <button class="nut-them-vao-gio-hang">Thêm vào giỏ hàng</button>
+    <button class="nut-mua-ngay">Mua ngay</button>
+  </div>
+</div>
+<div class="san-pham">
+  <div class="anh-san-pham">
+    <img src="assets/images/guccibygucci.jpg" alt="Gucci By Gucci Made To
+ Measure ">
+     <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+  </div>
+  <h4 class="ten-san-pham">Gucci By Gucci Made To Measure</h4>
+  <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">4.800.000 VNĐ</p>
+    <p class="sale-price">4.000.000 VNĐ</p>
+</div>
+  <div class="nhom-nut">
+    <button class="nut-them-vao-gio-hang">Thêm vào giỏ hàng</button>
+    <button class="nut-mua-ngay">Mua ngay</button>
+  </div>
+</div>
+<div class="san-pham">
+  <div class="anh-san-pham">
+    <img src="assets/images/gucciachant.jpg" alt=" Gucci A Chant For The Nymph">
+     <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+  </div>
+  <h4 class="ten-san-pham">Gucci Flora Gorgeous Gardenia</h4>
+  <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">13.500.000 VNĐ</p>
+    <p class="sale-price">12.500.000 VNĐ</p>
+</div>
+  <div class="nhom-nut">
+    <button class="nut-them-vao-gio-hang">Thêm vào giỏ hàng</button>
+    <button class="nut-mua-ngay">Mua ngay</button>
+  </div>
+</div>
       </div>
-    </footer>
+      <!-- SẢN PHẨM CHANEL -->
+      <div class="danh-sach-san-pham" id="san-pham-chanel">
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/chanel1975.jpg" alt="Chanel 1975 EDP">
+                 <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+
+          </div>
+          <h4 class="ten-san-pham">Chanel N°5 Eau de Parfum</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">5.000.000 VNĐ</p>
+    <p class="sale-price">4.600.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/chnaelcoco.jpg" alt="Chanel Coco Mademoiselle EDP">
+          </div>
+          <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+          <h4 class="ten-san-pham"> Chanel Coco Mademoiselle</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">5.500.000 VNĐ</p>
+    <p class="sale-price">4.850.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/chaneleau.jpg" alt="Chanel Chance Eau Fraiche">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+
+          </div>
+          <h4 class="ten-san-pham">Chanel Chance Eau Fraiche</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+          <!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">5.800.000 VNĐ</p>
+    <p class="sale-price">5.300.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/chaneln-5edp.jpg" alt="Chanel N°5 EDP 200ml">
+          </div>
+          <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+          <h4 class="ten-san-pham"> Chanel N°5 EDP</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">9.900.000 VNĐ</p>
+    <p class="sale-price">8.900.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+<div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/chanelsycomore.jpg" alt="Chanel Sycomore EDP">
+          </div>
+          <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+          <h4 class="ten-san-pham"> Chanel Sycomore EDP</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">5.200.000 VNĐ</p>
+    <p class="sale-price">4.680.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+<div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/chanelchance.avif" alt="Chanel Chance EDP 100ml">
+          </div>
+          <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+          <h4 class="ten-san-pham"> Chanel Chance EDP</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">6.000.000 VNĐ</p>
+    <p class="sale-price">5.200.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SẢN PHẨM DIOR -->
+      <div class="danh-sach-san-pham" id="san-pham-dior">
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/diorblooming.jpg" alt="Miss Dior Blooming Bouquet">
+                      <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+
+          </div>
+          <h4 class="ten-san-pham">Miss Dior Blooming Bouquet</h4>
+          <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">3.200.000 VNĐ</p>
+    <p class="sale-price">2.600.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/joybydior.jpg" alt="Joy by Dior">
+           <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>           
+          </div>
+          <h4 class="ten-san-pham">Joy by Dior</h4>
+         <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">4.000.000 VNĐ</p>
+    <p class="sale-price">3.100.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/diorrose.webp" alt="Miss Dior Rose N'Roses">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>           
+          </div>
+          <h4 class="ten-san-pham">Miss Dior Rose N'Roses</h4>
+         <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">4.000.000 VNĐ</p>
+    <p class="sale-price">3.300.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+<div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/dioreau.webp" alt="Dior Eau Sauvage">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>           
+          </div>
+          <h4 class="ten-san-pham">Dior Eau Sauvage</h4>
+         <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">3.500.000 VNĐ</p>
+    <p class="sale-price">2.900.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+<div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/diorfahrenheit.jpg" alt="Dior Fahrenheit">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>           
+          </div>
+          <h4 class="ten-san-pham">Dior Fahrenheit</h4>
+         <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">3.500.000 VNĐ</p>
+    <p class="sale-price">3.000.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+<div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/diorhynotic.jpg" alt="Dior Hypnotic Poison">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>           
+          </div>
+          <h4 class="ten-san-pham">Dior Hypnotic Poison</h4>
+         <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label>Chọn dung tích:</label>
+    <select aria-label="Chọn dung tích" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">4.500.000 VNĐ</p>
+    <p class="sale-price">4.000.000 VNĐ</p>
+</div>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SẢN PHẨM TOMFORD -->
+      <div class="danh-sach-san-pham" id="san-pham-tomford">
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/tomfordblack.jpeg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/tomfordwhite.webp" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="assets/images/tomfordvelvet.jpeg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SẢN PHẨM YSL -->
+      <div class="danh-sach-san-pham" id="san-pham-ysl">
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Nhúng file JavaScript -->
+  
+  <div class="trang-san-pham">
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <section class="khu-san-pham sp-noi-bat">
+        <div class="tieu-de-khu">
+            <p class="nhan-khu">STAMV SELECTION</p>
+            <h2>SẢN PHẨM NỔI BẬT</h2>
+            <span class="sub-title">Khám phá những sản phẩm nước hoa nổi bật, được yêu thích và đánh giá cao bởi khách hàng.</span>
+        </div>
+
+        <div class="khung-san-pham" id="home-sp-noi-bat" data-home="sp-noi-bat" aria-live="polite"></div>
+        <div class="nut-xem-them"><button type="button" class="view-all-button" data-href="pages/products.html">Xem tất cả <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+
+    <!-- SẢN PHẨM MỚI -->
+    <section class="khu-san-pham sp-moi">
+        <div class="tieu-de-khu">
+            <p class="nhan-khu">JUST ARRIVED</p>
+            <h2>SẢN PHẨM MỚI</h2>
+            <span class="sub-title">Khám phá những sản phẩm nước hoa mới nhất, mang đến trải nghiệm hương thơm độc đáo và tinh tế.</span>
+        </div>
+
+        <div class="khung-san-pham" id="home-sp-moi" data-home="sp-moi" aria-live="polite"></div>
+        <div class="nut-xem-them"><button type="button" class="view-all-button" data-href="pages/products.html">Xem tất cả <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+
+    <!-- FLASH SALE -->
+    <section class="khu-san-pham flash-sale">
+        <div class="tieu-de-khu">
+            <p class="nhan-khu">DEALS YOU DON'T WANT TO MISS</p>
+            <h2>🔥 FLASH SALE 🔥</h2>
+            <span class="sub-title">Nhanh tay sở hữu những sản phẩm nước hoa chính hãng với mức giá ưu đãi đặc biệt trong thời gian có hạn!</span>
+        </div>
+
+        <div class="countdown" aria-label="Thời gian đến mốc Flash Sale tiếp theo">
+            <div class="time-box"><span id="hours">00</span><small>GIỜ</small></div>
+            <span class="colon">:</span>
+            <div class="time-box"><span id="minutes">00</span><small>PHÚT</small></div>
+            <span class="colon">:</span>
+            <div class="time-box"><span id="seconds">00</span><small>GIÂY</small></div>
+        </div>
+        <p class="countdown-status" id="countdown-status" aria-live="polite"></p>
+
+        <div class="khung-san-pham" id="home-flash-sale" data-home="flash-sale" aria-live="polite"></div>
+        <div class="nut-xem-them"><button type="button" class="view-all-button" data-href="pages/products.html?flash=1">Xem tất cả <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+
+    <!-- SẢN PHẨM NỮ -->
+    <section class="khu-san-pham sp-nu">
+        <div class="tieu-de-khu"><p class="nhan-khu">FOR HER</p><h2>SẢN PHẨM NỮ</h2><span class="sub-title">Khám phá những sản phẩm nước hoa dành cho nữ, được thiết kế tinh tế và quyến rũ.</span></div>
+        <div class="khung-san-pham" id="home-sp-nu" data-home="sp-nu" aria-live="polite"></div>
+        <div class="nut-xem-them"><button type="button" class="view-all-button" data-href="pages/products.html?gender=nu">Xem tất cả <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+
+    <!-- SẢN PHẨM NAM -->
+    <section class="khu-san-pham sp-nam">
+        <div class="tieu-de-khu"><p class="nhan-khu">FOR HIM</p><h2>SẢN PHẨM NAM</h2><span class="sub-title">Khám phá những sản phẩm nước hoa dành cho phái nam, được thiết kế nam tính và quyến rũ.</span></div>
+        <div class="khung-san-pham" id="home-sp-nam" data-home="sp-nam" aria-live="polite"></div>
+        <div class="nut-xem-them"><button type="button" class="view-all-button" data-href="pages/products.html?gender=nam">Xem tất cả <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+
+</div>
+    <!-- =========================
+     PHẦN 1: ĐÁNH GIÁ KHÁCH HÀNG
+     ========================= -->
+<section class="khu-vuc-danh-gia">
+
+  <div class="khung-chua-danh-gia">
+
+    <!-- THẺ REVIEW BÊN TRÁI -->
+    <div class="the-review-trai">
+
+      <div class="ten-thuong-hieu">STAMV PERFUME</div>
+      <div class="tieu-de-phan-hoi">Feedback</div>
+
+      <!-- REVIEW NHỎ 1 -->
+      <div class="danh-gia-nho">
+        <div class="ten-va-sao-trai">
+          <strong>Trần Minh</strong>
+          <span class="sao-trai">★★★★★</span>
+        </div>
+        <p>“Hàng chuẩn chính hãng, check mã vạch và mùi hương lưu lại rất lâu, đóng gói cẩn thận kèm theo cả sample thử mùi dễ thương.”</p>
+      </div>
+
+      <!-- REVIEW NHỎ 2 -->
+      <div class="danh-gia-nho">
+        <div class="ten-va-sao-trai">
+          <strong>Hương Giang</strong>
+          <span class="sao-trai">★★★★★</span>
+        </div>
+        <p>“Giá cả hợp lý, giao hàng nhanh chóng, chắc chắn sẽ ủng hộ shop dài lâu trong hành trình tìm kiếm mùi hương.”</p>
+      </div>
+
+      <div class="logo-the-trai">STAMV</div>
+
+    </div>
+
+    <!-- NỘI DUNG REVIEW Ở GIỮA -->
+    <div class="danh-gia-chinh">
+
+      <div class="tieu-de-phu">WHAT PEOPLE ARE SAYING</div>
+
+      <p class="mo-ta">
+        Đánh giá của bạn giúp chúng tôi nâng cao chất lượng và tạo thêm niềm tin cho khách hàng mới - hãy chia sẻ trải nghiệm mua hàng của bạn!
+      </p>
+
+      <h3 class="thuong-hieu">STAMV PERFUME</h3>
+
+      <p class="slogan">LUÔN TRÂN TRỌNG TỪNG ĐÓNG GÓP CỦA KHÁCH HÀNG</p>
+
+      <h4 class="tenKH">Trường An</h4>
+
+      <div class="sao">★★★★★</div>
+
+      <p class="doan-van-danh-gia">
+        "Mua nước hoa ở shop không chỉ là mua một chai hương, mà là mua cả một trải nghiệm tinh tế từ cách gói quà đến sự thấu hiểu khách hàng của bạn tư vấn."
+      </p>
+
+      <div class="dieu-huong-danh-gia">
+        <button class="nut-truoc" aria-label="Đánh giá trước">←</button>
+        <button class="nut-sau" aria-label="Đánh giá tiếp theo">→</button>
+      </div>
+
+    </div>
+
+    <!-- THẺ ĐÁNH GIÁ BÊN PHẢI -->
+    <div class="the-review-phai">
+      <div class="dau-the-phai">
+        <span class="nhan-the-phai">ĐÁNH GIÁ NỔI BẬT</span>
+        <span class="ngay">09/09/2026</span>
+      </div>
+
+      <div class="thong-tin-khach-phai">
+        <div class="anh-dai-dien-hinh-tron">H</div>
+        <div>
+          <h5 class="ten-khach-phai">Hoàng Yến</h5>
+          <div class="sao-phai">★★★★★</div>
+        </div>
+      </div>
+
+      <p class="doan-van-danh-gia-phai">
+        “Mùi hương lưu rất lâu, từ sáng tới chiều vẫn thoang thoảng dịu nhẹ. Khắc tên trên vỏ chai rất đẹp và sắc nét!”
+      </p>
+
+      <div class="nhan-san-pham-phai">
+        🌸 Sản phẩm: STAMV Signature Custom
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- =====================================================
+     CUSTOM PERFUME
+===================================================== -->
+
+<!-- CUSTOM NƯỚC HOA -->
+<section class="custom-heading" id="custom">
+  <p class="custom-eyebrow">STAMV PERSONALIZATION</p>
+  <h2>CUSTOM YOUR SIGNATURE SCENT</h2>
+  <span class="custom-divider"></span>
+  <p class="custom-description">
+    Cá nhân hóa chai nước hoa theo phong cách riêng của bạn.
+  </p>
+</section>
+
+<section class="phan-tuy-chinh">
+
+    <div class="anh-tuy-chinh">
+
+        <img src="assets/images/custom.jpg" alt="Custom Perfume">
+
+    </div>
+    <div class="noi-dung-tuy-chinh">
+
+        <p>CUSTOM YOUR PERFUME</p>
+        <h2>
+            TẠO DẤU ẤN RIÊNG CỦA BẠN
+        </h2>
+        <span>
+            Biến chai nước hoa trở thành món quà mang
+            dấu ấn cá nhân với dịch vụ khắc tên,
+            thông điệp hoặc ký tự đặc biệt.
+        </span>
+        <ul>
+            <li>✓ Khắc tên theo yêu cầu</li>
+
+            <li>✓ Khắc lời nhắn cá nhân</li>
+
+            <li>✓ Thiết kế món quà riêng</li>
+
+            <li>✓ Xem trước nội dung trước khi đặt</li>
+        </ul>
+
+        <a href="index.html#custom" class="nut-nhan">
+            CUSTOM NGAY →
+        </a>
+    </div>
+</section>
+
+<!-- =========================
+     PHẦN 3: CHÂN TRANG
+     ========================= -->
+</main>
+
+<footer class="chan-trang-web">
+
+  <div class="cac-cot-chan-trang">
+
+    <!-- CỘT 1 -->
+    <div class="cot-chan-trang cot-thuong-hieu">
+      <a href="index.html" class="logo-thuong-hieu-chan-trang">
+        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
+        <span class="logo-nuoc-hoa">PERFUME</span>
+      </a>
+
+      <p class="mo-ta-chan-trang">
+        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
+      </p>
+
+      <div class="mang-xa-hoi">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <!-- CỘT 2 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
+      <ul class="danh-muc-chan-trang">
+        <li><a href="index.html">Trang chủ</a></li> 
+        <li><a href="pages/about.html">Giới thiệu</a></li>
+        <li><a href="pages/products.html">Sản phẩm</a></li>
+        <li><a href="pages/products.html">Thương hiệu</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 3 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
+      <ul class="danh-muc-chan-trang">
+        <li><a href="pages/faq.html">Câu hỏi thường gặp</a></li>
+        <li><a href="pages/faq.html">Chính sách giao hàng</a></li> 
+        <li><a href="pages/faq.html">Chính sách đổi trả</a></li>
+        <li><a href="pages/faq.html">Điều khoản sử dụng</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 4 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
+      <ul class="danh-sach-lien-he">
+        <li>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            📍 Hà Nội, Việt Nam
+          </a>
+        </li>
+        <li>
+          <a href="tel:0123456789">
+            📞 0123 456 789
+          </a>
+        </li>
+        <li>
+          <a href="mailto:stamvperfume@gmail.com">
+            ✉ stamvperfume@gmail.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="ban-quyen">
+    © 2026 STAMV Perfume. All Rights Reserved.
+  </div>
+
+</footer>
+
+</section>
 
     <script src="assets/js/jquery.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/core.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/brand-tabs.js"></script>
     <script src="assets/js/home.js"></script>
   </body>
 </html>
