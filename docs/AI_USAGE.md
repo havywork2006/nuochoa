@@ -16,7 +16,22 @@
 - **Cách kiểm chứng nhóm còn phải làm:** `TODO` đọc và giải thích được từng file JS; `TODO` chạy lại test và ghi kết quả vào `docs/TESTCASES.md` mục E; `TODO` kiểm tra thủ công trên điện thoại thật và trình duyệt khác; `TODO` ghi tên thành viên review từng phần.
 - **File/commit liên quan:** `TODO` ghi hash commit sau khi commit lần đầu.
 
-## Entry 02 – (mẫu, nhóm tự điền cho các lần dùng AI sau)
+## Entry 02 – Dựng lại website theo giao diện gốc của nhóm
+
+- **Công cụ:** Claude Code (mô hình Claude Sonnet 5.5, Anthropic)
+- **Ngày:** 20/11/2026
+- **Mục đích:** Bản dựng ở Entry 01 có giao diện khác thiết kế gốc của nhóm. Yêu cầu: sửa lại để trông giống bản gốc, vẫn giữ các chức năng đề yêu cầu (JSON/AJAX, Bootstrap, jQuery, công cụ tính, validation).
+- **Tóm tắt prompt:** “Trang web bạn đang đẩy lên khác của tui tạo ra quá, sửa lại giống 100%.” Nhóm chọn hướng “giữ giao diện gốc, thêm tính năng đề yêu cầu”.
+- **Đầu ra đã dùng:**
+  - Chuyển HTML và CSS gốc của nhóm sang cấu trúc mới bằng script (đổi đường dẫn ảnh/video, tách script inline, thay danh sách sản phẩm viết cứng bằng vùng nạp dữ liệu). Script chuyển đổi chỉ chạy một lần ngoài repo; HTML trong repo là nguồn chính.
+  - `assets/js/*.js` viết lại theo markup gốc (`core.js`, `main.js`, `home.js`, `brand-tabs.js`, `products.js`, `product-detail.js`, `contact.js`); `calculator.js` và `validation.js` giữ lại.
+  - `assets/css/app.css` (bổ sung responsive, giỏ hàng, tính giá), `bootstrap-lite.css` (Bootstrap bỏ phần reset toàn cục), `assets/data/home.json` (trích từ các thẻ viết sẵn ở trang chủ gốc).
+  - Tải 4 ảnh nền ngoài (Unsplash, Pinterest) về lưu cùng dự án vì CSP của server chỉ cho ảnh từ chính site.
+- **Cách kiểm chứng đã thực hiện:** so ảnh chụp bản mới và bản gốc ở cùng độ rộng; chạy `tests/unit.html` (31/31) và `tests/smoke.html` (28/28) bằng Microsoft Edge ở chế độ không giao diện; kiểm tra không còn liên kết/ảnh hỏng; đo tràn ngang ở 360px và 768px.
+- **Cách kiểm chứng nhóm còn phải làm:** `TODO` đọc và giải thích được từng file JS; `TODO` so với bản gốc trên máy mình và báo điểm khác biệt; `TODO` kiểm tra bằng bàn phím và trên điện thoại thật.
+- **File/commit liên quan:** `TODO` ghi hash commit.
+
+## Entry 03 – (mẫu, nhóm tự điền cho các lần dùng AI sau)
 
 - Công cụ: …
 - Ngày: …

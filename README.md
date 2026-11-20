@@ -11,29 +11,31 @@ Website bán nước hoa **mô phỏng** (Front-End thuần) cho bài tập lớ
 
 | Thành viên | MSSV | Vai trò | Phần phụ trách |
 |---|---|---|---|
-| TODO | TODO | Nhóm trưởng | Giao diện, `main.css` |
+| TODO | TODO | Nhóm trưởng | Giao diện, CSS |
 | TODO | TODO | Thành viên | `calculator.js`, `validation.js` |
 | TODO | TODO | Thành viên | `products.json`, `products.js`, `product-detail.js` |
 | TODO | TODO | Thành viên | Tài liệu, kiểm thử, deploy |
 
-## Chức năng
+## Giao diện và chức năng
+
+Giao diện là thiết kế gốc của nhóm (CSS riêng từng trang). Các chức năng yêu cầu của đề được gắn lên trên thiết kế đó.
 
 | Trang | Tệp | Tương tác chính |
 |---|---|---|
-| Trang chủ | `index.html` | Hero, thương hiệu, **sản phẩm nổi bật tải bằng AJAX** |
-| Danh mục | `pages/products.html` | **Tìm kiếm** (không phân biệt hoa/thường, dấu), **lọc** 3 tiêu chí (hãng, giới tính, khoảng giá), **sắp xếp** 5 kiểu, phân trang, trạng thái URL |
-| Chi tiết | `pages/product-detail.html?id=…` | Đọc `id` từ query string, chọn dung tích/số lượng, tabs, sản phẩm liên quan |
+| Trang chủ | `index.html` | Hero, giới thiệu, **tab thương hiệu đổi video nền**, **5 khối sản phẩm tải bằng AJAX** (`home.json`), đánh giá, custom |
+| Sản phẩm | `pages/products.html` | **Tìm kiếm** (không phân biệt hoa/thường, dấu), **bộ lọc** mức giá / loại / thương hiệu, **5 kiểu sắp xếp**, phân trang 20 sp, trạng thái lưu trên URL |
+| Chi tiết | `pages/product-detail.html?id=…` | Đọc `id` từ query string, chọn dung tích/số lượng, thêm giỏ, mua ngay |
 | Tính giá | `pages/calculator.html` | **Công cụ tính** giá đơn hàng: dung tích, số lượng, mã giảm giá, phí giao hàng |
-| Giới thiệu | `pages/about.html` | Vấn đề, người dùng, giá trị, hướng phát triển |
-| Câu hỏi | `pages/faq.html` | Accordion (Bootstrap collapse) |
-| Liên hệ | `pages/contact.html` | **Form validation** bằng JavaScript, lỗi hiện cạnh từng trường |
+| Giới thiệu | `pages/about.html` | Câu chuyện thương hiệu, mùi hương, giá trị |
+| Câu hỏi | `pages/faq.html` | Danh sách câu hỏi dạng `<details>` |
+| Liên hệ | `pages/contact.html` | **Form validation** bằng JavaScript, lỗi hiện cạnh từng trường, alert thông báo |
 | Giỏ hàng | modal trên mọi trang | Lưu bằng `localStorage`, tăng/giảm/xóa |
 
-Dùng jQuery ở: `main.js` (điều hướng, cuộn mượt, back-to-top, modal giỏ hàng), `core.js` (`$.ajax`), các file xử lý trang. Bootstrap 4 dùng: navbar, grid, modal, collapse/accordion, tabs, breadcrumb, pagination, alert, form controls; được tùy biến mạnh bằng `assets/css/main.css`.
+Dùng jQuery ở `core.js` (`$.ajax`), `main.js` (menu, thẻ sản phẩm, giỏ hàng) và các file xử lý trang. Bootstrap 4 dùng: lưới, modal (giỏ hàng), collapse (menu thu gọn), alert, spinner, list-group, các điều khiển biểu mẫu, button. Bootstrap được nạp bản **rút gọn** (`bootstrap-lite.css`) để không ghi đè CSS gốc của nhóm.
 
 ## Công nghệ
 
-HTML5 ngữ nghĩa · CSS3 (biến CSS, Flexbox/Grid) · JavaScript (DOM, sự kiện) · jQuery 3.6.4 · Bootstrap 4.6.2 · JSON/AJAX · Git/GitHub · Nginx.
+HTML5 ngữ nghĩa · CSS3 (Grid/Flexbox, media query) · JavaScript (DOM, sự kiện) · jQuery 3.6.4 · Bootstrap 4.6.2 · JSON/AJAX · Git/GitHub · Nginx.
 
 ## Chạy trên máy
 
@@ -49,8 +51,8 @@ Hoặc dùng tiện ích **Live Server** của VS Code, hoặc `python -m http.s
 
 ## Kiểm thử
 
-- Mở `http://localhost:8080/tests/unit.html` → 31 test (công cụ tính, validator, tiện ích).
-- Mở `http://localhost:8080/tests/smoke.html` → 15 test thao tác giao diện (tìm kiếm, lọc, chi tiết, giỏ hàng, tính giá, form).
+- `http://localhost:8080/tests/unit.html` → 31 test (công cụ tính, validator, tiện ích).
+- `http://localhost:8080/tests/smoke.html` → 28 test thao tác giao diện (tab thương hiệu, tìm kiếm, lọc, sắp xếp, phân trang, chi tiết, giỏ hàng, tính giá, form).
 - Bảng test case: [docs/TESTCASES.md](docs/TESTCASES.md).
 
 ## Cấu trúc thư mục
@@ -62,23 +64,26 @@ stamv-perfume/
 ├── index.html
 ├── pages/            products, product-detail, calculator, about, faq, contact
 ├── assets/
-│   ├── css/          bootstrap.min.css, main.css
-│   ├── js/           jquery, bootstrap bundle, core, main, home, products,
+│   ├── css/          bootstrap-lite, style, style2, sanphamstyle, chitietsanpham,
+│   │                 lienhestyle, cauhoi (CSS gốc từng trang), app.css (phần bổ sung)
+│   ├── js/           jquery, bootstrap bundle, core, main, home, brand-tabs, products,
 │   │                 product-detail, calculator, validation, contact
-│   ├── data/         products.json (100 bản ghi)
-│   └── images/       logo, ảnh sản phẩm (tên không dấu, chữ thường)
-├── docs/             ARCHITECTURE, PROPOSAL, TESTCASES, AI_USAGE, DEPLOY, REPORT_OUTLINE, wireframes/
+│   ├── data/         products.json (100 bản ghi), home.json (25 sản phẩm trang chủ)
+│   ├── video/        video nền theo thương hiệu (5 file mp4, khoảng 133 MB)
+│   └── images/       logo, ảnh sản phẩm, ảnh nền (tên không dấu, chữ thường)
+├── docs/             ARCHITECTURE, PROPOSAL, TESTCASES, AI_USAGE, DEPLOY, REPORT_OUTLINE,
+│                     bao-cao/ (báo cáo Word), wireframes/
 ├── CONTRIBUTING.md   quy ước Git và mã nguồn
 ├── .editorconfig
 ├── tests/            unit.html, smoke.html
-├── deploy/nginx.conf
+├── deploy/nginx.conf (tham khảo; server thật dùng cấu hình riêng)
 ├── scripts/serve.ps1
 └── .github/workflows/deploy.yml
 ```
 
 ## Triển khai
 
-Xem [docs/DEPLOY.md](docs/DEPLOY.md) (VPS Linux + Nginx, có thể tự động bằng GitHub Actions).
+Xem [docs/DEPLOY.md](docs/DEPLOY.md). Server có CSP chặt: không script inline, chỉ tải tài nguyên từ chính site, Google Fonts và cdnjs.
 
 ## Nguồn tài nguyên
 
@@ -87,9 +92,11 @@ Xem [docs/DEPLOY.md](docs/DEPLOY.md) (VPS Linux + Nginx, có thể tự động 
 | Bootstrap 4.6.2 | MIT – getbootstrap.com |
 | jQuery 3.6.4 | MIT – jquery.com |
 | Font Awesome 6.5.2 (CDN) | Icons CC BY 4.0, Fonts SIL OFL, Code MIT – fontawesome.com |
-| Google Fonts: Montserrat, Playfair Display (CDN) | SIL OFL – fonts.google.com |
-| Ảnh sản phẩm, logo | Ảnh thương hiệu Gucci, Chanel, Dior, Tom Ford, YSL thu thập từ Internet; thuộc quyền của chủ sở hữu, chỉ dùng cho mục đích học tập. `TODO: ghi rõ nguồn từng ảnh nếu giảng viên yêu cầu` |
-| Dữ liệu `products.json` | Giá, giảm giá, phân loại giới tính là dữ liệu giả lập do nhóm nhập |
+| Google Fonts: Montserrat, Bodoni Moda, Plus Jakarta Sans (CDN) | SIL OFL – fonts.google.com |
+| Ảnh sản phẩm, logo, video nền | Ảnh/video thương hiệu Gucci, Chanel, Dior, Tom Ford, YSL thu thập từ Internet; thuộc quyền của chủ sở hữu, chỉ dùng cho mục đích học tập. `TODO: ghi rõ nguồn từng ảnh nếu giảng viên yêu cầu` |
+| Ảnh nền banner (`banner-home.jpg`, `banner-products.jpg`) | Unsplash, tải về lưu cùng dự án |
+| Ảnh nền tầm nhìn/sứ mệnh (`vision-bg.jpg`, `mission-bg.jpg`) | Pinterest, tải về lưu cùng dự án; `TODO: xác nhận nguồn và quyền sử dụng` |
+| Dữ liệu `products.json`, `home.json` | Giá, giảm giá, phân loại giới tính là dữ liệu giả lập do nhóm nhập |
 
 ## Việc sử dụng AI
 
