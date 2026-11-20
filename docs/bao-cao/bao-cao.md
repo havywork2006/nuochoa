@@ -88,23 +88,23 @@ TODO: chèn wireframe mức thấp (vẽ tay hoặc Figma) của các trang chí
 
 ## Hệ thống thiết kế
 
-Giao diện được định nghĩa bằng biến CSS trong `:root` của file `assets/css/main.css`, kế thừa bảng màu của logo STAMV.
+Giao diện do nhóm thiết kế và viết CSS riêng cho từng trang (`style.css`, `sanphamstyle.css`, `chitietsanpham.css`, `lienhestyle.css`, `cauhoi.css`, `style2.css`), bám theo bảng màu đỏ rượu của logo STAMV. File `app.css` chỉ bổ sung những phần mới (trạng thái tải, giỏ hàng, tính giá, responsive).
 
 | Thành phần | Giá trị |
 |---|---|
-| Màu chính | `#a51d32` (đỏ rượu), đậm hơn `#5c0a13` |
+| Màu chính | `#b51f2b` (đỏ rượu), đậm hơn `#8f1721` và `#5c0a13` |
 | Màu nhấn | `#d9a441` (vàng) |
-| Màu chữ / nền | `#171717` / `#faf7f5` |
-| Font tiêu đề | Playfair Display (có chân, gợi cảm giác sang trọng) |
-| Font nội dung | Montserrat (không chân, dễ đọc trên màn hình) |
-| Khoảng cách, bo góc, đổ bóng | Biến `--space-*`, `--radius-*`, `--shadow-*` |
+| Màu chữ / nền | `#171717` / trắng, nền thẻ sản phẩm `#f0e3e3` |
+| Font chính | Montserrat (không chân, dễ đọc trên màn hình) |
+| Font tiêu đề trang chi tiết | Bodoni Moda (có chân, gợi cảm giác sang trọng) |
+| Bo góc, đổ bóng | Thẻ sản phẩm bo 28px, nút bo tròn, đổ bóng nhẹ |
 
 Quyết định thiết kế chính:
 
-- **Phong cách sang trọng, tối giản:** nền sáng ấm, màu đỏ rượu và vàng cho các điểm nhấn để sản phẩm nổi bật.
-- **Thẻ sản phẩm thống nhất:** ảnh vuông, tên hãng, tên mùi, giá hiện tại và giá cũ gạch ngang, nhãn phần trăm giảm.
+- **Phong cách sang trọng:** thanh thông báo đen chạy chữ, ảnh hero lớn, tiêu đề chữ in hoa đậm màu đỏ rượu, vàng làm điểm nhấn.
+- **Thẻ sản phẩm thống nhất:** ảnh, tên hãng, tên mùi, chọn dung tích, giá hiện tại và giá cũ gạch ngang, nút Thêm giỏ / Mua ngay.
 - **Trạng thái rõ ràng:** có hover, focus, active, disabled và lỗi cho nút và biểu mẫu; viền focus màu vàng không bị ẩn.
-- **Ưu tiên điện thoại:** menu thu gọn, thẻ sản phẩm 2 cột trên điện thoại, vùng bấm tối thiểu 44px.
+- **Responsive:** màn hình rộng giữ nguyên thiết kế; dưới 1300px menu thu gọn thành nút ba gạch, các lưới chuyển thành 2 rồi 1 cột trên điện thoại.
 
 ![Trang chủ trên máy tính](hinh-anh/hinh-01-trang-chu-desktop.png){ height=3in }
 
@@ -117,10 +117,12 @@ stamv-perfume/
 ├── index.html
 ├── pages/        products, product-detail, calculator, about, faq, contact
 ├── assets/
-│   ├── css/      bootstrap.min.css, main.css
-│   ├── js/       jquery, bootstrap bundle, core, main, home, products,
+│   ├── css/      bootstrap-lite.css, style.css, style2.css, sanphamstyle.css,
+│   │             chitietsanpham.css, lienhestyle.css, cauhoi.css, app.css
+│   ├── js/       jquery, bootstrap bundle, core, main, home, brand-tabs, products,
 │   │             product-detail, calculator, validation, contact
-│   ├── data/     products.json (100 bản ghi)
+│   ├── data/     products.json (100 bản ghi), home.json (25 sản phẩm trang chủ)
+│   ├── video/    video nền theo thương hiệu (5 file mp4)
 │   └── images/
 ├── docs/         tài liệu, báo cáo, wireframe
 ├── tests/        unit.html, smoke.html
@@ -171,7 +173,7 @@ Website được kiểm tra bằng trình duyệt ở ba độ rộng 360px, 768
 | Vùng bấm tối thiểu 44px | Đạt (nút giỏ, menu, số lượng) | Đạt | Đạt |
 | Thao tác bằng cảm ứng thật | TODO | TODO | – |
 
-Các thành phần Bootstrap 4 được dùng: navbar thu gọn, hệ thống lưới, modal (giỏ hàng), collapse/accordion (câu hỏi thường gặp), tabs (trang chi tiết), breadcrumb, pagination, alert, các điều khiển biểu mẫu. Giao diện được tùy biến mạnh bằng `main.css` (màu, font, thẻ sản phẩm, nút, form) nên không giữ nguyên diện mạo mặc định của Bootstrap. Bootstrap và jQuery được đặt trong thư mục `assets` để website chạy được khi mất kết nối Internet.
+Các thành phần Bootstrap 4 được dùng: navbar thu gọn, hệ thống lưới, modal (giỏ hàng), collapse/accordion (câu hỏi thường gặp), tabs (trang chi tiết), breadcrumb, pagination, alert, các điều khiển biểu mẫu. Giao diện chính là CSS riêng của nhóm; Bootstrap chỉ góp lưới và các thành phần mới. Nhóm dùng bản Bootstrap **rút gọn** (`bootstrap-lite.css`, bỏ phần reset toàn cục) và nạp trước CSS của nhóm, nên diện mạo mặc định của Bootstrap không ghi đè thiết kế gốc. Bootstrap và jQuery được đặt trong thư mục `assets` để website chạy được khi mất kết nối Internet.
 
 ![Danh mục sản phẩm trên máy tính](hinh-anh/hinh-02-danh-muc-desktop.png){ height=3in }
 
@@ -183,7 +185,7 @@ Các thành phần Bootstrap 4 được dùng: navbar thu gọn, hệ thống l�
 
 ## Dữ liệu JSON và AJAX
 
-File `assets/data/products.json` chứa **100 bản ghi** (mỗi hãng 20 sản phẩm: Gucci, Chanel, Dior, Tom Ford, YSL). Mỗi bản ghi có các trường nhất quán:
+Hai file dữ liệu được tải bằng AJAX: `assets/data/products.json` (danh mục) và `assets/data/home.json` (25 sản phẩm của 5 khối ở trang chủ: nổi bật, mới, flash sale, nước hoa nữ, nước hoa nam). File `products.json` chứa **100 bản ghi** (mỗi hãng 20 sản phẩm: Gucci, Chanel, Dior, Tom Ford, YSL). Mỗi bản ghi có các trường nhất quán:
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -251,7 +253,7 @@ jQuery được dùng ở các xử lý có ý nghĩa: gọi AJAX (`$.ajax`), d�
 Nhóm xây dựng hai bộ kiểm thử chạy ngay trên trình duyệt và có thể mở lại bất kỳ lúc nào qua máy chủ cục bộ:
 
 - `tests/unit.html`: **31 test** cho công cụ tính giá, hàm kiểm tra biểu mẫu và hàm tiện ích.
-- `tests/smoke.html`: **15 test** thao tác giao diện thật (tìm kiếm, lọc, sắp xếp, trang chi tiết, giỏ hàng, công cụ tính, biểu mẫu).
+- `tests/smoke.html`: **28 test** thao tác giao diện thật (tab thương hiệu, tìm kiếm, lọc theo giá/loại/thương hiệu, sắp xếp, phân trang, trang chi tiết, giỏ hàng, công cụ tính, biểu mẫu).
 
 Bảng test case đầy đủ nằm ở `docs/TESTCASES.md`. Một số trường hợp tiêu biểu:
 
@@ -273,7 +275,7 @@ Bảng test case đầy đủ nằm ở `docs/TESTCASES.md`. Một số trườn
 
 ## Kết quả
 
-Khi chạy trên trình duyệt Microsoft Edge (chế độ không giao diện), **31/31 test logic và 15/15 test giao diện đều đạt**. Ngoài ra đã kiểm tra: toàn bộ liên kết và ảnh nội bộ không bị hỏng, các trang không tràn ngang ở 360px và 768px, và máy chủ cục bộ chặn truy cập ra ngoài thư mục dự án.
+Khi chạy trên trình duyệt Microsoft Edge (chế độ không giao diện), **31/31 test logic và 28/28 test giao diện đều đạt**. Ngoài ra đã kiểm tra: toàn bộ liên kết và ảnh nội bộ không bị hỏng, các trang không tràn ngang ở 360px và 768px (đã bổ sung responsive cho footer, bộ lọc, đánh giá và trang giới thiệu), và máy chủ cục bộ chặn truy cập ra ngoài thư mục dự án.
 
 Trong quá trình làm, nhóm gặp và sửa các lỗi sau:
 
@@ -281,6 +283,10 @@ Trong quá trình làm, nhóm gặp và sửa các lỗi sau:
 |---|---|
 | Website cũ viết cứng 100 sản phẩm trong một file HTML 98KB, nội dung nằm sau thẻ `</html>`, có liên kết tới trang chưa tồn tại và tên ảnh sai | Dựng lại theo cấu trúc đề; tách dữ liệu ra JSON; đổi tên ảnh sang chữ thường không dấu |
 | Giá cũ trong thẻ sản phẩm bị tràn ở màn hình hẹp | Cho giá cũ xuống dòng ở độ rộng dưới 576px |
+| Ảnh nền banner và khối tầm nhìn/sứ mệnh lấy từ Unsplash/Pinterest bị chính sách bảo mật (CSP) của server chặn | Tải 4 ảnh về lưu trong `assets/images/` |
+| Bốn ảnh trong menu "Sản phẩm" bị hỏng do sai tên file (ví dụ `ysl-babydoll.jpg`) | Trỏ lại đúng ảnh có trong thư mục |
+| Trang chi tiết hiển thị giá chai 50ml thay vì giá niêm yết vì ô dung tích mặc định là 50ml | Đặt mặc định 100ml |
+| Footer, bộ lọc, khối đánh giá và trang giới thiệu bị tràn ngang trên điện thoại (360px) | Bổ sung quy tắc responsive trong `app.css` |
 | Cấu hình Nginx chặn thư mục `tests/`, `docs/` có thể bị bỏ qua vì thứ tự khớp `location` | Đưa khối chặn lên trước các khối khớp theo đuôi file |
 
 ## Kiểm thử thủ công (nhóm tự điền)
@@ -338,6 +344,8 @@ TODO: nhóm bổ sung minh chứng cho giá trị sử dụng (khảo sát nhanh
 - Giá, giảm giá, mã giảm giá và thông tin liên hệ là dữ liệu giả lập; hệ số giá chai 50ml (60%) là giả định của nhóm.
 - Phân loại nam/nữ/unisex trong `products.json` do nhóm tự gán theo tên sản phẩm nên chưa phải phân loại chính thức của hãng.
 - Header và footer được lặp ở 7 file HTML nên khi đổi menu phải sửa cả 7 trang.
+- Hai tab Tom Ford và YSL ở khối thương hiệu của trang chủ vẫn là nội dung tạm của bản thiết kế đầu (3 thẻ giống nhau, YSL chưa có ảnh); nhóm cần thay bằng sản phẩm thật.
+- Một số mục trong menu (Flash Sale, Tin tức, chính sách giao hàng/đổi trả, điều khoản) chưa có trang riêng nên đang trỏ về trang gần nhất.
 - Ảnh sản phẩm thu thập từ Internet, thuộc quyền của chủ sở hữu và chỉ dùng cho mục đích học tập.
 - Giỏ hàng chỉ lưu trong trình duyệt; chưa có đăng nhập, thanh toán và đồng bộ giữa các thiết bị.
 - Chưa đo Lighthouse và chưa kiểm thử với trình đọc màn hình.
@@ -366,9 +374,10 @@ TODO: mỗi thành viên bổ sung phần mình đã tự viết hoặc tự s�
 | Bootstrap 4.6.2 | MIT – getbootstrap.com |
 | jQuery 3.6.4 | MIT – jquery.com |
 | Font Awesome 6.5.2 | Icons CC BY 4.0, Fonts SIL OFL, Code MIT – fontawesome.com |
-| Google Fonts: Montserrat, Playfair Display | SIL OFL – fonts.google.com |
+| Google Fonts: Montserrat, Bodoni Moda, Plus Jakarta Sans | SIL OFL – fonts.google.com |
 | Ảnh sản phẩm và logo | Ảnh thương hiệu thu thập từ Internet; chỉ dùng cho học tập |
-| Dữ liệu `products.json` | Dữ liệu giả lập do nhóm nhập |
+| Ảnh nền banner và khối tầm nhìn/sứ mệnh (4 ảnh) | Unsplash và Pinterest, đã tải về lưu cùng dự án vì server chỉ cho phép ảnh từ chính website; thuộc quyền của chủ sở hữu, chỉ dùng cho học tập |
+| Dữ liệu `products.json`, `home.json` | Dữ liệu giả lập do nhóm nhập |
 
 # Kết luận
 

@@ -1,6 +1,6 @@
 # Bảng test case
 
-Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST15) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 15/15 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
+Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST28) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 28/28 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
 
 ## A. Công cụ tính giá (`Stamv.calc.compute`)
 
@@ -50,26 +50,38 @@ Quy tắc: giá 50ml = 60% giá 100ml làm tròn nghìn đồng; mã STAMV10 gi�
 | TC30 | `priceForSize(2999000, 50)` | `1.799.000đ` (làm tròn nghìn) |
 | TC31 | `normalizeText("  Đào Hương  ")` | `dao huong` |
 
-## D. Thao tác giao diện (smoke test)
+## D. Thao tác giao diện (smoke test, `tests/smoke.html`)
 
 | Mã | Thao tác | Mong đợi |
 |---|---|---|
-| ST01 | Mở trang chủ | 8 sản phẩm nổi bật tải bằng AJAX |
-| ST02 | Mở danh mục | 12 thẻ ở trang 1 |
-| ST03 | Phân trang | 9 trang + 2 nút trước/sau |
-| ST04 | Tìm “SAUVAGE” | Chỉ hiện sản phẩm có “sauvage” |
-| ST05 | Tìm từ khóa không tồn tại | Hiện thông báo “không tìm thấy” |
-| ST06 | Lọc DIOR + giá tăng dần | Chỉ DIOR, giá tăng dần |
-| ST07 | Chi tiết `?id=dior-sauvage-edt` | Đúng tên “Sauvage EDT” |
-| ST08 | Chọn 50ml | Giá đổi |
-| ST09 | Thêm vào giỏ | Huy hiệu giỏ = 1 |
-| ST10 | Chi tiết với id sai | Thông báo lỗi thân thiện |
-| ST11 | Mở công cụ tính | Danh sách sản phẩm được nạp |
-| ST12 | Tính với số lượng 2 | Hiện kết quả có đơn vị đ |
-| ST13 | Số lượng 0 | Lỗi cạnh trường, ẩn kết quả |
-| ST14 | Gửi form liên hệ rỗng | 6 trường báo lỗi |
-| ST15 | Gửi form hợp lệ | Hiện alert thành công |
-
+| ST01 | Mở trang chủ | 5 khối × 5 sản phẩm tải bằng AJAX từ `home.json` |
+| ST02 | Xem giá ở trang chủ | Giá có định dạng `… VNĐ` |
+| ST03 | Bấm tab CHANEL | Hiện danh sách Chanel, ẩn danh sách Gucci |
+| ST04 | Thêm sản phẩm trang chủ vào giỏ | Huy hiệu giỏ = 1 |
+| ST05 | Bấm biểu tượng giỏ hàng | Mở modal có 1 dòng |
+| ST06 | Mở trang sản phẩm | 20 thẻ ở trang 1 |
+| ST07 | Phân trang | 5 nút số trang (100 sp / 20) |
+| ST08 | Tiêu đề trang sản phẩm | Hiện `(100)` |
+| ST09 | Tìm “SAUVAGE” | Chỉ hiện sản phẩm có “sauvage”, không phân biệt hoa thường |
+| ST10 | Tìm từ khóa không tồn tại | Hiện thông báo không có kết quả |
+| ST11 | Lọc DIOR + sắp xếp giá tăng dần | Chỉ DIOR, giá tăng dần |
+| ST12 | Lọc mức giá 2–6 triệu | Mọi giá nằm trong [2.000.000; 6.000.000) |
+| ST13 | Sang trang 2 | Vẫn 20 thẻ, hiện “Trang 2 / 5” |
+| ST14 | Mở `?category=nu` | Chỉ hiện nước hoa nữ, ô “Nước hoa nữ” được tick |
+| ST15 | Mở `?flash=1` | Tiêu đề FLASH SALE và có sản phẩm |
+| ST16 | Mở chi tiết `?id=dior-sauvage-edt` | Hiện đúng tên “Sauvage EDT” |
+| ST17 | Chi tiết sau khi tải | Khối nội dung chính được hiển thị |
+| ST18 | Đổi sang 50ml | Giá thay đổi |
+| ST19 | Thêm vào giỏ ở trang chi tiết | Huy hiệu giỏ = 1 |
+| ST20 | Chi tiết với id sai | Thông báo lỗi, ẩn nội dung |
+| ST21 | Chi tiết với liên kết kiểu cũ (`ten`, `gia`…) | Hiện đúng tên và giá |
+| ST22 | Mở công cụ tính | Danh sách sản phẩm được nạp |
+| ST23 | Tính với số lượng 2 | Hiện kết quả có đơn vị đ |
+| ST24 | Số lượng 0 | Lỗi cạnh trường, ẩn kết quả |
+| ST25 | Gửi form liên hệ rỗng | 3 trường bắt buộc báo lỗi |
+| ST26 | SĐT `0123456789` | Bị từ chối |
+| ST27 | Form hợp lệ | Hiện alert thành công |
+| ST28 | Mở trang câu hỏi | Có từ 5 mục `<details>` |
 ## E. Kiểm thử thủ công (nhóm tự điền trước khi nộp)
 
 | Hạng mục | Cách kiểm | Kết quả / ngày / người |

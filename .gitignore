@@ -15,9 +15,6 @@ desktop.ini
 *.key
 id_rsa*
 
-# Video nền dung lượng lớn (nếu dùng, nén lại hoặc dùng Git LFS)
-*.mp4
-*.mov
 
 # Tệp khóa tạm của Microsoft Office
 ~$*
