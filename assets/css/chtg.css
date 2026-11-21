@@ -16,18 +16,7 @@ body {
     color: #333333;
     line-height: 1.6;
 }
-:root {
-    --do-dam: #420A0F;
-    --do-vang: #661017;
-    --do-chinh: #80151E;
-    --do-nhat: #9B1B28;
-    --vang-chinh: #D4AF37;
-    --vang-nhat: #F4E09E;
-    --nen-kem: #FDFBF7;
-    --nen-trang: #FFFFFF;
-    --chu-dam: #420A0F;
-    --chu-xam: #555555;
-}
+
 a {
     text-decoration: none;
     color: inherit;
@@ -54,7 +43,7 @@ button {
         #80151E,
         #420A0F
     );
-    color: var(--vang-nhat);
+    color: #F4E09E;
     text-align: center;
     padding: 10px 15px;
     font-size: 12px;
@@ -63,7 +52,7 @@ button {
 }
 .thanh-thong-bao i {
     margin-right: 8px;
-    color: var(--vang-chinh);
+    color: #D4AF37;
 }
 /* =====================================
    3. HEADER
@@ -98,11 +87,11 @@ button {
     border-radius: 50%;
     background: linear-gradient(
         135deg,
-        var(--do-nhat),
-        var(--do-dam)
+        #9B1B28,
+        #420A0F
     );
-    color: var(--vang-nhat);
-    border: 1px solid var(--vang-chinh);
+    color: #F4E09E;
+    border: 1px solid #D4AF37;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -116,13 +105,13 @@ button {
     font-family: 'Playfair Display', serif;
     font-size: 32px;
     font-weight: 800;
-    color: var(--do-chinh);
+    color: #80151E;
     line-height: 1;
 }
 
 .logo-noi-dung small {
     display: block;
-    color: var(--do-nhat);
+    color: #9B1B28;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -142,7 +131,7 @@ button {
     transition: 0.3s;
 }
 .menu-chinh a:hover {
-    color: var(--do-nhat);
+    color: #9B1B28;
 }
 /* Nút gọi điện */
 .nut-goi {
@@ -153,8 +142,8 @@ button {
     border-radius: 40px;
     background: linear-gradient(
         135deg,
-        var(--do-nhat),
-        var(--do-chinh)
+        #9B1B28,
+        #80151E
     );
     color: white;
     font-size: 14px;
@@ -167,7 +156,7 @@ button {
     box-shadow: 0 8px 20px rgba(155, 27, 40, 0.35);
 }
 .nut-goi i {
-    color: var(--vang-nhat);
+    color: #F4E09E;
 }
 /* =====================================
    4. BANNER CHÍNH
@@ -175,7 +164,7 @@ button {
 .banner-chinh {
     position: relative;
     min-height: 620px;
-    background: var(--do-dam);
+    background: #420A0F;
     color: white;
     display: flex;
     align-items: center;
@@ -213,14 +202,14 @@ button {
     border-radius: 40px;
     border: 1px solid rgba(212, 175, 55, 0.5);
     background: rgba(212, 175, 55, 0.1);
-    color: var(--vang-nhat);
+    color: #F4E09E;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 25px;
 }
 .nhan-banner i {
-    color: var(--vang-chinh);
+    color: #D4AF37;
 }
 /* Tiêu đề */
 .noi-dung-banner h1 {
@@ -268,7 +257,7 @@ button {
     left: 25px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--vang-chinh);
+    color: #D4AF37;
     font-size: 20px;
 }
 
@@ -287,7 +276,7 @@ button {
 }
 
 .khung-tim-kiem input:focus {
-    border-color: var(--vang-chinh);
+    border-color: #D4AF37;
     box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.15);
 }
 
@@ -307,7 +296,7 @@ button {
 }
 
 .nut-xoa:hover {
-    color: var(--do-nhat);
+    color: #9B1B28;
 }
 
 
@@ -349,26 +338,26 @@ button {
 
 .nut-danh-muc i {
     margin-right: 7px;
-    color: var(--vang-chinh);
+    color: #D4AF37;
 }
 
 .nut-danh-muc:hover {
     background: #FDF2F3;
-    color: var(--do-nhat);
+    color: #9B1B28;
 }
 
 .nut-danh-muc.dang-chon {
     background: linear-gradient(
         135deg,
-        var(--do-nhat),
-        var(--do-chinh)
+        #9B1B28,
+        #80151E
     );
     color: white;
     box-shadow: 0 5px 15px rgba(155, 27, 40, 0.25);
 }
 
 .nut-danh-muc.dang-chon i {
-    color: var(--vang-nhat);
+    color: #F4E09E;
 }
 
 
@@ -423,7 +412,7 @@ button {
         #F3EAD7,
         #FDFBF7
     );
-    color: var(--do-dam);
+    color: #420A0F;
     border: 1px solid #E8D7B5;
 }
 
@@ -433,7 +422,7 @@ button {
 
 .thong-tin-danh-muc > span {
     display: block;
-    color: var(--vang-chinh);
+    color: #D4AF37;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -465,7 +454,7 @@ button {
     height: 200px;
     object-fit: cover;
     border-radius: 25px;
-    border: 3px solid var(--vang-chinh);
+    border: 3px solid #D4AF37;
     transform: rotate(3deg);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     transition: 0.4s;
@@ -495,8 +484,8 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--do-nhat);
-    color: var(--vang-nhat);
+    background: #9B1B28;
+    color: #F4E09E;
     border-radius: 18px;
     font-size: 25px;
     box-shadow: 0 5px 12px rgba(66, 10, 15, 0.2);
@@ -504,7 +493,7 @@ button {
 
 .tieu-de-danh-muc h2 {
     font-family: 'Playfair Display', serif;
-    color: var(--do-dam);
+    color: #420A0F;
     font-size: 36px;
     font-weight: 700;
 }
@@ -553,7 +542,7 @@ button {
     align-items: center;
     gap: 18px;
     font-family: 'Playfair Display', serif;
-    color: var(--do-dam);
+    color: #420A0F;
     font-size: 23px;
     font-weight: 600;
 }
@@ -568,7 +557,7 @@ button {
     justify-content: center;
     background: #FDF2F3;
     border: 1px solid #F8C5C8;
-    color: var(--do-nhat);
+    color: #9B1B28;
     font-size: 16px;
     font-weight: 700;
 }
@@ -584,14 +573,14 @@ button {
     align-items: center;
     justify-content: center;
     background: #F9F5EC;
-    color: var(--do-nhat);
+    color: #9B1B28;
     font-size: 20px;
     transition: 0.3s;
 }
 
 .faq-item.dang-mo .nut-mo-rong {
     background: #FDF2F3;
-    color: var(--do-nhat);
+    color: #9B1B28;
 }
 
 /* Nội dung trả lời */
@@ -614,14 +603,14 @@ button {
 .noi-dung-tra-loi {
     padding: 30px;
     border-top: 1px solid #F0EEEE;
-    border-left: 5px solid var(--do-nhat);
+    border-left: 5px solid #9B1B28;
     color: #475569;
     font-size: 17px;
     line-height: 1.9;
 }
 
 .noi-dung-tra-loi strong {
-    color: var(--do-chinh);
+    color: #80151E;
 }
 
 .ghi-chu {
@@ -634,7 +623,7 @@ button {
 }
 
 .ghi-chu i {
-    color: var(--do-nhat);
+    color: #9B1B28;
     margin-right: 5px;
 }
 
@@ -680,28 +669,28 @@ button {
 
 .hang-the p {
     margin-top: 10px;
-    color: var(--vang-chinh);
+    color: #D4AF37;
     font-size: 13px;
     font-weight: 600;
 }
 
 .hang-the-vang {
     background: #FDFBF4;
-    border-color: var(--vang-chinh);
+    border-color: #D4AF37;
 }
 
 .hang-the-kim-cuong {
-    background: var(--do-dam);
-    border-color: var(--vang-chinh);
+    background: #420A0F;
+    border-color: #D4AF37;
 }
 
 .hang-the-kim-cuong span,
 .hang-the-kim-cuong strong {
-    color: var(--vang-nhat);
+    color: #F4E09E;
 }
 
 .hang-the-kim-cuong p {
-    color: var(--vang-chinh);
+    color: #D4AF37;
 }
 
 /* Nồng độ nước hoa */
@@ -720,7 +709,7 @@ button {
 }
 
 .muc-nong-do h4 {
-    color: var(--do-nhat);
+    color: #9B1B28;
     font-family: 'Playfair Display', serif;
     font-size: 19px;
     margin-bottom: 10px;
@@ -736,14 +725,14 @@ button {
 }
 
 .muc-dac-biet {
-    background: var(--do-dam);
-    border-color: var(--vang-chinh);
+    background: #420A0F;
+    border-color: #D4AF37;
 }
 
 .muc-dac-biet h4,
 .muc-dac-biet p,
 .muc-dac-biet strong {
-    color: var(--vang-nhat);
+    color: #F4E09E;
 }
 
 
@@ -773,7 +762,7 @@ button {
 }
 
 .feedback-btn:hover {
-    color: var(--do-nhat);
+    color: #9B1B28;
 }
 
 .feedback-btn:disabled {
@@ -804,13 +793,13 @@ button {
     align-items: center;
     justify-content: center;
     background: #FDF2F3;
-    color: var(--do-nhat);
+    color: #9B1B28;
     font-size: 30px;
 }
 
 .khong-co-ket-qua h3 {
     font-family: 'Playfair Display', serif;
-    color: var(--do-dam);
+    color: #420A0F;
     font-size: 26px;
     margin-bottom: 10px;
 }
@@ -824,13 +813,13 @@ button {
     padding: 13px 25px;
     border: none;
     border-radius: 30px;
-    background: var(--do-nhat);
+    background: #9B1B28;
     color: white;
     font-weight: 700;
 }
 
 .nut-do:hover {
-    background: var(--do-dam);
+    background: #420A0F;
 }
 
 
@@ -855,7 +844,7 @@ button {
 
 .thong-tin-lien-he > span {
     display: block;
-    color: var(--vang-chinh);
+    color: #D4AF37;
     font-family: 'Playfair Display', serif;
     font-size: 20px;
     font-style: italic;
@@ -863,7 +852,7 @@ button {
 }
 
 .thong-tin-lien-he h2 {
-    color: var(--do-dam);
+    color: #420A0F;
     font-family: 'Playfair Display', serif;
     font-size: 43px;
     margin-bottom: 20px;
@@ -898,7 +887,7 @@ button {
     align-items: center;
     justify-content: center;
     background: #FDF2F3;
-    color: var(--do-nhat);
+    color: #9B1B28;
 }
 
 /* Form bên phải */
@@ -921,7 +910,7 @@ button {
 }
 
 .truong-nhap label {
-    color: var(--do-dam);
+    color: #420A0F;
     font-size: 14px;
     font-weight: 700;
 }
@@ -943,7 +932,7 @@ button {
 .truong-nhap input:focus,
 .truong-nhap select:focus,
 .truong-nhap textarea:focus {
-    border-color: var(--do-nhat);
+    border-color: #9B1B28;
     box-shadow: 0 0 0 3px rgba(155, 27, 40, 0.1);
 }
 
@@ -970,10 +959,10 @@ button {
     border-radius: 17px;
     background: linear-gradient(
         135deg,
-        var(--do-nhat),
-        var(--do-chinh)
+        #9B1B28,
+        #80151E
     );
-    color: var(--vang-nhat);
+    color: #F4E09E;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -1043,10 +1032,10 @@ button {
 }
 
 .nut-dien-thoai {
-    background: var(--do-nhat);
-    color: var(--vang-nhat);
+    background: #9B1B28;
+    color: #F4E09E;
     font-size: 23px;
-    border-color: var(--vang-chinh);
+    border-color: #D4AF37;
 }
 
 .nut-zalo:hover,
@@ -1060,7 +1049,7 @@ button {
 ===================================== */
 
 .chan-trang {
-    background: var(--do-dam);
+    background: #420A0F;
     color: #F3EAD7;
     border-top: 1px solid rgba(212, 175, 55, 0.3);
     padding: 55px 25px 0;
@@ -1090,7 +1079,7 @@ button {
 }
 
 .chan-trang h4 {
-    color: var(--vang-chinh);
+    color: #D4AF37;
     font-family: 'Playfair Display', serif;
     font-size: 17px;
     margin-bottom: 20px;
@@ -1102,7 +1091,7 @@ button {
 }
 
 .lien-he-vip i {
-    color: var(--vang-chinh);
+    color: #D4AF37;
     margin-right: 10px;
 }
 
@@ -1125,8 +1114,8 @@ button {
 }
 
 .danh-sach-mang-xa-hoi a:hover {
-    background: var(--vang-chinh);
-    color: var(--do-dam);
+    background: #D4AF37;
+    color: #420A0F;
 }
 
 .ban-quyen {
