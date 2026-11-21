@@ -1,0 +1,169 @@
+/* site-chrome.css - header, thanh thong bao va footer CHUNG cua website, tach tu lienhestyle.css de dung ben canh CSS rieng cua trang FAQ.
+   Chi chua cac quy tac cua header/footer, khong co reset toan cuc (body, *, img...). */
+.top-bar, .header, .chan-trang-web { font-family: "Montserrat", sans-serif; }
+.top-bar, .header, .chan-trang-web { color: #171717; line-height: normal; }
+.top-bar {height: 50px;
+  background-color: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  overflow: hidden;}
+.top-bar-content {display: flex;
+  width: max-content;
+  gap: 20px;
+  animation: chaychu 20s linear infinite;}
+.top-bar-content span {white-space: nowrap; 
+  font-size: 14px;
+  font-weight: 600;}
+@keyframes chaychu {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.header {height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 0 70px;
+  background: #ffffff;}
+.logo {width: 220px;
+  flex-shrink: 0;}
+.logo a {display: inline-block;}
+.logo img {width: 140px;
+  height: auto;
+  display: block; 
+  object-fit: contain;}
+.main-menu {flex: 1; 
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;}
+.main-menu a {display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.3s ease;}
+.main-menu a.active {color: #b51f2b;
+  font-weight: 600;}
+.main-menu a:hover {color: #b51f2b;}
+.main-menu a i {font-size: 10px;}
+.header-actions {display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;}
+.fragrance-button {min-width: 180px; 
+  height: 62px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  background: #b51f2b;
+  border-radius: 18px; 
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3; 
+  transition: all 0.3s ease;}
+.fragrance-button i {font-size: 21px;}
+.fragrance-button:hover {background: #8f1721;
+  transform: translateY(-2px);}
+.action-icon {position: relative; 
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b51f2b;
+  border: 1px solid #b51f2b;
+  border-radius: 50%;
+  font-size: 19px;
+  transition: all 0.3s ease;}
+.action-icon:hover {color: #ffffff;
+  background: #b51f2b;}
+.cart-count {position: absolute;
+  top: -5px;
+  right: -3px;
+  width: 19px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #b51f2b;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;}
+.chan-trang-web {padding: 60px 20px 25px;
+  background: #171717;
+  color: #ffffff;}
+.cac-cot-chan-trang {max-width: 1280px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  align-items: flex-start;}
+.cot-chan-trang {display: flex;
+  flex-direction: column;}
+.logo-thuong-hieu-chan-trang {display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  text-decoration: none;
+  width: fit-content;}
+.chu-logo {color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;}
+.chu-a-logo {color: #a51d32;}
+.logo-nuoc-hoa {color: #888888;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 4px;}
+.mo-ta-chan-trang {max-width: 280px;
+  margin: 0 0 18px 0;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;}
+.mang-xa-hoi {display: flex;
+  gap: 15px;}
+.mang-xa-hoi a {text-decoration: none;
+  font-size: 14px;
+  color: #eeeeee;
+  transition: all 0.25s ease;
+  display: inline-block;}
+.mang-xa-hoi a:hover {color: #a51d32;
+  transform: translateX(4px);}
+.tieu-de-chan-trang {margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;}
+.danh-muc-chan-trang,
+.danh-sach-lien-he {list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;}
+.danh-muc-chan-trang a,
+.danh-sach-lien-he a {text-decoration: none;
+  font-size: 14px;
+  color: #888888;
+  transition: all 0.25s ease;
+  display: inline-block;}
+.danh-muc-chan-trang a:hover,
+.danh-sach-lien-he a:hover {color: #a51d32;
+  transform: translateX(4px);}
+.ban-quyen {padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+  text-align: center;
+  color: #888888;
+  font-size: 14px;}
