@@ -37,9 +37,9 @@
 - **Ngày:** 21/11/2026
 - **Mục đích:** Đưa trang `CHTG.html` + `CHTG.css` của nhóm vào website thay trang FAQ cũ. Ban đầu giữ header/footer riêng của nhóm; sau đó nhóm yêu cầu dùng header/footer chung của website để có menu đầy đủ và giỏ hàng.
 - **Tóm tắt prompt:** “Đây là phần nhóm tôi làm, thêm vào nhé rồi tôi gửi CSS.”
-- **Đầu ra đã dùng:** `pages/faq.html` (chuyển từ file của nhóm: bỏ `onclick` inline, thêm nhãn truy cập và khung báo lỗi), `assets/js/chtg.js` (accordion, tìm kiếm, lọc danh mục, phản hồi, form có kiểm tra; file `CHTG.js` của nhóm không có nên viết mới theo markup), `assets/css/chtg-extra.css`, `assets/css/site-chrome.css` (trích phần header/footer chung từ `lienhestyle.css`). CSS của nhóm giữ nguyên, chỉ đổi 1 ảnh nền từ Unsplash sang ảnh lưu cùng dự án vì CSP của server.
+- **Đầu ra đã dùng:** `pages/faq.html` (chuyển từ file của nhóm: bỏ `onclick` inline, thêm nhãn truy cập và khung báo lỗi), `assets/js/chtg.js` (ban đầu AI viết theo markup vì chưa có file JS của nhóm; sau khi nhóm gửi `CHTG.js` thì thay bằng code của nhóm, AI chỉ thêm các đoạn đánh dấu `[TÍCH HỢP]`: nối sự kiện thay cho `onclick` bị CSP chặn, thuộc tính truy cập, tìm kiếm không dấu, kiểm tra dữ liệu form), `assets/css/chtg-extra.css`, `assets/css/site-chrome.css` (trích phần header/footer chung từ `lienhestyle.css`). CSS của nhóm giữ nguyên, chỉ đổi 1 ảnh nền từ Unsplash sang ảnh lưu cùng dự án vì CSP của server.
 - **Cách kiểm chứng đã thực hiện:** 10 test mới trong `tests/smoke.html` (tổng 37/37 đạt), ảnh chụp desktop và điện thoại.
-- **Cách kiểm chứng nhóm còn phải làm:** `TODO` nếu nhóm đã có `CHTG.js` riêng, so với `chtg.js` và hợp nhất; `TODO` đọc và giải thích được file JS này.
+- **Cách kiểm chứng nhóm còn phải làm:** `TODO` đọc và giải thích được `chtg.js` (phần của nhóm và các đoạn `[TÍCH HỢP]`).
 - **File/commit liên quan:** `TODO`
 ## Entry 04 – (mẫu, nhóm tự điền cho các lần dùng AI sau)
 

@@ -1,6 +1,6 @@
 # Bảng test case
 
-Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST40) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 40/40 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
+Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST42) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 42/42 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
 
 ## A. Công cụ tính giá (`Stamv.calc.compute`)
 
@@ -85,13 +85,14 @@ Quy tắc: giá 50ml = 60% giá 100ml làm tròn nghìn đồng; mã STAMV10 gi�
 | ST28b | Header/footer của trang FAQ | Dùng header/footer chung: menu 7 mục, nút giỏ hàng, footer; không còn header riêng |
 | ST28c | Menu | Mục “Câu hỏi thường gặp” được đánh dấu |
 | ST28d | Bấm giỏ hàng ở header | Mở modal giỏ hàng |
-| ST29 | Bấm một câu hỏi | Mở (class `active`, `dang-mo`, `aria-expanded=true`) |
-| ST30 | Bấm lần nữa | Đóng |
-| ST31 | Tìm “VIP” | Chỉ còn các câu liên quan, không phân biệt hoa thường |
+| ST29 | Mở trang FAQ | Mặc định mở câu hỏi đầu tiên (`active`, `dang-mo`, `aria-expanded=true`) |
+| ST30 | Bấm câu đang mở / bấm lại | Đóng, rồi mở lại |
+| ST31 | Tìm “VIP” | Chỉ còn câu liên quan (không phân biệt hoa thường) và tự mở các câu khớp |
+| ST31b | Tìm “the vip” (không dấu) | Vẫn thấy câu về thẻ VIP |
 | ST32 | Tìm từ khóa không tồn tại | Hiện khối “Không tìm thấy câu hỏi phù hợp” |
-| ST33 | Bấm “Đặt lại tìm kiếm” | Trả về đủ 8 câu |
+| ST33 | Bấm “Đặt lại tìm kiếm” | Trả về đủ 8 câu, xóa từ khóa |
 | ST34 | Lọc danh mục “Đặt hàng” | Chỉ còn 1 câu |
-| ST35 | Bấm “Có (n)” | Tăng thành n+1 và khóa nút |
+| ST35 | Bấm “Có” | Hiện “Cảm ơn bạn!” và khóa cả hai nút phản hồi |
 | ST36 | Gửi form rỗng | 3 trường báo lỗi |
 | ST37 | Form hợp lệ | Hiện thông báo gửi thành công |
 ## E. Kiểm thử thủ công (nhóm tự điền trước khi nộp)
