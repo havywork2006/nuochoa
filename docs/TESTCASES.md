@@ -1,6 +1,6 @@
 # Bảng test case
 
-Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST28) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 28/28 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
+Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST37) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 37/37 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
 
 ## A. Công cụ tính giá (`Stamv.calc.compute`)
 
@@ -81,7 +81,16 @@ Quy tắc: giá 50ml = 60% giá 100ml làm tròn nghìn đồng; mã STAMV10 gi�
 | ST25 | Gửi form liên hệ rỗng | 3 trường bắt buộc báo lỗi |
 | ST26 | SĐT `0123456789` | Bị từ chối |
 | ST27 | Form hợp lệ | Hiện alert thành công |
-| ST28 | Mở trang câu hỏi | Có từ 5 mục `<details>` |
+| ST28 | Mở trang câu hỏi | Có 8 câu hỏi |
+| ST29 | Bấm một câu hỏi | Mở (class `active`, `dang-mo`, `aria-expanded=true`) |
+| ST30 | Bấm lần nữa | Đóng |
+| ST31 | Tìm “VIP” | Chỉ còn các câu liên quan, không phân biệt hoa thường |
+| ST32 | Tìm từ khóa không tồn tại | Hiện khối “Không tìm thấy câu hỏi phù hợp” |
+| ST33 | Bấm “Đặt lại tìm kiếm” | Trả về đủ 8 câu |
+| ST34 | Lọc danh mục “Đặt hàng” | Chỉ còn 1 câu |
+| ST35 | Bấm “Có (n)” | Tăng thành n+1 và khóa nút |
+| ST36 | Gửi form rỗng | 3 trường báo lỗi |
+| ST37 | Form hợp lệ | Hiện thông báo gửi thành công |
 ## E. Kiểm thử thủ công (nhóm tự điền trước khi nộp)
 
 | Hạng mục | Cách kiểm | Kết quả / ngày / người |
