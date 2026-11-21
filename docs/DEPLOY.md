@@ -1,8 +1,8 @@
 # Triển khai lên VPS Linux (Nginx)
 
-## Cấu hình đang chạy thật (nuochoa.zafago.com)
+## Cấu hình đang chạy thật (nuochoa.demoproject.io.vn)
 
-Website đang chạy tại **https://nuochoa.zafago.com** trên server do người quản lý Zafago vận hành. Phần dưới đây là hướng dẫn chung; với server này cần lưu ý:
+Website đang chạy tại **https://nuochoa.demoproject.io.vn** trên server do người quản lý Zafago vận hành. Phần dưới đây là hướng dẫn chung; với server này cần lưu ý:
 
 | Hạng mục | Giá trị / quy tắc |
 |---|---|
