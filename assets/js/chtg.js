@@ -1,177 +1,330 @@
-/**
- * chtg.js - Trang "Câu hỏi thường gặp" (Giải đáp thắc mắc):
- *  1. Accordion mở/đóng từng câu hỏi
- *  2. Tìm kiếm không phân biệt hoa/thường, dấu + lọc theo danh mục
- *  3. Nút "Câu trả lời này có hữu ích không?"
- *  4. Form gửi câu hỏi có kiểm tra dữ liệu (mô phỏng, không gửi đi đâu)
- * Phụ thuộc: jQuery, core.js, validation.js
- */
-(function (window, $) {
-  "use strict";
+// =====================================
+// chtg.js - Trang "Câu hỏi thường gặp"
+// Code của nhóm (CHTG.js). Các chỗ do tích hợp vào website thêm/sửa được đánh dấu
+// bằng chú thích [TÍCH HỢP]:
+//  - Server có CSP "script-src 'self'" nên không dùng được onclick="..." trong HTML:
+//    các nút được nối sự kiện bằng addEventListener (mục 9).
+//  - Thêm thuộc tính truy cập (aria-expanded, aria-controls) cho accordion.
+//  - Tìm kiếm không phân biệt dấu; không tìm trong dòng "câu trả lời có hữu ích không".
+//  - Form có kiểm tra dữ liệu (dùng validation.js) trước khi hiện thông báo.
+// =====================================
 
-  var Stamv = window.Stamv;
-  var HIDDEN = "an"; // class ẩn phần tử của bản thiết kế
-  var state = { q: "", cat: "all" };
+// =====================================
+// 1. KHỞI TẠO CÁC THÀNH PHẦN
+// =====================================
+document.addEventListener("DOMContentLoaded", function () {
+    const cacNutCauHoi = document.querySelectorAll(".accordion-header");
+    const oTimKiem = document.getElementById("searchInput");
+    const nutXoaTimKiem = document.getElementById("clearSearch");
+    const cacNutDanhMuc = document.querySelectorAll(".nut-danh-muc");
+    const cacDanhMuc = document.querySelectorAll(".faq-category");
+    const cacCauHoi = document.querySelectorAll(".faq-item");
+    const thongBaoKhongCo = document.getElementById("noResults");
+    const bieuMau = document.getElementById("faqForm");
+    const thongBaoGui = document.getElementById("formToast");
 
-  /* 1. Accordion ------------------------------------------------------------ */
-  function initAccordion() {
-    $(".faq-item").each(function (i) {
-      var panelId = "faq-panel-" + (i + 1);
-      $(this).find(".accordion-content").attr("id", panelId);
-      $(this).find(".accordion-header").attr("aria-controls", panelId);
-    });
-
-    // Theo CSS của nhóm: phần nội dung mở bằng class "active", mục câu hỏi thêm "dang-mo"
-    $(".accordion-header").on("click", function () {
-      var $item = $(this).closest(".faq-item");
-      var $content = $item.find(".accordion-content");
-      var open = !$content.hasClass("active");
-      $content.toggleClass("active", open);
-      $item.toggleClass("dang-mo", open);
-      $(this).attr("aria-expanded", open ? "true" : "false");
-      $(this)
-        .find(".nut-mo-rong i")
-        .toggleClass("fa-plus", !open)
-        .toggleClass("fa-minus", open);
-    });
-  }
-
-  /* 2. Tìm kiếm + lọc danh mục ----------------------------------------------- */
-  function itemText($item) {
-    // Chỉ tìm trong câu hỏi và câu trả lời, bỏ phần nút phản hồi
-    return Stamv.normalizeText($item.clone().find(".phan-hoi").remove().end().text());
-  }
-
-  function applyFilters() {
-    var keyword = Stamv.normalizeText(state.q);
-    var total = 0;
-
-    $(".faq-category").each(function () {
-      var $category = $(this);
-      var inCategory = state.cat === "all" || $category.attr("data-category") === state.cat;
-      var visible = 0;
-
-      $category.find(".faq-item").each(function () {
-        var match = !keyword || itemText($(this)).indexOf(keyword) > -1;
-        $(this).toggleClass(HIDDEN, !match);
-        if (match) {
-          visible++;
+    // [TÍCH HỢP] Bỏ dấu + chữ thường để tìm kiếm không phân biệt hoa/thường, dấu
+    function chuanHoa(chuoi) {
+        if (window.Stamv && window.Stamv.normalizeText) {
+            return window.Stamv.normalizeText(chuoi);
         }
-      });
-
-      var show = inCategory && visible > 0;
-      $category.toggleClass(HIDDEN, !show);
-      if (show) {
-        total += visible;
-      }
-    });
-
-    $("#noResults").toggleClass(HIDDEN, total > 0);
-    $("#clearSearch").toggleClass(HIDDEN, !state.q);
-  }
-
-  function resetSearch() {
-    state.q = "";
-    state.cat = "all";
-    $("#searchInput").val("");
-    $(".nut-danh-muc").removeClass("dang-chon").attr("aria-pressed", "false");
-    $('.nut-danh-muc[data-cat="all"]').addClass("dang-chon").attr("aria-pressed", "true");
-    applyFilters();
-  }
-
-  function initSearch() {
-    var onInput = Stamv.debounce(function (value) {
-      state.q = $.trim(value).slice(0, 80);
-      applyFilters();
-    }, 200);
-
-    $("#searchInput").on("input", function () {
-      onInput($(this).val());
-    });
-
-    $("#clearSearch").on("click", function () {
-      state.q = "";
-      $("#searchInput").val("").trigger("focus");
-      applyFilters();
-    });
-
-    $("#resetSearch").on("click", function () {
-      resetSearch();
-      $("#searchInput").trigger("focus");
-    });
-
-    $(".nut-danh-muc")
-      .attr("aria-pressed", "false")
-      .on("click", function () {
-        state.cat = $(this).attr("data-cat");
-        $(".nut-danh-muc").removeClass("dang-chon").attr("aria-pressed", "false");
-        $(this).addClass("dang-chon").attr("aria-pressed", "true");
-        applyFilters();
-      });
-    $('.nut-danh-muc[data-cat="all"]').attr("aria-pressed", "true");
-  }
-
-  /* 3. Phản hồi "có hữu ích không" -------------------------------------------- */
-  function initFeedback() {
-    $(document).on("click", ".feedback-btn", function () {
-      var $box = $(this).closest(".phan-hoi");
-      if ($box.hasClass("da-phan-hoi")) {
-        return;
-      }
-      var isUp = $(this).attr("data-vote") === "up";
-      if (isUp) {
-        var match = $(this).text().match(/\((\d+)\)/);
-        if (match) {
-          var count = parseInt(match[1], 10) + 1;
-          $(this).empty().append($("<i>", { class: "fa-solid fa-thumbs-up", "aria-hidden": "true" }), document.createTextNode(" Có (" + count + ")"));
-        }
-      }
-      $box.addClass("da-phan-hoi");
-      $(this).attr("aria-pressed", "true").addClass("dang-chon");
-      $box.find(".feedback-btn").prop("disabled", true);
-      $box.find("> span").first().text("Cảm ơn bạn đã phản hồi!");
-    });
-  }
-
-  /* 4. Form gửi câu hỏi ---------------------------------------------------------- */
-  function initForm() {
-    var $form = $("#faqForm");
-    if (!$form.length) {
-      return;
+        return String(chuoi).toLowerCase();
     }
-    var r = Stamv.validation.rules;
-    var schema = {
-      hoTen: [
-        r.required("Vui lòng nhập họ và tên."),
-        r.minLength(2, "Họ tên cần ít nhất 2 ký tự."),
-        r.maxLength(60, "Họ tên tối đa 60 ký tự."),
-      ],
-      soDienThoai: [
-        r.required("Vui lòng nhập số điện thoại / Zalo."),
-        r.phoneVN("Số điện thoại gồm 10 số, bắt đầu bằng 03/05/07/08/09 (hoặc +84)."),
-      ],
-      noiDung: [
-        r.required("Vui lòng nhập nội dung câu hỏi."),
-        r.minLength(10, "Nội dung cần ít nhất 10 ký tự."),
-        r.maxLength(500, "Nội dung tối đa 500 ký tự."),
-      ],
+
+    // [TÍCH HỢP] Gán id/aria-controls cho từng câu hỏi để trình đọc màn hình hiểu quan hệ nút - nội dung
+    cacCauHoi.forEach(function (cauHoi, i) {
+        const nut = cauHoi.querySelector(".accordion-header");
+        const noiDung = cauHoi.querySelector(".accordion-content");
+        noiDung.id = "faq-panel-" + (i + 1);
+        nut.setAttribute("aria-controls", noiDung.id);
+        nut.setAttribute("aria-expanded", "false");
+    });
+
+    // =====================================
+    // 2. CHỨC NĂNG MỞ / ĐÓNG CÂU HỎI
+    // =====================================
+    cacNutCauHoi.forEach(function (nut) {
+        nut.addEventListener("click", function () {
+            const cauHoi = nut.closest(".faq-item");
+            const noiDung = nut.nextElementSibling;
+            const bieuTuong = nut.querySelector(".nut-mo-rong i");
+            const dangMo = noiDung.classList.contains("active");
+
+            // Đóng câu hỏi nếu đang mở
+            if (dangMo) {
+                noiDung.classList.remove("active");
+                cauHoi.classList.remove("dang-mo");
+                bieuTuong.classList.remove("fa-minus");
+                bieuTuong.classList.add("fa-plus");
+                nut.setAttribute("aria-expanded", "false"); // [TÍCH HỢP]
+            }
+            // Mở câu hỏi nếu đang đóng
+            else {
+                noiDung.classList.add("active");
+                cauHoi.classList.add("dang-mo");
+                bieuTuong.classList.remove("fa-plus");
+                bieuTuong.classList.add("fa-minus");
+                nut.setAttribute("aria-expanded", "true"); // [TÍCH HỢP]
+            }
+        });
+    });
+
+    // Mặc định mở câu hỏi đầu tiên
+    if (cacNutCauHoi.length > 0) {
+        cacNutCauHoi[0].click();
+    }
+
+    // =====================================
+    // 3. CHỨC NĂNG LỌC DANH MỤC
+    // =====================================
+    cacNutDanhMuc.forEach(function (nut) {
+        nut.addEventListener("click", function () {
+            const danhMucDuocChon = nut.getAttribute("data-cat");
+
+            // Đổi trạng thái nút danh mục
+            cacNutDanhMuc.forEach(function (nutKhac) {
+                nutKhac.classList.remove("dang-chon");
+                nutKhac.setAttribute("aria-pressed", "false"); // [TÍCH HỢP]
+            });
+            nut.classList.add("dang-chon");
+            nut.setAttribute("aria-pressed", "true"); // [TÍCH HỢP]
+
+            // Hiển thị danh mục được chọn
+            cacDanhMuc.forEach(function (danhMuc) {
+                const tenDanhMuc = danhMuc.getAttribute("data-category");
+
+                if (
+                    danhMucDuocChon === "all" ||
+                    tenDanhMuc === danhMucDuocChon
+                ) {
+                    danhMuc.style.display = "block";
+                } else {
+                    danhMuc.style.display = "none";
+                }
+            });
+
+            // Xóa nội dung tìm kiếm
+            oTimKiem.value = "";
+            nutXoaTimKiem.classList.add("an");
+            thongBaoKhongCo.classList.add("an");
+
+            // Hiển thị lại toàn bộ câu hỏi
+            cacCauHoi.forEach(function (cauHoi) {
+                cauHoi.style.display = "block";
+            });
+        });
+    });
+
+    // =====================================
+    // 4. CHỨC NĂNG TÌM KIẾM CÂU HỎI
+    // =====================================
+    oTimKiem.addEventListener("input", function () {
+        const tuKhoa = chuanHoa(oTimKiem.value).trim();
+        let tongKetQua = 0;
+
+        // Hiện hoặc ẩn nút xóa
+        if (tuKhoa.length > 0) {
+            nutXoaTimKiem.classList.remove("an");
+        } else {
+            nutXoaTimKiem.classList.add("an");
+        }
+
+        // Khi tìm kiếm thì hiển thị tất cả danh mục trước
+        cacDanhMuc.forEach(function (danhMuc) {
+            danhMuc.style.display = "block";
+        });
+
+        // Kiểm tra từng câu hỏi
+        cacDanhMuc.forEach(function (danhMuc) {
+            let soKetQuaTrongDanhMuc = 0;
+            const danhSachCauHoi = danhMuc.querySelectorAll(".faq-item");
+
+            danhSachCauHoi.forEach(function (cauHoi) {
+                const tieuDe = cauHoi.querySelector(".accordion-header");
+                const noiDung = cauHoi.querySelector(".accordion-content");
+
+                // [TÍCH HỢP] Bỏ dòng "Câu trả lời này có hữu ích không?" khỏi phạm vi tìm
+                const banSaoNoiDung = noiDung.cloneNode(true);
+                const khuPhanHoi = banSaoNoiDung.querySelector(".phan-hoi");
+                if (khuPhanHoi) {
+                    khuPhanHoi.remove();
+                }
+
+                const noiDungTimKiem = chuanHoa(
+                    tieuDe.textContent + " " + banSaoNoiDung.textContent
+                );
+
+                // Nếu có từ khóa phù hợp
+                if (noiDungTimKiem.includes(tuKhoa)) {
+                    cauHoi.style.display = "block";
+                    soKetQuaTrongDanhMuc++;
+                    tongKetQua++;
+
+                    // Tự động mở câu hỏi khi tìm kiếm
+                    if (tuKhoa.length >= 2) {
+                        moCauHoi(cauHoi);
+                    }
+                } else {
+                    cauHoi.style.display = "none";
+                }
+            });
+
+            // Ẩn danh mục không có kết quả
+            if (soKetQuaTrongDanhMuc === 0) {
+                danhMuc.style.display = "none";
+            }
+        });
+
+        // Thông báo khi không tìm thấy kết quả
+        if (tongKetQua === 0) {
+            thongBaoKhongCo.classList.remove("an");
+        } else {
+            thongBaoKhongCo.classList.add("an");
+        }
+    });
+
+    // =====================================
+    // 5. HÀM MỞ CÂU HỎI
+    // =====================================
+    function moCauHoi(cauHoi) {
+        const nut = cauHoi.querySelector(".accordion-header");
+        const noiDung = cauHoi.querySelector(".accordion-content");
+        const bieuTuong = nut.querySelector(".nut-mo-rong i");
+
+        noiDung.classList.add("active");
+        cauHoi.classList.add("dang-mo");
+        bieuTuong.classList.remove("fa-plus");
+        bieuTuong.classList.add("fa-minus");
+        nut.setAttribute("aria-expanded", "true"); // [TÍCH HỢP]
+    }
+
+    // =====================================
+    // 6. XÓA TỪ KHÓA TÌM KIẾM
+    // =====================================
+    nutXoaTimKiem.addEventListener("click", function () {
+        resetSearch();
+    });
+
+    // Hàm đặt lại tìm kiếm
+    window.resetSearch = function () {
+        oTimKiem.value = "";
+        nutXoaTimKiem.classList.add("an");
+        thongBaoKhongCo.classList.add("an");
+
+        // Chọn lại danh mục Tất cả
+        const nutTatCa = document.querySelector(
+            '.nut-danh-muc[data-cat="all"]'
+        );
+        if (nutTatCa) {
+            nutTatCa.click();
+        }
     };
 
-    var timer;
-    Stamv.validation.bindForm($form, schema, function () {
-      var $toast = $("#formToast").removeClass(HIDDEN);
-      $form[0].reset();
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        $toast.addClass(HIDDEN);
-      }, 6000);
-    });
-  }
+    // =====================================
+    // 7. PHẢN HỒI CÂU TRẢ LỜI HỮU ÍCH
+    // =====================================
+    window.handleFeedback = function (nut, coIch) {
+        const khuVuc = nut.parentElement;
+        const cacNutPhanHoi = khuVuc.querySelectorAll(".feedback-btn");
 
-  $(function () {
-    initAccordion();
-    initSearch();
-    initFeedback();
-    initForm();
-  });
-})(window, jQuery);
+        if (coIch) {
+            nut.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> Cảm ơn bạn!';
+            nut.style.color = "#15803D";
+        } else {
+            nut.innerHTML = '<i class="fa-solid fa-check"></i> Đã ghi nhận';
+            nut.style.color = "#15803D";
+        }
+
+        // Không cho bấm lại sau khi phản hồi
+        cacNutPhanHoi.forEach(function (nutPhanHoi) {
+            nutPhanHoi.disabled = true;
+        });
+    };
+
+    // =====================================
+    // 8. GỬI BIỂU MẪU THẮC MẮC
+    // =====================================
+    // [TÍCH HỢP] Kiểm tra dữ liệu bằng validation.js; trả về true nếu hợp lệ
+    function kiemTraBieuMau() {
+        if (!(window.Stamv && window.Stamv.validation)) {
+            return true; // không có thư viện thì cho gửi như bản gốc
+        }
+        const r = window.Stamv.validation.rules;
+        const luat = {
+            hoTen: [
+                r.required("Vui lòng nhập họ và tên."),
+                r.minLength(2, "Họ tên cần ít nhất 2 ký tự."),
+                r.maxLength(60, "Họ tên tối đa 60 ký tự."),
+            ],
+            soDienThoai: [
+                r.required("Vui lòng nhập số điện thoại / Zalo."),
+                r.phoneVN("Số điện thoại gồm 10 số, bắt đầu bằng 03/05/07/08/09 (hoặc +84)."),
+            ],
+            noiDung: [
+                r.required("Vui lòng nhập nội dung câu hỏi."),
+                r.minLength(10, "Nội dung cần ít nhất 10 ký tự."),
+                r.maxLength(500, "Nội dung tối đa 500 ký tự."),
+            ],
+        };
+
+        let truongLoiDauTien = null;
+        Object.keys(luat).forEach(function (ten) {
+            const truong = bieuMau.elements[ten];
+            const loi = window.Stamv.validation.validateValue(truong.value, luat[ten]);
+            const khungLoi = truong.closest(".form-group").querySelector(".invalid-feedback");
+            truong.classList.toggle("is-invalid", !!loi);
+            truong.setAttribute("aria-invalid", loi ? "true" : "false");
+            khungLoi.textContent = loi;
+            if (loi && !truongLoiDauTien) {
+                truongLoiDauTien = truong;
+            }
+        });
+        if (truongLoiDauTien) {
+            truongLoiDauTien.focus();
+            return false;
+        }
+        return true;
+    }
+
+    if (bieuMau) {
+        // [TÍCH HỢP] Sửa đúng thì xóa thông báo lỗi ngay
+        bieuMau.addEventListener("input", function (suKien) {
+            if (suKien.target.classList && suKien.target.classList.contains("is-invalid")) {
+                kiemTraBieuMau();
+            }
+        });
+
+        bieuMau.addEventListener("submit", function (suKien) {
+            // Ngăn trang tự tải lại
+            suKien.preventDefault();
+            // [TÍCH HỢP] Dừng nếu dữ liệu chưa hợp lệ
+            if (!kiemTraBieuMau()) {
+                return;
+            }
+            // Hiển thị thông báo
+            thongBaoGui.classList.remove("an");
+            // Xóa dữ liệu trong biểu mẫu
+            bieuMau.reset();
+            // Tự động ẩn thông báo sau 4 giây
+            setTimeout(function () {
+                thongBaoGui.classList.add("an");
+            }, 4000);
+        });
+    }
+
+    // =====================================
+    // 9. [TÍCH HỢP] NỐI SỰ KIỆN CHO NÚT (thay cho onclick trong HTML)
+    // =====================================
+    document.querySelectorAll(".feedback-btn").forEach(function (nut) {
+        nut.addEventListener("click", function () {
+            window.handleFeedback(nut, nut.getAttribute("data-vote") === "up");
+        });
+    });
+
+    const nutDatLai = document.getElementById("resetSearch");
+    if (nutDatLai) {
+        nutDatLai.addEventListener("click", function () {
+            window.resetSearch();
+        });
+    }
+});
