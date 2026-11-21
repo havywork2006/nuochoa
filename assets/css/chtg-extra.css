@@ -1,0 +1,74 @@
+/* chtg-extra.css - bổ sung cho trang Câu hỏi thường gặp (nạp sau chtg.css):
+   trạng thái lỗi biểu mẫu, ẩn/hiện, truy cập. Không đổi giao diện thiết kế gốc của nhóm. */
+
+.an {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 3000;
+  padding: 10px 16px;
+  color: #fff;
+  background: #171717;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 2px;
+}
+
+/* Ô tìm kiếm dùng nút xóa riêng của thiết kế: ẩn nút xóa mặc định của trình duyệt */
+.khung-tim-kiem input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.khung-tim-kiem input[type="search"]::-webkit-search-cancel-button,
+.khung-tim-kiem input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+/* Thông báo lỗi ngay dưới từng ô nhập */
+.invalid-feedback {
+  margin-top: 6px;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.invalid-feedback:empty {
+  display: none;
+}
+
+.truong-nhap input.is-invalid,
+.truong-nhap textarea.is-invalid,
+.truong-nhap select.is-invalid {
+  border-color: #b42318 !important;
+}
+
+/* Sau khi đã bấm "có/không hữu ích" */
+.feedback-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
