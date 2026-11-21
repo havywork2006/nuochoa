@@ -146,9 +146,15 @@
           await wait(300);
           check("Liên hệ: form hợp lệ -> hiện thông báo thành công", !!w.document.querySelector("#contact-result .alert-success"));
 
-          /* Câu hỏi thường gặp (trang của nhóm) */
+          /* Câu hỏi thường gặp (trang của nhóm, JS của nhóm) */
           w = await open("pages/faq.html");
-          var visible = function (win) { return q(win, ".faq-item:not(.an)").length; };
+          // một câu "đang hiển thị" khi chính nó và danh mục chứa nó đều không bị ẩn bằng style.display
+          var visible = function (win) {
+            return [].filter.call(q(win, ".faq-item"), function (el) {
+              return el.style.display !== "none" && el.closest(".faq-category").style.display !== "none";
+            }).length;
+          };
+          var opened = function (win) { return q(win, ".accordion-content.active").length; };
           check("FAQ: có 8 câu hỏi", q(w, ".faq-item").length === 8, q(w, ".faq-item").length);
           check("FAQ: dùng header/footer chung (menu 7 mục, giỏ hàng, footer)", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".js-open-cart") && !!w.document.querySelector(".chan-trang-web") && !w.document.querySelector(".dau-trang"), q(w, ".main-menu a").length);
           check("FAQ: menu đánh dấu trang hiện tại", !!w.document.querySelector('.main-menu a.active[href="faq.html"]'));
@@ -157,30 +163,33 @@
           check("FAQ: bấm giỏ hàng ở header mở modal", w.document.getElementById("cartModal").classList.contains("show"));
           w.document.querySelector("#cartModal .close").click();
           await wait(500);
+          check("FAQ: mặc định mở câu hỏi đầu tiên (active, dang-mo, aria-expanded)", opened(w) === 1 && q(w, ".accordion-content")[0].classList.contains("active") && q(w, ".faq-item")[0].classList.contains("dang-mo") && q(w, ".accordion-header")[0].getAttribute("aria-expanded") === "true", opened(w));
           q(w, ".accordion-header")[0].click();
           await wait(100);
-          check("FAQ: bấm câu hỏi thì mở (class active, dang-mo, aria-expanded)", q(w, ".accordion-content")[0].classList.contains("active") && q(w, ".faq-item")[0].classList.contains("dang-mo") && q(w, ".accordion-header")[0].getAttribute("aria-expanded") === "true");
+          check("FAQ: bấm câu đang mở thì đóng", opened(w) === 0 && q(w, ".accordion-header")[0].getAttribute("aria-expanded") === "false");
           q(w, ".accordion-header")[0].click();
           await wait(100);
-          check("FAQ: bấm lần nữa thì đóng", !q(w, ".accordion-content")[0].classList.contains("active") && !q(w, ".faq-item")[0].classList.contains("dang-mo"));
+          check("FAQ: bấm lần nữa thì mở lại", opened(w) === 1);
           setVal(w, "#searchInput", "VIP");
-          await wait(500);
-          check("FAQ: tìm 'VIP' không phân biệt hoa thường chỉ còn câu liên quan", visible(w) > 0 && visible(w) < 8, visible(w));
+          await wait(300);
+          check("FAQ: tìm 'VIP' không phân biệt hoa thường, chỉ còn câu liên quan và tự mở", visible(w) > 0 && visible(w) < 8 && opened(w) >= 1, visible(w));
+          setVal(w, "#searchInput", "the vip");
+          await wait(300);
+          check("FAQ: tìm 'the vip' (không dấu) vẫn thấy câu về thẻ VIP", visible(w) > 0 && visible(w) < 8, visible(w));
           setVal(w, "#searchInput", "xyz khong co");
-          await wait(500);
+          await wait(300);
           check("FAQ: không có kết quả -> hiện thông báo", !w.document.getElementById("noResults").classList.contains("an") && visible(w) === 0);
           w.document.getElementById("resetSearch").click();
           await wait(200);
-          check("FAQ: đặt lại tìm kiếm trả về đủ 8 câu", visible(w) === 8 && w.document.getElementById("searchInput").value === "");
+          check("FAQ: bấm 'Đặt lại tìm kiếm' trả về đủ 8 câu và xóa từ khóa", visible(w) === 8 && w.document.getElementById("searchInput").value === "");
           w.document.querySelector('.nut-danh-muc[data-cat="dat-hang"]').click();
           await wait(200);
-          check("FAQ: lọc danh mục 'Đặt hàng' chỉ còn 1 câu", visible(w) === 1 || q(w, ".faq-category:not(.an) .faq-item:not(.an)").length === 1, q(w, ".faq-category:not(.an) .faq-item:not(.an)").length);
+          check("FAQ: lọc danh mục 'Đặt hàng' chỉ còn 1 câu", visible(w) === 1, visible(w));
           w.document.querySelector('.nut-danh-muc[data-cat="all"]').click();
           var upBtn = q(w, '.feedback-btn[data-vote="up"]')[0];
-          var before = parseInt(upBtn.textContent.replace(/\D/g, ""), 10);
           upBtn.click();
           await wait(100);
-          check("FAQ: bấm 'Có' tăng số phiếu và khóa nút", parseInt(upBtn.textContent.replace(/\D/g, ""), 10) === before + 1 && upBtn.disabled, upBtn.textContent.trim());
+          check("FAQ: bấm 'Có' hiện 'Cảm ơn bạn' và khóa cả hai nút", /Cảm ơn bạn/.test(upBtn.textContent) && [].every.call(upBtn.parentElement.querySelectorAll(".feedback-btn"), function (b) { return b.disabled; }), upBtn.textContent.trim());
           submit(w, "#faqForm");
           await wait(200);
           check("FAQ: gửi form rỗng -> 3 trường báo lỗi", q(w, "#faqForm .is-invalid").length === 3, q(w, "#faqForm .is-invalid").length);

@@ -27,7 +27,7 @@ Giao diện là thiết kế gốc của nhóm (CSS riêng từng trang). Các c
 | Chi tiết | `pages/product-detail.html?id=…` | Đọc `id` từ query string, chọn dung tích/số lượng, thêm giỏ, mua ngay |
 | Tính giá | `pages/calculator.html` | **Công cụ tính** giá đơn hàng: dung tích, số lượng, mã giảm giá, phí giao hàng |
 | Giới thiệu | `pages/about.html` | Câu chuyện thương hiệu, mùi hương, giá trị |
-| Câu hỏi thường gặp | `pages/faq.html` | Trang do nhóm thiết kế, dùng header/footer chung của website: **tìm kiếm**, **lọc theo danh mục**, accordion, nút phản hồi, **form gửi câu hỏi có kiểm tra dữ liệu** |
+| Câu hỏi thường gặp | `pages/faq.html` | Trang do nhóm thiết kế, dùng header/footer chung của website: **tìm kiếm**, **lọc theo danh mục**, accordion, nút phản hồi, **form gửi câu hỏi có kiểm tra dữ liệu** (JavaScript do nhóm viết: `assets/js/chtg.js`) |
 | Liên hệ | `pages/contact.html` | **Form validation** bằng JavaScript, lỗi hiện cạnh từng trường, alert thông báo |
 | Giỏ hàng | modal trên mọi trang | Lưu bằng `localStorage`, tăng/giảm/xóa |
 
@@ -52,7 +52,7 @@ Hoặc dùng tiện ích **Live Server** của VS Code, hoặc `python -m http.s
 ## Kiểm thử
 
 - `http://localhost:8080/tests/unit.html` → 31 test (công cụ tính, validator, tiện ích).
-- `http://localhost:8080/tests/smoke.html` → 28 test thao tác giao diện (tab thương hiệu, tìm kiếm, lọc, sắp xếp, phân trang, chi tiết, giỏ hàng, tính giá, form).
+- `http://localhost:8080/tests/smoke.html` → 42 test thao tác giao diện (tab thương hiệu, tìm kiếm, lọc, sắp xếp, phân trang, chi tiết, giỏ hàng, tính giá, form liên hệ, trang FAQ).
 - Bảng test case: [docs/TESTCASES.md](docs/TESTCASES.md).
 
 ## Cấu trúc thư mục
