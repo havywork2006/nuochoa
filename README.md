@@ -27,7 +27,7 @@ Giao diện là thiết kế gốc của nhóm (CSS riêng từng trang). Các c
 | Chi tiết | `pages/product-detail.html?id=…` | Đọc `id` từ query string, chọn dung tích/số lượng, thêm giỏ, mua ngay |
 | Tính giá | `pages/calculator.html` | **Công cụ tính** giá đơn hàng: dung tích, số lượng, mã giảm giá, phí giao hàng |
 | Giới thiệu | `pages/about.html` | Câu chuyện thương hiệu, mùi hương, giá trị |
-| Câu hỏi thường gặp | `pages/faq.html` | Trang do nhóm thiết kế riêng (header/footer riêng): **tìm kiếm**, **lọc theo danh mục**, accordion, nút phản hồi, **form gửi câu hỏi có kiểm tra dữ liệu** |
+| Câu hỏi thường gặp | `pages/faq.html` | Trang do nhóm thiết kế, dùng header/footer chung của website: **tìm kiếm**, **lọc theo danh mục**, accordion, nút phản hồi, **form gửi câu hỏi có kiểm tra dữ liệu** |
 | Liên hệ | `pages/contact.html` | **Form validation** bằng JavaScript, lỗi hiện cạnh từng trường, alert thông báo |
 | Giỏ hàng | modal trên mọi trang | Lưu bằng `localStorage`, tăng/giảm/xóa |
 
@@ -65,7 +65,7 @@ stamv-perfume/
 ├── pages/            products, product-detail, calculator, about, faq, contact
 ├── assets/
 │   ├── css/          bootstrap-lite, style, style2, sanphamstyle, chitietsanpham,
-│   │                 lienhestyle, chtg (trang FAQ), chtg-extra, app.css (phần bổ sung)
+│   │                 lienhestyle, chtg (trang FAQ), chtg-extra, site-chrome (header/footer chung cho FAQ), app.css
 │   ├── js/           jquery, bootstrap bundle, core, main, home, brand-tabs, products,
 │   │                 product-detail, calculator, validation, contact, chtg
 │   ├── data/         products.json (100 bản ghi), home.json (25 sản phẩm trang chủ)

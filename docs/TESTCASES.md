@@ -1,6 +1,6 @@
 # Bảng test case
 
-Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST37) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 37/37 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
+Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST40) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 40/40 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
 
 ## A. Công cụ tính giá (`Stamv.calc.compute`)
 
@@ -82,6 +82,9 @@ Quy tắc: giá 50ml = 60% giá 100ml làm tròn nghìn đồng; mã STAMV10 gi�
 | ST26 | SĐT `0123456789` | Bị từ chối |
 | ST27 | Form hợp lệ | Hiện alert thành công |
 | ST28 | Mở trang câu hỏi | Có 8 câu hỏi |
+| ST28b | Header/footer của trang FAQ | Dùng header/footer chung: menu 7 mục, nút giỏ hàng, footer; không còn header riêng |
+| ST28c | Menu | Mục “Câu hỏi thường gặp” được đánh dấu |
+| ST28d | Bấm giỏ hàng ở header | Mở modal giỏ hàng |
 | ST29 | Bấm một câu hỏi | Mở (class `active`, `dang-mo`, `aria-expanded=true`) |
 | ST30 | Bấm lần nữa | Đóng |
 | ST31 | Tìm “VIP” | Chỉ còn các câu liên quan, không phân biệt hoa thường |

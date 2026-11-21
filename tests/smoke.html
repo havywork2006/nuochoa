@@ -150,6 +150,13 @@
           w = await open("pages/faq.html");
           var visible = function (win) { return q(win, ".faq-item:not(.an)").length; };
           check("FAQ: có 8 câu hỏi", q(w, ".faq-item").length === 8, q(w, ".faq-item").length);
+          check("FAQ: dùng header/footer chung (menu 7 mục, giỏ hàng, footer)", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".js-open-cart") && !!w.document.querySelector(".chan-trang-web") && !w.document.querySelector(".dau-trang"), q(w, ".main-menu a").length);
+          check("FAQ: menu đánh dấu trang hiện tại", !!w.document.querySelector('.main-menu a.active[href="faq.html"]'));
+          w.document.querySelector(".js-open-cart").click();
+          await wait(700);
+          check("FAQ: bấm giỏ hàng ở header mở modal", w.document.getElementById("cartModal").classList.contains("show"));
+          w.document.querySelector("#cartModal .close").click();
+          await wait(500);
           q(w, ".accordion-header")[0].click();
           await wait(100);
           check("FAQ: bấm câu hỏi thì mở (class active, dang-mo, aria-expanded)", q(w, ".accordion-content")[0].classList.contains("active") && q(w, ".faq-item")[0].classList.contains("dang-mo") && q(w, ".accordion-header")[0].getAttribute("aria-expanded") === "true");
