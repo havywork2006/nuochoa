@@ -146,9 +146,43 @@
           await wait(300);
           check("Liên hệ: form hợp lệ -> hiện thông báo thành công", !!w.document.querySelector("#contact-result .alert-success"));
 
-          /* Câu hỏi thường gặp */
+          /* Câu hỏi thường gặp (trang của nhóm) */
           w = await open("pages/faq.html");
-          check("FAQ: có các mục câu hỏi dạng <details>", q(w, "details.faq-item").length >= 5, q(w, "details.faq-item").length);
+          var visible = function (win) { return q(win, ".faq-item:not(.an)").length; };
+          check("FAQ: có 8 câu hỏi", q(w, ".faq-item").length === 8, q(w, ".faq-item").length);
+          q(w, ".accordion-header")[0].click();
+          await wait(100);
+          check("FAQ: bấm câu hỏi thì mở (class active, dang-mo, aria-expanded)", q(w, ".accordion-content")[0].classList.contains("active") && q(w, ".faq-item")[0].classList.contains("dang-mo") && q(w, ".accordion-header")[0].getAttribute("aria-expanded") === "true");
+          q(w, ".accordion-header")[0].click();
+          await wait(100);
+          check("FAQ: bấm lần nữa thì đóng", !q(w, ".accordion-content")[0].classList.contains("active") && !q(w, ".faq-item")[0].classList.contains("dang-mo"));
+          setVal(w, "#searchInput", "VIP");
+          await wait(500);
+          check("FAQ: tìm 'VIP' không phân biệt hoa thường chỉ còn câu liên quan", visible(w) > 0 && visible(w) < 8, visible(w));
+          setVal(w, "#searchInput", "xyz khong co");
+          await wait(500);
+          check("FAQ: không có kết quả -> hiện thông báo", !w.document.getElementById("noResults").classList.contains("an") && visible(w) === 0);
+          w.document.getElementById("resetSearch").click();
+          await wait(200);
+          check("FAQ: đặt lại tìm kiếm trả về đủ 8 câu", visible(w) === 8 && w.document.getElementById("searchInput").value === "");
+          w.document.querySelector('.nut-danh-muc[data-cat="dat-hang"]').click();
+          await wait(200);
+          check("FAQ: lọc danh mục 'Đặt hàng' chỉ còn 1 câu", visible(w) === 1 || q(w, ".faq-category:not(.an) .faq-item:not(.an)").length === 1, q(w, ".faq-category:not(.an) .faq-item:not(.an)").length);
+          w.document.querySelector('.nut-danh-muc[data-cat="all"]').click();
+          var upBtn = q(w, '.feedback-btn[data-vote="up"]')[0];
+          var before = parseInt(upBtn.textContent.replace(/\D/g, ""), 10);
+          upBtn.click();
+          await wait(100);
+          check("FAQ: bấm 'Có' tăng số phiếu và khóa nút", parseInt(upBtn.textContent.replace(/\D/g, ""), 10) === before + 1 && upBtn.disabled, upBtn.textContent.trim());
+          submit(w, "#faqForm");
+          await wait(200);
+          check("FAQ: gửi form rỗng -> 3 trường báo lỗi", q(w, "#faqForm .is-invalid").length === 3, q(w, "#faqForm .is-invalid").length);
+          setVal(w, "#hoTen", "Nguyen Van A");
+          setVal(w, "#soDienThoai", "0912345678");
+          setVal(w, "#noiDung", "Tôi muốn hỏi về thẻ VIP và quà sinh nhật.");
+          submit(w, "#faqForm");
+          await wait(300);
+          check("FAQ: form hợp lệ -> hiện thông báo thành công", !w.document.getElementById("formToast").classList.contains("an"));
 
           document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";

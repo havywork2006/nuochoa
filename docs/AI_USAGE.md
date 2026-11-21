@@ -31,7 +31,17 @@
 - **Cách kiểm chứng nhóm còn phải làm:** `TODO` đọc và giải thích được từng file JS; `TODO` so với bản gốc trên máy mình và báo điểm khác biệt; `TODO` kiểm tra bằng bàn phím và trên điện thoại thật.
 - **File/commit liên quan:** `TODO` ghi hash commit.
 
-## Entry 03 – (mẫu, nhóm tự điền cho các lần dùng AI sau)
+## Entry 03 – Tích hợp trang Câu hỏi thường gặp do nhóm thiết kế
+
+- **Công cụ:** Claude Code (mô hình Claude Sonnet 5.5, Anthropic)
+- **Ngày:** 21/11/2026
+- **Mục đích:** Đưa trang `CHTG.html` + `CHTG.css` của nhóm vào website thay trang FAQ cũ, dùng header/footer riêng của trang.
+- **Tóm tắt prompt:** “Đây là phần nhóm tôi làm, thêm vào nhé rồi tôi gửi CSS.”
+- **Đầu ra đã dùng:** `pages/faq.html` (chuyển từ file của nhóm: bỏ `onclick` inline, thêm nhãn truy cập và khung báo lỗi), `assets/js/chtg.js` (accordion, tìm kiếm, lọc danh mục, phản hồi, form có kiểm tra; file `CHTG.js` của nhóm không có nên viết mới theo markup), `assets/css/chtg-extra.css`. CSS của nhóm giữ nguyên, chỉ đổi 1 ảnh nền từ Unsplash sang ảnh lưu cùng dự án vì CSP của server.
+- **Cách kiểm chứng đã thực hiện:** 10 test mới trong `tests/smoke.html` (tổng 37/37 đạt), ảnh chụp desktop và điện thoại.
+- **Cách kiểm chứng nhóm còn phải làm:** `TODO` nếu nhóm đã có `CHTG.js` riêng, so với `chtg.js` và hợp nhất; `TODO` đọc và giải thích được file JS này.
+- **File/commit liên quan:** `TODO`
+## Entry 04 – (mẫu, nhóm tự điền cho các lần dùng AI sau)
 
 - Công cụ: …
 - Ngày: …
