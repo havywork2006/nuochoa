@@ -4,7 +4,7 @@ Website bán nước hoa **mô phỏng** (Front-End thuần) cho bài tập lớ
 
 > Mọi giá, ưu đãi, mã giảm giá và thông tin liên hệ là **dữ liệu giả lập**. Website không bán hàng, không có backend/cơ sở dữ liệu và không thu thập dữ liệu cá nhân thật.
 
-- **Demo:** https://nuochoa.zafago.com
+- **Demo:** https://nuochoa.demoproject.io.vn
 - **Repository:** `TODO: dán link GitHub`
 
 ## Thành viên và phân công
