@@ -26,9 +26,9 @@ Website tĩnh (không backend). Trình duyệt tải HTML → nạp JS → JS g�
 | `pages/calculator.html` | `lienhestyle.css` | `calculator.js` | Tính giá đơn hàng |
 | `pages/contact.html` | `lienhestyle.css` | `validation.js`, `contact.js` | Kiểm tra form |
 | `pages/about.html` | `style.css`, `style2.css` | (không có) | Nội dung tĩnh |
-| `pages/faq.html` | `chtg.css`, `chtg-extra.css` | `chtg.js` | Trang FAQ riêng của nhóm: accordion, tìm kiếm, lọc danh mục, phản hồi, form. Không dùng `bootstrap-lite.css`/`app.css`/`main.js`; có header/footer riêng |
+| `pages/faq.html` | `chtg.css`, `chtg-extra.css`, `site-chrome.css` | `chtg.js` | Trang FAQ do nhóm thiết kế: accordion, tìm kiếm, lọc danh mục, phản hồi, form. Dùng header/footer chung (CSS của chúng nằm trong `site-chrome.css`, trích từ `lienhestyle.css`) + `main.js` cho menu và giỏ hàng |
 
-Các trang (trừ `faq.html`) đều nạp thêm `bootstrap-lite.css` (trước CSS gốc) và `app.css` (sau cùng). Trang FAQ tự chứa: `chtg.css` (CSS của nhóm) + `chtg-extra.css` (trạng thái lỗi, ẩn/hiện, truy cập).
+Mọi trang đều nạp `bootstrap-lite.css` (trước CSS của trang) và `app.css` (sau cùng). Trang FAQ nạp thứ tự: `bootstrap-lite.css` → `chtg.css` (CSS của nhóm) → `chtg-extra.css` (trạng thái lỗi, ẩn/hiện) → `site-chrome.css` (header/footer chung) → `app.css`.
 
 ## 3. Thứ tự nạp
 
