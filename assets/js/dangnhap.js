@@ -53,7 +53,11 @@
         try {
             window.sessionStorage.removeItem(KHOA_PHIEN);
             window.localStorage.removeItem(KHOA_PHIEN);
-            (nho ? window.localStorage : window.sessionStorage).setItem(KHOA_PHIEN, du);
+            window.sessionStorage.removeItem("stamv_current_user");
+            window.localStorage.removeItem("stamv_current_user");
+            var kho = nho ? window.localStorage : window.sessionStorage;
+            kho.setItem(KHOA_PHIEN, du);
+            kho.setItem("stamv_current_user", du); // khóa dùng chung với thanh tìm kiếm / header
         } catch (loi) {
             /* không lưu được thì chỉ mất trạng thái khi tải lại trang */
         }
@@ -63,6 +67,8 @@
         try {
             window.sessionStorage.removeItem(KHOA_PHIEN);
             window.localStorage.removeItem(KHOA_PHIEN);
+            window.sessionStorage.removeItem("stamv_current_user");
+            window.localStorage.removeItem("stamv_current_user");
         } catch (loi) {
             /* bỏ qua */
         }
