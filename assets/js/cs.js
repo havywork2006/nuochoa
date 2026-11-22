@@ -1,191 +1,387 @@
-// =====================================
-// cs.js - Trang "Custom nước hoa"
-// (Chưa có file cs.js của nhóm nên viết theo đúng id/class trong cs.html;
-//  khi nhóm gửi cs.js thì thay file này.)
-//  1. Chọn hương đầu / giữa / cuối -> cập nhật bảng tóm tắt
-//  2. Nội dung khắc (đếm ký tự, kiểu chữ, màu chữ) -> hiện trực tiếp trên chai
-//  3. Chọn dung tích -> cập nhật tổng chi phí
-//  4. Gợi ý tổ hợp -> điền sẵn lựa chọn
-//  5. Thêm vào giỏ hàng -> thông báo (và vào giỏ hàng chung của website nếu có)
-// Không dùng thư viện: chạy được cả khi mở thư mục gốc (nuochoa) lẫn trên website.
-// =====================================
 document.addEventListener("DOMContentLoaded", function () {
-    var chonDau = document.getElementById("top-note");
-    var chonGiua = document.getElementById("middle-note");
-    var chonCuoi = document.getElementById("base-note");
-    var oKhac = document.getElementById("engrave-input");
-    var demKyTu = document.getElementById("engrave-counter");
-    var chuTrenChai = document.getElementById("bottle-text-overlay");
-    var chonDungTich = document.getElementById("bottle-size");
-    var tongGia = document.getElementById("total-price");
-    var nutGioHang = document.querySelector(".btn-add-cart");
-    var thongBao = document.getElementById("cart-toast");
-    var cacNutFont = document.querySelectorAll(".font-btn");
-    var cacNutMau = document.querySelectorAll(".color-btn");
-    var cacTheDungTich = document.querySelectorAll(".size-card");
-    var cacGoiY = document.querySelectorAll(".suggest-card");
 
-    var CHU_MAC_DINH = "your name";
-    var timerThongBao;
+    // =================================================
+    // 1. KHAI BÁO CÁC PHẦN TỬ
+    // =================================================
 
-    // ---------- Tiện ích ----------
-    function dinhDangGia(so) {
-        return String(Math.round(so)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
+    const engraveInput = document.getElementById("engrave-input");
+    const textOverlay = document.getElementById("bottle-text-overlay");
+    const fontButtons = document.querySelectorAll(".font-btn");
+    const colorButtons = document.querySelectorAll(".color-btn");
+
+    const bottleSizeSelect = document.getElementById("bottle-size");
+    const sizeRadios = document.querySelectorAll('input[name="bottle-size"]');
+    const sizeCards = document.querySelectorAll(".size-card");
+
+    const totalPriceDisplay = document.getElementById("total-price");
+
+    const topNoteSelect = document.getElementById("top-note");
+    const middleNoteSelect = document.getElementById("middle-note");
+    const baseNoteSelect = document.getElementById("base-note");
+
+    const summaryTop = document.getElementById("summary-top");
+    const summaryMiddle = document.getElementById("summary-middle");
+    const summaryBase = document.getElementById("summary-base");
+
+    const engraveCounter = document.getElementById("engrave-counter");
+
+
+    // =================================================
+    // 2. KHẮC TÊN LÊN THÂN CHAI
+    // =================================================
+
+    function updateEngraving() {
+
+        if (!engraveInput || !textOverlay) return;
+
+        const engravedName = engraveInput.value.trim();
+
+        textOverlay.textContent = engravedName || "your name";
+
+        // Cập nhật bộ đếm ký tự
+        if (engraveCounter) {
+            engraveCounter.textContent =
+                engraveInput.value.length + "/20";
+        }
     }
 
-    function dungTichDangChon() {
-        var radio = document.querySelector('input[name="bottle-size"]:checked');
-        return radio ? radio.value : chonDungTich.value;
+    if (engraveInput && textOverlay) {
+
+        updateEngraving();
+
+        engraveInput.addEventListener("input", updateEngraving);
     }
 
-    function giaHienTai() {
-        var option = chonDungTich.querySelector('option[value="' + dungTichDangChon() + '"]');
-        return option ? parseInt(option.getAttribute("data-price"), 10) || 0 : 0;
-    }
 
-    // ---------- 1. Bảng tóm tắt hương ----------
-    function capNhatTomTat() {
-        document.getElementById("summary-top").textContent = chonDau.value;
-        document.getElementById("summary-middle").textContent = chonGiua.value;
-        document.getElementById("summary-base").textContent = chonCuoi.value;
-    }
-    [chonDau, chonGiua, chonCuoi].forEach(function (o) {
-        o.addEventListener("change", capNhatTomTat);
-    });
+    // =================================================
+    // 3. THAY ĐỔI FONT CHỮ KHẮC
+    // =================================================
 
-    // ---------- 2. Chữ khắc ----------
-    function capNhatChuKhac() {
-        var noiDung = oKhac.value;
-        demKyTu.textContent = noiDung.length + "/" + oKhac.maxLength;
-        chuTrenChai.textContent = noiDung.trim() === "" ? CHU_MAC_DINH : noiDung;
-    }
-    oKhac.addEventListener("input", capNhatChuKhac);
+    if (fontButtons.length > 0 && textOverlay) {
 
-    cacNutFont.forEach(function (nut) {
-        nut.setAttribute("aria-pressed", nut.classList.contains("active") ? "true" : "false");
-        nut.addEventListener("click", function () {
-            cacNutFont.forEach(function (n) {
-                n.classList.remove("active");
-                n.setAttribute("aria-pressed", "false");
+        fontButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                fontButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-pressed", "false"); // [TÍCH HỢP]
+                });
+
+                this.classList.add("active");
+                this.setAttribute("aria-pressed", "true"); // [TÍCH HỢP]
+
+                const selectedFont = this.getAttribute("data-font");
+
+                if (selectedFont) {
+                    textOverlay.style.fontFamily = selectedFont;
+                }
+
             });
-            nut.classList.add("active");
-            nut.setAttribute("aria-pressed", "true");
-            chuTrenChai.style.fontFamily = nut.getAttribute("data-font");
-        });
-    });
 
-    cacNutMau.forEach(function (nut) {
-        nut.setAttribute("aria-pressed", nut.classList.contains("active") ? "true" : "false");
-        nut.addEventListener("click", function () {
-            cacNutMau.forEach(function (n) {
-                n.classList.remove("active");
-                n.setAttribute("aria-pressed", "false");
-            });
-            nut.classList.add("active");
-            nut.setAttribute("aria-pressed", "true");
-            chuTrenChai.style.color = nut.getAttribute("data-color");
         });
-    });
 
-    // ---------- 3. Dung tích và giá ----------
-    function capNhatGia() {
-        chonDungTich.value = dungTichDangChon();
-        tongGia.textContent = dinhDangGia(giaHienTai());
-        cacTheDungTich.forEach(function (the) {
-            var radio = the.querySelector("input");
-            the.classList.toggle("selected", radio.checked);
-        });
     }
-    cacTheDungTich.forEach(function (the) {
-        the.querySelector("input").addEventListener("change", capNhatGia);
-    });
 
-    // ---------- 4. Gợi ý tổ hợp ----------
-    function datGiaTri(chon, giaTri) {
-        // Chỉ chọn khi giá trị có trong danh sách (tránh làm mất lựa chọn hiện tại)
-        for (var i = 0; i < chon.options.length; i++) {
-            if (chon.options[i].value === giaTri) {
-                chon.value = giaTri;
-                return true;
+
+    // =================================================
+    // 4. THAY ĐỔI MÀU CHỮ KHẮC
+    // =================================================
+
+    if (colorButtons.length > 0 && textOverlay) {
+
+        colorButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                colorButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-pressed", "false"); // [TÍCH HỢP]
+                });
+
+                this.classList.add("active");
+                this.setAttribute("aria-pressed", "true"); // [TÍCH HỢP]
+
+                const selectedColor = this.getAttribute("data-color");
+
+                if (selectedColor) {
+                    textOverlay.style.color = selectedColor;
+                }
+
+            });
+
+        });
+
+    }
+
+
+    // =================================================
+    // 5. CẬP NHẬT GIÁ TIỀN
+    // =================================================
+
+    function updatePrice() {
+
+        if (!bottleSizeSelect || !totalPriceDisplay) return;
+
+        const selectedOption =
+            bottleSizeSelect.options[bottleSizeSelect.selectedIndex];
+
+        if (!selectedOption) return;
+
+        const price = Number(selectedOption.getAttribute("data-price"));
+
+        if (!isNaN(price) && price > 0) {
+
+            totalPriceDisplay.textContent =
+                price.toLocaleString("vi-VN") + "đ";
+
+        }
+
+    }
+
+    // Khi dung tích select thay đổi
+    if (bottleSizeSelect) {
+
+        bottleSizeSelect.addEventListener("change", function () {
+
+            // Đồng bộ thẻ dung tích
+            sizeRadios.forEach(radio => {
+
+                radio.checked = radio.value === this.value;
+
+                const card = radio.closest(".size-card");
+
+                if (card) {
+                    card.classList.toggle("selected", radio.checked);
+                }
+
+            });
+
+            updatePrice();
+
+        });
+
+    }
+
+
+    // =================================================
+    // 6. CHỌN DUNG TÍCH 30ML - 50ML - 100ML
+    // =================================================
+
+    if (sizeRadios.length > 0) {
+
+        sizeRadios.forEach(radio => {
+
+            radio.addEventListener("change", function () {
+
+                if (!this.checked) return;
+
+                // Cập nhật viền thẻ đang chọn
+                sizeCards.forEach(card => {
+                    card.classList.remove("selected");
+                });
+
+                const selectedCard = this.closest(".size-card");
+
+                if (selectedCard) {
+                    selectedCard.classList.add("selected");
+                }
+
+                // Đồng bộ với select ẩn
+                if (bottleSizeSelect) {
+
+                    bottleSizeSelect.value = this.value;
+
+                    // Kích hoạt sự kiện cập nhật giá
+                    bottleSizeSelect.dispatchEvent(
+                        new Event("change")
+                    );
+
+                }
+
+            });
+
+        });
+
+    }
+
+    // Cập nhật giá ban đầu
+    updatePrice();
+
+
+    // =================================================
+    // 7. ĐỒNG BỘ TẦNG HƯƠNG VỚI BẢNG CHI TIẾT
+    // =================================================
+
+    function updateSummary() {
+
+        if (summaryTop && topNoteSelect) {
+            summaryTop.textContent = topNoteSelect.value;
+        }
+
+        if (summaryMiddle && middleNoteSelect) {
+            summaryMiddle.textContent = middleNoteSelect.value;
+        }
+
+        if (summaryBase && baseNoteSelect) {
+            summaryBase.textContent = baseNoteSelect.value;
+        }
+
+    }
+
+    if (topNoteSelect) {
+        topNoteSelect.addEventListener("change", updateSummary);
+    }
+
+    if (middleNoteSelect) {
+        middleNoteSelect.addEventListener("change", updateSummary);
+    }
+
+    if (baseNoteSelect) {
+        baseNoteSelect.addEventListener("change", updateSummary);
+    }
+
+    // Hiển thị thông tin ban đầu
+    updateSummary();
+
+
+    // =================================================
+    // 8. CHỌN NHANH TỪ CÁC THẺ GỢI Ý MÙI HƯƠNG
+    // =================================================
+
+    const suggestCards = document.querySelectorAll(".suggest-card");
+
+    // [TÍCH HỢP] Chỉ gán giá trị nếu có trong danh sách. Trước đây, thẻ gợi ý có
+    // data-middle="Táo Xanh" (không có trong danh sách hương giữa) làm ô chọn bị trống.
+    function setSelectValue(select, value) {
+        if (!select || !value) return;
+        for (let i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === value) {
+                select.value = value;
+                return;
             }
         }
-        return false;
     }
 
-    function chonGoiY(the) {
-        datGiaTri(chonDau, the.getAttribute("data-top"));
-        datGiaTri(chonGiua, the.getAttribute("data-middle"));
-        datGiaTri(chonCuoi, the.getAttribute("data-base"));
-        capNhatTomTat();
-        var khuTuyChinh = document.getElementById("custom-section");
-        if (khuTuyChinh) {
-            khuTuyChinh.scrollIntoView({ behavior: "smooth" });
+    // [TÍCH HỢP] Dùng chung cho nút mũi tên, bấm cả thẻ và bàn phím
+    function applySuggestion(card) {
+
+        setSelectValue(topNoteSelect, card.getAttribute("data-top"));
+        setSelectValue(middleNoteSelect, card.getAttribute("data-middle"));
+        setSelectValue(baseNoteSelect, card.getAttribute("data-base"));
+
+        updateSummary();
+
+        const customSection =
+            document.getElementById("custom-section");
+
+        if (customSection) {
+
+            customSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
         }
+
     }
-    cacGoiY.forEach(function (the) {
-        the.addEventListener("click", function () {
-            chonGoiY(the);
+
+    suggestCards.forEach(card => {
+
+        const arrowBtn = card.querySelector(".arrow-btn");
+
+        if (!arrowBtn) return;
+
+        arrowBtn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            applySuggestion(card);
+
         });
-        the.addEventListener("keydown", function (suKien) {
-            if (suKien.key === "Enter" || suKien.key === " ") {
-                suKien.preventDefault();
-                chonGoiY(the);
+
+        // [TÍCH HỢP] Thẻ có role="button" tabindex="0" nên cho bấm cả thẻ và dùng Enter/Space
+        card.addEventListener("click", function () {
+            applySuggestion(card);
+        });
+
+        card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                applySuggestion(card);
             }
         });
+
     });
 
-    // ---------- 5. Thêm vào giỏ hàng ----------
-    function hienThongBao() {
-        thongBao.classList.add("show");
-        clearTimeout(timerThongBao);
-        timerThongBao = setTimeout(function () {
-            thongBao.classList.remove("show");
-        }, 3500);
+
+    // =================================================
+    // 9. THÔNG BÁO THÊM VÀO GIỎ HÀNG
+    // =================================================
+
+    const addCartBtn = document.querySelector(".btn-add-cart");
+    const cartToast = document.getElementById("cart-toast");
+
+    // [TÍCH HỢP] Nếu trang chạy trong website có giỏ hàng chung (Stamv.cart) thì thêm sản phẩm
+    // Custom vào đó, với giá cố định theo dung tích (không dùng hệ số giá của sản phẩm thường).
+    function addToSiteCart() {
+
+        if (!(window.Stamv && window.Stamv.cart)) return;
+        if (!bottleSizeSelect) return;
+
+        const option = bottleSizeSelect.options[bottleSizeSelect.selectedIndex];
+        const price = option ? Number(option.getAttribute("data-price")) : 0;
+        const size = option ? parseInt(option.value, 10) : 50;
+        const engraved = engraveInput ? engraveInput.value.trim() : "";
+        const activeFont = document.querySelector(".font-btn.active");
+        const activeColor = document.querySelector(".color-btn.active");
+
+        const description =
+            "STAMV Custom • " + topNoteSelect.value + " / " + middleNoteSelect.value +
+            " / " + baseNoteSelect.value + (engraved ? " • Khắc: " + engraved : "");
+
+        window.Stamv.cart.add(
+            {
+                key: [
+                    "custom", topNoteSelect.value, middleNoteSelect.value, baseNoteSelect.value, engraved,
+                    activeFont ? activeFont.getAttribute("data-font") : "",
+                    activeColor ? activeColor.getAttribute("data-color") : ""
+                ].join("|"),
+                name: "Nước hoa Custom",
+                brand: description.slice(0, 160),
+                image: "assets/images/custom.jpg",
+                price: price,
+                unitPrice: price
+            },
+            size,
+            1
+        );
+
     }
 
-    nutGioHang.addEventListener("click", function () {
-        var dungTich = parseInt(dungTichDangChon(), 10);
-        var noiDungKhac = oKhac.value.trim();
-        var nutFont = document.querySelector(".font-btn.active");
-        var nutMau = document.querySelector(".color-btn.active");
-        var gia = giaHienTai();
+    if (addCartBtn && cartToast) {
 
-        // Nếu trang chạy trong website có giỏ hàng chung (Stamv.cart) thì thêm vào đó
-        if (window.Stamv && window.Stamv.cart) {
-            var moTa =
-                "STAMV Custom • " + chonDau.value + " / " + chonGiua.value + " / " + chonCuoi.value +
-                (noiDungKhac ? " • Khắc: " + noiDungKhac : "");
-            var khoa = [
-                "custom", chonDau.value, chonGiua.value, chonCuoi.value, noiDungKhac,
-                nutFont ? nutFont.getAttribute("data-font") : "",
-                nutMau ? nutMau.getAttribute("data-color") : "",
-            ].join("|");
-            window.Stamv.cart.add(
-                {
-                    key: khoa,
-                    name: "Nước hoa Custom",
-                    brand: moTa.slice(0, 160),
-                    image: "assets/images/custom.jpg",
-                    price: gia,
-                    unitPrice: gia, // giá theo dung tích, không dùng hệ số giá của sản phẩm thường
-                },
-                dungTich,
-                1
-            );
-        }
-        hienThongBao();
-    });
+        let toastTimer;
 
-    // Trạng thái ban đầu
-    capNhatTomTat();
-    capNhatChuKhac();
-    capNhatGia();
-    var fontBanDau = document.querySelector(".font-btn.active");
-    var mauBanDau = document.querySelector(".color-btn.active");
-    if (fontBanDau) {
-        chuTrenChai.style.fontFamily = fontBanDau.getAttribute("data-font");
+        addCartBtn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            addToSiteCart(); // [TÍCH HỢP]
+
+            cartToast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(function () {
+
+                cartToast.classList.remove("show");
+
+            }, 3000);
+
+        });
+
     }
-    if (mauBanDau) {
-        chuTrenChai.style.color = mauBanDau.getAttribute("data-color");
-    }
+
 });
