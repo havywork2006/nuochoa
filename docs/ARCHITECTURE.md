@@ -25,6 +25,7 @@ Website tĩnh (không backend). Trình duyệt tải HTML → nạp JS → JS g�
 | `pages/product-detail.html` | `chitietsanpham.css` | `product-detail.js` | Đọc `?id=`, chọn dung tích/số lượng |
 | `pages/calculator.html` | `lienhestyle.css` | `calculator.js` | Tính giá đơn hàng |
 | `pages/contact.html` | `lienhestyle.css` | `validation.js`, `contact.js` | Kiểm tra form |
+| `pages/custom.html` | `cs.css`, `cs-extra.css`, `site-chrome.css` | `cs.js` | Trang Custom của nhóm: chọn hương, khắc chữ xem trước trên chai, dung tích, gợi ý. Thêm vào giỏ hàng chung qua `Stamv.cart.add` với `unitPrice` (giá cố định theo dung tích) |
 | `pages/about.html` | `style.css`, `style2.css` | (không có) | Nội dung tĩnh |
 | `pages/faq.html` | `chtg.css`, `chtg-extra.css`, `site-chrome.css` | `chtg.js` (code của nhóm) | Trang FAQ do nhóm thiết kế: accordion, tìm kiếm, lọc danh mục, phản hồi, form. Dùng header/footer chung (CSS của chúng nằm trong `site-chrome.css`, trích từ `lienhestyle.css`) + `main.js` cho menu và giỏ hàng |
 
@@ -49,7 +50,7 @@ Thẻ sản phẩm (viết sẵn hoặc tạo bằng JS)
 Giỏ hàng: Stamv.cart.add/remove/setQty ──► localStorage ──► sự kiện "cart:changed" ──► main.js cập nhật huy hiệu + modal
 ```
 
-Giỏ hàng lưu **bản chụp** sản phẩm (tên, giá, ảnh) chứ không chỉ id, vì thẻ viết sẵn ở trang chủ không nằm trong `products.json`.
+Giỏ hàng lưu **bản chụp** sản phẩm (tên, giá, ảnh) chứ không chỉ id; dòng có `unitPrice` (sản phẩm Custom) dùng giá đó thay vì hệ số dung tích, vì thẻ viết sẵn ở trang chủ không nằm trong `products.json`.
 
 ## 5. Quy ước trong code
 
