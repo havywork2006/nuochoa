@@ -231,6 +231,13 @@
         ve.style.textAlign = "center";
         ve.style.textDecoration = "none";
         ve.style.marginBottom = "12px";
+        var ho = document.createElement("a");
+        ho.className = "btn-social";
+        ho.href = "thongtintaikhoan.html";
+        ho.textContent = "Thông tin tài khoản";
+        ho.style.width = "100%";
+        ho.style.marginBottom = "12px";
+        ho.style.textDecoration = "none";
         var thoat = document.createElement("button");
         thoat.type = "button";
         thoat.className = "btn-social";
@@ -241,6 +248,7 @@
             window.location.reload();
         });
         khung.appendChild(ve);
+        khung.appendChild(ho);
         khung.appendChild(thoat);
         document.querySelector(".auth-container").appendChild(khung);
     }
