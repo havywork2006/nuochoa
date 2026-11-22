@@ -1,0 +1,123 @@
+/* flashsale-base.css - kiểu nền cho trang Flash Sale.
+   Chỉ áp dụng bên trong phần Flash Sale để không ảnh hưởng header, footer và cửa sổ giỏ hàng (Bootstrap). */
+.banner-sale,
+.banner-sale *,
+.khu-chinh-sale,
+.khu-chinh-sale * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.banner-sale a,
+.khu-chinh-sale a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.banner-sale,
+.khu-chinh-sale {
+  font-family: "Montserrat", sans-serif;
+  color: #171717;
+}
+
+.khu-chinh-sale img {
+  max-width: 100%;
+  display: block;
+}
+
+.khu-chinh-sale button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.time-box {
+  width: 44px;
+  height: 46px;
+  background: #a51d32;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+
+.colon {
+  color: #b21f35;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+.time-box span {
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.countdown-status {
+  display: block;
+  margin: 0 auto 12px;
+  color: #a51d32;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Nút nền không viền (các nút khung giờ) */
+.nut-khung-gio,
+.nut-sale {
+  border: 0;
+}
+
+@media (max-width: 992px) {
+  .banner-sale-noi-dung {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .banner-sale h1 {
+    font-size: 48px;
+  }
+
+  .luoi-sp-sale {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .danh-sach-khung-gio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .khu-luu-y {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .banner-sale {
+    padding: 48px 5% 64px;
+  }
+
+  .luoi-sp-sale {
+    grid-template-columns: 1fr;
+  }
+
+  .danh-sach-khung-gio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .khung-dem-nguoc .time-box {
+    width: 68px;
+    height: 80px;
+  }
+}
