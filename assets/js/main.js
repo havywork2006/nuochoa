@@ -125,7 +125,7 @@
     var total = 0;
     var $list = $("<div>", { class: "list-group list-group-flush" });
     $.each(items, function (_, line) {
-      var unit = Stamv.priceForSize(line.price, line.size);
+      var unit = line.unitPrice != null ? line.unitPrice : Stamv.priceForSize(line.price, line.size);
       total += unit * line.qty;
 
       var $row = $("<div>", { class: "list-group-item cart-line" });
