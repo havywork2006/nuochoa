@@ -54,12 +54,14 @@
     });
 
     $(document).on("click", ".nut-them-vao-gio-hang, .nut-gio-hang", function () {
+      if (!$(this).closest(".san-pham").length) return; // thẻ khác (ví dụ Flash Sale) tự xử lý
       var info = Stamv.cardInfo($(this).closest(".san-pham"));
       Stamv.cart.add(info, info.size, 1);
       Stamv.toast("Đã thêm “" + info.name + "” (" + info.size + "ml) vào giỏ hàng.");
     });
 
     $(document).on("click", ".nut-mua-ngay, .nut-mua", function () {
+      if (!$(this).closest(".san-pham").length) return;
       var info = Stamv.cardInfo($(this).closest(".san-pham"));
       Stamv.cart.add(info, info.size, 1);
       openCart();
@@ -162,6 +164,7 @@
     renderCartModal();
     $("#cartModal").modal("show");
   }
+  Stamv.openCart = openCart;
 
   function initCart() {
     buildCartModal();

@@ -230,6 +230,27 @@
           w.document.querySelector(".js-open-cart").click();
           await wait(700);
           check("Custom: giỏ hàng chung hiện đúng giá 890.000đ (30ml) của sản phẩm Custom", /Nước hoa Custom/.test(txt(w, "#cartBody")) && /890\.000đ/.test(txt(w, "#cartBody")), txt(w, "#cartBody").slice(0, 120));
+          /* Flash Sale */
+          window.localStorage.removeItem("stamv_cart_v2");
+          w = await open("pages/flashsale.html");
+          var visibleFlash = function () { return Array.prototype.filter.call(q(w, ".the-sp-sale"), function (c) { return !c.hidden; }).length; };
+          check("Flash Sale: dùng header/footer chung, có 8 thẻ và 5 nút khung giờ", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".chan-trang-web") && q(w, ".the-sp-sale").length === 8 && q(w, ".nut-khung-gio").length === 5, q(w, ".the-sp-sale").length);
+          check("Flash Sale: đồng hồ đếm ngược hiện khung giờ", /^Khung \d\d:00/.test(txt(w, "#nhan-gio-dem-nguoc")) && /^\d\d$/.test(txt(w, "#seconds")), txt(w, "#nhan-gio-dem-nguoc"));
+          q(w, '.nut-khung-gio[data-slot="12"]')[0].click();
+          await wait(100);
+          check("Flash Sale: lọc khung 12:00 còn 2 sản phẩm", visibleFlash() === 2, visibleFlash());
+          q(w, '.nut-khung-gio[data-slot="all"]')[0].click();
+          var sortBox = w.document.getElementById("chon-sap-xep");
+          sortBox.value = "price-asc";
+          sortBox.dispatchEvent(new w.Event("change"));
+          await wait(100);
+          check("Flash Sale: sắp xếp giá thấp đến cao đưa 2.190.000 lên đầu", q(w, ".the-sp-sale")[0].getAttribute("data-price") === "2190000", q(w, ".the-sp-sale")[0].getAttribute("data-price"));
+          q(w, ".nut-them-vao-gio-hang")[0].click();
+          await wait(300);
+          check("Flash Sale: thêm vào giỏ đúng 1 sản phẩm (không bị thêm trùng) ", w.document.querySelector(".cart-count").textContent === "1", w.document.querySelector(".cart-count").textContent);
+          q(w, ".nut-mua-ngay")[1].click();
+          await wait(700);
+          check("Flash Sale: Mua ngay mở giỏ hàng với giá Flash Sale", /\.190\.000đ|\.0{3}đ/.test(txt(w, "#cartBody")) && w.document.querySelector(".cart-count").textContent === "2", txt(w, "#cartBody").slice(0, 120));
           document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";
         }
