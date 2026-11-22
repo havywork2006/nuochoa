@@ -26,6 +26,7 @@ Giao diện là thiết kế gốc của nhóm (CSS riêng từng trang). Các c
 | Sản phẩm | `pages/products.html` | **Tìm kiếm** (không phân biệt hoa/thường, dấu), **bộ lọc** mức giá / loại / thương hiệu, **5 kiểu sắp xếp**, phân trang 20 sp, trạng thái lưu trên URL |
 | Chi tiết | `pages/product-detail.html?id=…` | Đọc `id` từ query string, chọn dung tích/số lượng, thêm giỏ, mua ngay |
 | Tính giá | `pages/calculator.html` | **Công cụ tính** giá đơn hàng: dung tích, số lượng, mã giảm giá, phí giao hàng |
+| Custom nước hoa | `pages/custom.html` | Trang do nhóm thiết kế: chọn tầng hương (đầu/giữa/cuối), **khắc tên lên chai xem trước trực tiếp** (nội dung, kiểu chữ, màu), chọn dung tích (giá đổi theo), thẻ gợi ý tổ hợp, **thêm vào giỏ hàng chung** |
 | Giới thiệu | `pages/about.html` | Câu chuyện thương hiệu, mùi hương, giá trị |
 | Câu hỏi thường gặp | `pages/faq.html` | Trang do nhóm thiết kế, dùng header/footer chung của website: **tìm kiếm**, **lọc theo danh mục**, accordion, nút phản hồi, **form gửi câu hỏi có kiểm tra dữ liệu** (JavaScript do nhóm viết: `assets/js/chtg.js`) |
 | Liên hệ | `pages/contact.html` | **Form validation** bằng JavaScript, lỗi hiện cạnh từng trường, alert thông báo |
@@ -52,7 +53,7 @@ Hoặc dùng tiện ích **Live Server** của VS Code, hoặc `python -m http.s
 ## Kiểm thử
 
 - `http://localhost:8080/tests/unit.html` → 31 test (công cụ tính, validator, tiện ích).
-- `http://localhost:8080/tests/smoke.html` → 42 test thao tác giao diện (tab thương hiệu, tìm kiếm, lọc, sắp xếp, phân trang, chi tiết, giỏ hàng, tính giá, form liên hệ, trang FAQ).
+- `http://localhost:8080/tests/smoke.html` → 55 test thao tác giao diện (tab thương hiệu, tìm kiếm, lọc, sắp xếp, phân trang, chi tiết, giỏ hàng, tính giá, form liên hệ, trang FAQ).
 - Bảng test case: [docs/TESTCASES.md](docs/TESTCASES.md).
 
 ## Cấu trúc thư mục
@@ -65,9 +66,9 @@ stamv-perfume/
 ├── pages/            products, product-detail, calculator, about, faq, contact
 ├── assets/
 │   ├── css/          bootstrap-lite, style, style2, sanphamstyle, chitietsanpham,
-│   │                 lienhestyle, chtg (trang FAQ), chtg-extra, site-chrome (header/footer chung cho FAQ), app.css
+│   │                 lienhestyle, chtg (trang FAQ), cs (trang Custom), *-extra, site-chrome (header/footer chung), app.css
 │   ├── js/           jquery, bootstrap bundle, core, main, home, brand-tabs, products,
-│   │                 product-detail, calculator, validation, contact, chtg
+│   │                 product-detail, calculator, validation, contact, chtg, cs
 │   ├── data/         products.json (100 bản ghi), home.json (25 sản phẩm trang chủ)
 │   ├── video/        video nền theo thương hiệu (5 file mp4, khoảng 133 MB)
 │   └── images/       logo, ảnh sản phẩm, ảnh nền (tên không dấu, chữ thường)
@@ -96,6 +97,7 @@ Xem [docs/DEPLOY.md](docs/DEPLOY.md). Server có CSP chặt: không script inlin
 | Ảnh sản phẩm, logo, video nền | Ảnh/video thương hiệu Gucci, Chanel, Dior, Tom Ford, YSL thu thập từ Internet; thuộc quyền của chủ sở hữu, chỉ dùng cho mục đích học tập. `TODO: ghi rõ nguồn từng ảnh nếu giảng viên yêu cầu` |
 | Ảnh nền banner (`banner-home.jpg`, `banner-products.jpg`) | Unsplash, tải về lưu cùng dự án |
 | Ảnh trang FAQ (`faq-banner.jpg`, `faq-vip.jpg`, `faq-tips.jpg`) | Unsplash, tải về lưu cùng dự án (nhóm dùng trong thiết kế trang FAQ) |
+| Ảnh trang Custom (`custom-*.jpg/webp`) | Unsplash, Pinterest và một số trang bán hàng (nhóm dùng trong thiết kế), tải về lưu cùng dự án. Ảnh "Hương đầu" gốc bị trang nguồn chặn tải nên thay bằng `custom.jpg`. `TODO: xác nhận nguồn và quyền sử dụng` |
 | Ảnh nền tầm nhìn/sứ mệnh (`vision-bg.jpg`, `mission-bg.jpg`) | Pinterest, tải về lưu cùng dự án; `TODO: xác nhận nguồn và quyền sử dụng` |
 | Dữ liệu `products.json`, `home.json` | Giá, giảm giá, phân loại giới tính là dữ liệu giả lập do nhóm nhập |
 

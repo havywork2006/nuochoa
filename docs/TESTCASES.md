@@ -1,6 +1,6 @@
 # Bảng test case
 
-Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST42) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 42/42 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
+Tự động: mở `/tests/unit.html` (TC01–TC31) và `/tests/smoke.html` (ST01–ST55) qua máy chủ web. Kết quả lần chạy gần nhất: **31/31 và 55/55 đạt** (Microsoft Edge, chạy ngày tạo dự án). Nhóm cần chạy lại trước khi nộp và ghi lại kết quả của mình.
 
 ## A. Công cụ tính giá (`Stamv.calc.compute`)
 
@@ -95,6 +95,23 @@ Quy tắc: giá 50ml = 60% giá 100ml làm tròn nghìn đồng; mã STAMV10 gi�
 | ST35 | Bấm “Có” | Hiện “Cảm ơn bạn!” và khóa cả hai nút phản hồi |
 | ST36 | Gửi form rỗng | 3 trường báo lỗi |
 | ST37 | Form hợp lệ | Hiện thông báo gửi thành công |
+### Trang Custom (ST43–ST55)
+
+| Mã | Thao tác | Mong đợi |
+|---|---|---|
+| ST43 | Mở trang Custom | Header/footer chung và đủ 4 thẻ gợi ý |
+| ST44 | Giá mặc định | 50ml = 1.299.000đ |
+| ST45 | Đổi hương đầu | Bảng tóm tắt cập nhật |
+| ST46 | Nhập chữ khắc “Linh” | Hiện trên chai, bộ đếm `4/20` |
+| ST47 | Xóa chữ khắc | Về chữ mẫu “your name” |
+| ST48 | Chọn kiểu chữ Serif | Font trên chai đổi sang Playfair, nút được đánh dấu |
+| ST49 | Chọn màu chữ | Màu trên chai đổi |
+| ST50 | Chọn 100ml | Giá 1.890.000đ, thẻ dung tích được chọn |
+| ST51 | Chọn 30ml | Giá 890.000đ |
+| ST52 | Bấm gợi ý “Ngọt ngào & Quyến rũ” | Điền sẵn 3 tầng hương |
+| ST53 | Bấm gợi ý có giá trị không có trong danh sách | Giữ lựa chọn cũ |
+| ST54 | Thêm vào giỏ hàng | Hiện thông báo, huy hiệu giỏ = 1 |
+| ST55 | Mở giỏ hàng chung | Có dòng “Nước hoa Custom” đúng giá 890.000đ |
 ## E. Kiểm thử thủ công (nhóm tự điền trước khi nộp)
 
 | Hạng mục | Cách kiểm | Kết quả / ngày / người |

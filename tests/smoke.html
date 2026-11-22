@@ -200,6 +200,36 @@
           await wait(300);
           check("FAQ: form hợp lệ -> hiện thông báo thành công", !w.document.getElementById("formToast").classList.contains("an"));
 
+          /* Custom nước hoa */
+          window.localStorage.removeItem("stamv_cart_v2");
+          w = await open("pages/custom.html");
+          var txt = function (win, sel) { return win.document.querySelector(sel).textContent.trim(); };
+          check("Custom: dùng header/footer chung và có đủ 4 thẻ gợi ý", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".chan-trang-web") && q(w, ".suggest-card").length === 4, q(w, ".suggest-card").length);
+          check("Custom: giá mặc định 50ml = 1.299.000đ", txt(w, "#total-price") === "1.299.000đ", txt(w, "#total-price"));
+          setVal(w, "#top-note", "Cam Bergamot & Chanh", "change");
+          check("Custom: đổi hương đầu cập nhật bảng tóm tắt", txt(w, "#summary-top") === "Cam Bergamot & Chanh", txt(w, "#summary-top"));
+          setVal(w, "#engrave-input", "Linh");
+          check("Custom: nhập chữ khắc hiện trên chai và đếm ký tự", txt(w, "#bottle-text-overlay") === "Linh" && txt(w, "#engrave-counter") === "4/20", txt(w, "#bottle-text-overlay") + " " + txt(w, "#engrave-counter"));
+          setVal(w, "#engrave-input", "");
+          check("Custom: xóa chữ khắc thì về 'your name'", txt(w, "#bottle-text-overlay") === "your name");
+          q(w, ".font-btn")[1].click();
+          check("Custom: chọn kiểu chữ Serif đổi font trên chai", /Playfair/.test(w.document.getElementById("bottle-text-overlay").style.fontFamily) && q(w, ".font-btn")[1].classList.contains("active") && !q(w, ".font-btn")[0].classList.contains("active"), w.document.getElementById("bottle-text-overlay").style.fontFamily);
+          q(w, ".color-btn")[1].click();
+          check("Custom: chọn màu chữ đổi màu trên chai", w.document.getElementById("bottle-text-overlay").style.color !== "" && q(w, ".color-btn")[1].classList.contains("active"), w.document.getElementById("bottle-text-overlay").style.color);
+          w.document.querySelector('input[name="bottle-size"][value="100"]').click();
+          check("Custom: chọn 100ml đổi giá thành 1.890.000đ", txt(w, "#total-price") === "1.890.000đ" && q(w, ".size-card")[2].classList.contains("selected"), txt(w, "#total-price"));
+          w.document.querySelector('input[name="bottle-size"][value="30"]').click();
+          check("Custom: chọn 30ml đổi giá thành 890.000đ", txt(w, "#total-price") === "890.000đ", txt(w, "#total-price"));
+          q(w, ".suggest-card")[1].click();
+          check("Custom: bấm gợi ý 'Ngọt ngào' điền sẵn 3 tầng hương", txt(w, "#summary-top") === "Quả Mọng & Quýt" && txt(w, "#summary-middle") === "Hoa Hồng Damask" && txt(w, "#summary-base") === "Vanilla Ngọt Ấm", txt(w, "#summary-top") + "/" + txt(w, "#summary-middle"));
+          q(w, ".suggest-card")[3].click();
+          check("Custom: gợi ý có giá trị không có trong danh sách thì giữ lựa chọn cũ", txt(w, "#summary-middle") === "Hoa Hồng Damask", txt(w, "#summary-middle"));
+          w.document.querySelector(".btn-add-cart").click();
+          await wait(300);
+          check("Custom: thêm vào giỏ hiện thông báo và tăng huy hiệu giỏ", w.document.getElementById("cart-toast").classList.contains("show") && w.document.querySelector(".cart-count").textContent === "1", w.document.querySelector(".cart-count").textContent);
+          w.document.querySelector(".js-open-cart").click();
+          await wait(700);
+          check("Custom: giỏ hàng chung hiện đúng giá 890.000đ (30ml) của sản phẩm Custom", /Nước hoa Custom/.test(txt(w, "#cartBody")) && /890\.000đ/.test(txt(w, "#cartBody")), txt(w, "#cartBody").slice(0, 120));
           document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";
         }
