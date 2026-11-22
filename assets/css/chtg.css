@@ -1,3 +1,4 @@
+/* Da dong bo font (Montserrat) va bang mau (do #B51F2B/#A51D32, ruou vang #5C0A13, vang #D9A441) voi cac trang truoc cua website. */
 /* =====================================
    1. CÀI ĐẶT CHUNG
 ===================================== */
@@ -11,7 +12,7 @@ html {
     scroll-behavior: smooth;
 }
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     background-color: #FDFBF7;
     color: #333333;
     line-height: 1.6;
@@ -39,9 +40,9 @@ button {
 .thanh-thong-bao {
     background: linear-gradient(
         90deg,
-        #420A0F,
-        #80151E,
-        #420A0F
+        #5C0A13,
+        #A51D32,
+        #5C0A13
     );
     color: #F4E09E;
     text-align: center;
@@ -52,7 +53,7 @@ button {
 }
 .thanh-thong-bao i {
     margin-right: 8px;
-    color: #D4AF37;
+    color: #D9A441;
 }
 /* =====================================
    3. HEADER
@@ -87,31 +88,31 @@ button {
     border-radius: 50%;
     background: linear-gradient(
         135deg,
-        #9B1B28,
-        #420A0F
+        #B51F2B,
+        #5C0A13
     );
     color: #F4E09E;
-    border: 1px solid #D4AF37;
+    border: 1px solid #D9A441;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 27px;
     font-weight: bold;
     box-shadow: 0 5px 15px rgba(66, 10, 15, 0.2);
 }
 .logo-noi-dung span {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 32px;
     font-weight: 800;
-    color: #80151E;
+    color: #A51D32;
     line-height: 1;
 }
 
 .logo-noi-dung small {
     display: block;
-    color: #9B1B28;
+    color: #B51F2B;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -131,7 +132,7 @@ button {
     transition: 0.3s;
 }
 .menu-chinh a:hover {
-    color: #9B1B28;
+    color: #B51F2B;
 }
 /* Nút gọi điện */
 .nut-goi {
@@ -142,8 +143,8 @@ button {
     border-radius: 40px;
     background: linear-gradient(
         135deg,
-        #9B1B28,
-        #80151E
+        #B51F2B,
+        #A51D32
     );
     color: white;
     font-size: 14px;
@@ -164,7 +165,7 @@ button {
 .banner-chinh {
     position: relative;
     min-height: 620px;
-    background: #420A0F;
+    background: #5C0A13;
     color: white;
     display: flex;
     align-items: center;
@@ -209,11 +210,11 @@ button {
     margin-bottom: 25px;
 }
 .nhan-banner i {
-    color: #D4AF37;
+    color: #D9A441;
 }
 /* Tiêu đề */
 .noi-dung-banner h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 65px;
     font-weight: 800;
     line-height: 1.2;
@@ -227,7 +228,7 @@ button {
     background: linear-gradient(
         135deg,
         #F4E09E,
-        #D4AF37,
+        #D9A441,
         #8C6E19
     );
     background-clip: text;
@@ -257,7 +258,7 @@ button {
     left: 25px;
     top: 50%;
     transform: translateY(-50%);
-    color: #D4AF37;
+    color: #D9A441;
     font-size: 20px;
 }
 
@@ -276,7 +277,7 @@ button {
 }
 
 .khung-tim-kiem input:focus {
-    border-color: #D4AF37;
+    border-color: #D9A441;
     box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.15);
 }
 
@@ -296,7 +297,7 @@ button {
 }
 
 .nut-xoa:hover {
-    color: #9B1B28;
+    color: #B51F2B;
 }
 
 
@@ -338,19 +339,19 @@ button {
 
 .nut-danh-muc i {
     margin-right: 7px;
-    color: #D4AF37;
+    color: #D9A441;
 }
 
 .nut-danh-muc:hover {
     background: #FDF2F3;
-    color: #9B1B28;
+    color: #B51F2B;
 }
 
 .nut-danh-muc.dang-chon {
     background: linear-gradient(
         135deg,
-        #9B1B28,
-        #80151E
+        #B51F2B,
+        #A51D32
     );
     color: white;
     box-shadow: 0 5px 15px rgba(155, 27, 40, 0.25);
@@ -399,9 +400,9 @@ button {
 .banner-do {
     background: linear-gradient(
         110deg,
-        #80151E,
-        #661017,
-        #420A0F
+        #A51D32,
+        #7D1220,
+        #5C0A13
     );
     color: white;
 }
@@ -412,7 +413,7 @@ button {
         #F3EAD7,
         #FDFBF7
     );
-    color: #420A0F;
+    color: #5C0A13;
     border: 1px solid #E8D7B5;
 }
 
@@ -422,7 +423,7 @@ button {
 
 .thong-tin-danh-muc > span {
     display: block;
-    color: #D4AF37;
+    color: #D9A441;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -430,7 +431,7 @@ button {
 }
 
 .thong-tin-danh-muc h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 40px;
     font-weight: 700;
     margin-bottom: 12px;
@@ -454,7 +455,7 @@ button {
     height: 200px;
     object-fit: cover;
     border-radius: 25px;
-    border: 3px solid #D4AF37;
+    border: 3px solid #D9A441;
     transform: rotate(3deg);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     transition: 0.4s;
@@ -484,7 +485,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #9B1B28;
+    background: #B51F2B;
     color: #F4E09E;
     border-radius: 18px;
     font-size: 25px;
@@ -492,8 +493,8 @@ button {
 }
 
 .tieu-de-danh-muc h2 {
-    font-family: 'Playfair Display', serif;
-    color: #420A0F;
+    font-family: 'Montserrat', sans-serif;
+    color: #5C0A13;
     font-size: 36px;
     font-weight: 700;
 }
@@ -541,8 +542,8 @@ button {
     display: flex;
     align-items: center;
     gap: 18px;
-    font-family: 'Playfair Display', serif;
-    color: #420A0F;
+    font-family: 'Montserrat', sans-serif;
+    color: #5C0A13;
     font-size: 23px;
     font-weight: 600;
 }
@@ -557,7 +558,7 @@ button {
     justify-content: center;
     background: #FDF2F3;
     border: 1px solid #F8C5C8;
-    color: #9B1B28;
+    color: #B51F2B;
     font-size: 16px;
     font-weight: 700;
 }
@@ -573,14 +574,14 @@ button {
     align-items: center;
     justify-content: center;
     background: #F9F5EC;
-    color: #9B1B28;
+    color: #B51F2B;
     font-size: 20px;
     transition: 0.3s;
 }
 
 .faq-item.dang-mo .nut-mo-rong {
     background: #FDF2F3;
-    color: #9B1B28;
+    color: #B51F2B;
 }
 
 /* Nội dung trả lời */
@@ -603,14 +604,14 @@ button {
 .noi-dung-tra-loi {
     padding: 30px;
     border-top: 1px solid #F0EEEE;
-    border-left: 5px solid #9B1B28;
+    border-left: 5px solid #B51F2B;
     color: #475569;
     font-size: 17px;
     line-height: 1.9;
 }
 
 .noi-dung-tra-loi strong {
-    color: #80151E;
+    color: #A51D32;
 }
 
 .ghi-chu {
@@ -623,7 +624,7 @@ button {
 }
 
 .ghi-chu i {
-    color: #9B1B28;
+    color: #B51F2B;
     margin-right: 5px;
 }
 
@@ -669,19 +670,19 @@ button {
 
 .hang-the p {
     margin-top: 10px;
-    color: #D4AF37;
+    color: #D9A441;
     font-size: 13px;
     font-weight: 600;
 }
 
 .hang-the-vang {
     background: #FDFBF4;
-    border-color: #D4AF37;
+    border-color: #D9A441;
 }
 
 .hang-the-kim-cuong {
-    background: #420A0F;
-    border-color: #D4AF37;
+    background: #5C0A13;
+    border-color: #D9A441;
 }
 
 .hang-the-kim-cuong span,
@@ -690,7 +691,7 @@ button {
 }
 
 .hang-the-kim-cuong p {
-    color: #D4AF37;
+    color: #D9A441;
 }
 
 /* Nồng độ nước hoa */
@@ -709,8 +710,8 @@ button {
 }
 
 .muc-nong-do h4 {
-    color: #9B1B28;
-    font-family: 'Playfair Display', serif;
+    color: #B51F2B;
+    font-family: 'Montserrat', sans-serif;
     font-size: 19px;
     margin-bottom: 10px;
 }
@@ -725,8 +726,8 @@ button {
 }
 
 .muc-dac-biet {
-    background: #420A0F;
-    border-color: #D4AF37;
+    background: #5C0A13;
+    border-color: #D9A441;
 }
 
 .muc-dac-biet h4,
@@ -762,7 +763,7 @@ button {
 }
 
 .feedback-btn:hover {
-    color: #9B1B28;
+    color: #B51F2B;
 }
 
 .feedback-btn:disabled {
@@ -793,13 +794,13 @@ button {
     align-items: center;
     justify-content: center;
     background: #FDF2F3;
-    color: #9B1B28;
+    color: #B51F2B;
     font-size: 30px;
 }
 
 .khong-co-ket-qua h3 {
-    font-family: 'Playfair Display', serif;
-    color: #420A0F;
+    font-family: 'Montserrat', sans-serif;
+    color: #5C0A13;
     font-size: 26px;
     margin-bottom: 10px;
 }
@@ -813,13 +814,13 @@ button {
     padding: 13px 25px;
     border: none;
     border-radius: 30px;
-    background: #9B1B28;
+    background: #B51F2B;
     color: white;
     font-weight: 700;
 }
 
 .nut-do:hover {
-    background: #420A0F;
+    background: #5C0A13;
 }
 
 
@@ -844,16 +845,16 @@ button {
 
 .thong-tin-lien-he > span {
     display: block;
-    color: #D4AF37;
-    font-family: 'Playfair Display', serif;
+    color: #D9A441;
+    font-family: 'Montserrat', sans-serif;
     font-size: 20px;
     font-style: italic;
     margin-bottom: 10px;
 }
 
 .thong-tin-lien-he h2 {
-    color: #420A0F;
-    font-family: 'Playfair Display', serif;
+    color: #5C0A13;
+    font-family: 'Montserrat', sans-serif;
     font-size: 43px;
     margin-bottom: 20px;
 }
@@ -887,7 +888,7 @@ button {
     align-items: center;
     justify-content: center;
     background: #FDF2F3;
-    color: #9B1B28;
+    color: #B51F2B;
 }
 
 /* Form bên phải */
@@ -910,7 +911,7 @@ button {
 }
 
 .truong-nhap label {
-    color: #420A0F;
+    color: #5C0A13;
     font-size: 14px;
     font-weight: 700;
 }
@@ -932,7 +933,7 @@ button {
 .truong-nhap input:focus,
 .truong-nhap select:focus,
 .truong-nhap textarea:focus {
-    border-color: #9B1B28;
+    border-color: #B51F2B;
     box-shadow: 0 0 0 3px rgba(155, 27, 40, 0.1);
 }
 
@@ -959,8 +960,8 @@ button {
     border-radius: 17px;
     background: linear-gradient(
         135deg,
-        #9B1B28,
-        #80151E
+        #B51F2B,
+        #A51D32
     );
     color: #F4E09E;
     font-size: 15px;
@@ -1032,10 +1033,10 @@ button {
 }
 
 .nut-dien-thoai {
-    background: #9B1B28;
+    background: #B51F2B;
     color: #F4E09E;
     font-size: 23px;
-    border-color: #D4AF37;
+    border-color: #D9A441;
 }
 
 .nut-zalo:hover,
@@ -1049,7 +1050,7 @@ button {
 ===================================== */
 
 .chan-trang {
-    background: #420A0F;
+    background: #5C0A13;
     color: #F3EAD7;
     border-top: 1px solid rgba(212, 175, 55, 0.3);
     padding: 55px 25px 0;
@@ -1066,7 +1067,7 @@ button {
 
 .gioi-thieu-thuong-hieu h3 {
     color: white;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 30px;
     margin-bottom: 20px;
 }
@@ -1079,8 +1080,8 @@ button {
 }
 
 .chan-trang h4 {
-    color: #D4AF37;
-    font-family: 'Playfair Display', serif;
+    color: #D9A441;
+    font-family: 'Montserrat', sans-serif;
     font-size: 17px;
     margin-bottom: 20px;
 }
@@ -1091,7 +1092,7 @@ button {
 }
 
 .lien-he-vip i {
-    color: #D4AF37;
+    color: #D9A441;
     margin-right: 10px;
 }
 
@@ -1114,8 +1115,8 @@ button {
 }
 
 .danh-sach-mang-xa-hoi a:hover {
-    background: #D4AF37;
-    color: #420A0F;
+    background: #D9A441;
+    color: #5C0A13;
 }
 
 .ban-quyen {
