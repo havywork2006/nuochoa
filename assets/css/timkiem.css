@@ -1,0 +1,267 @@
+/* =====================================================
+   THANH TÌM KIẾM TRÊN HEADER (STAMV PERFUME)
+===================================================== */
+.stamv-search-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid #eeeeee;
+  z-index: 9999;
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s ease;
+}
+
+.stamv-search-panel.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.stamv-search-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.stamv-search-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stamv-search-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.stamv-search-input-wrap i.fa-magnifying-glass {
+  position: absolute;
+  left: 16px;
+  color: #888888;
+  font-size: 15px;
+}
+
+.stamv-search-input {
+  width: 100%;
+  padding: 12px 40px 12px 42px;
+  border: 1.5px solid #dddddd;
+  border-radius: 999px;
+  font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.stamv-search-input:focus {
+  border-color: #ad1f2b;
+}
+
+.stamv-search-clear {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 16px;
+  cursor: pointer;
+  display: none;
+}
+
+.stamv-search-submit {
+  background: #ad1f2b;
+  color: #ffffff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Montserrat", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.stamv-search-submit:hover {
+  background: #8c1822;
+}
+
+.stamv-search-close {
+  background: #f5f5f5;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #333333;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.stamv-search-close:hover {
+  background: #eaeaea;
+}
+
+/* Từ khóa gợi ý nhanh */
+.stamv-search-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #666666;
+}
+
+.stamv-search-tag {
+  background: #f7f4f4;
+  border: 1px solid #e8dede;
+  color: #333333;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.stamv-search-tag:hover {
+  background: #ad1f2b;
+  border-color: #ad1f2b;
+  color: #ffffff;
+}
+
+/* Danh sách gợi ý sản phẩm trực tiếp */
+.stamv-search-results {
+  margin-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: none;
+}
+
+.stamv-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.stamv-search-item:hover {
+  background: #faf6f6;
+}
+
+.stamv-search-item img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #eeeeee;
+}
+
+.stamv-search-item-info {
+  flex: 1;
+}
+
+.stamv-search-item-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.stamv-search-item-price {
+  font-size: 13px;
+  color: #ad1f2b;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.stamv-search-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.stamv-search-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Nhãn hiển thị từ khóa đang lọc trên danh sách sản phẩm */
+.active-search-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: #fdf6f6;
+  border: 1px solid #f0d8da;
+  color: #222222;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.active-search-banner button {
+  background: none;
+  border: none;
+  color: #ad1f2b;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Bổ sung cho trang Sản phẩm: thông báo không có kết quả + nút "Bỏ lọc" */
+.filter-empty-notice {
+  padding: 50px 20px;
+  text-align: center;
+  color: #666666;
+  font-size: 14px;
+}
+
+.filter-empty-notice .btn-reset-filter {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border: 1px solid #ad1f2b;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #ad1f2b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-empty-notice .btn-reset-filter:hover {
+  background: #ad1f2b;
+  color: #ffffff;
+}
+
+.clear-filter-link {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: #ad1f2b;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .stamv-search-top {
+    flex-wrap: wrap;
+  }
+
+  .stamv-search-submit {
+    flex: 1;
+  }
+}
