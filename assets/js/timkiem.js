@@ -200,7 +200,11 @@
     var nguoiDung = docNguoiDung();
     var $taiKhoan = $('.header-actions a[href$="dangnhap.html"]').first();
     if (nguoiDung && nguoiDung.name && $taiKhoan.length) {
-      $taiKhoan.attr({ title: "Tài khoản: " + nguoiDung.name, "aria-label": "Tài khoản: " + nguoiDung.name });
+      $taiKhoan.attr({
+        title: "Tài khoản: " + nguoiDung.name,
+        "aria-label": "Tài khoản: " + nguoiDung.name,
+        href: $taiKhoan.attr("href").replace("dangnhap.html", "thongtintaikhoan.html"),
+      });
     }
   });
 })(jQuery);

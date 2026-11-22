@@ -1,0 +1,398 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Montserrat", sans-serif;
+}
+
+body.profile-page {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-topbar {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 0;
+}
+
+.profile-topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-brand {
+  font-family: "Bodoni Moda", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.profile-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-shop-link {
+  text-decoration: none;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-shop-link:hover {
+  color: #ad1f2b;
+}
+
+.profile-avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f3f3f3;
+  border: 1px solid #e5e5e5;
+  color: #333333;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.profile-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 44px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.profile-nav-item {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #777777;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.profile-nav-item:hover,
+.profile-nav-item.active {
+  color: #111111;
+  font-weight: 700;
+}
+
+.profile-content {
+  max-width: 580px;
+  width: 100%;
+}
+
+.profile-section {
+  display: none;
+}
+
+.profile-section.active {
+  display: block;
+}
+
+.profile-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.profile-row-header.mt-28 {
+  margin-top: 28px;
+}
+
+.profile-row-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-row-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.card-label {
+  color: #777777;
+  font-size: 14px;
+}
+
+.card-value {
+  color: #111111;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.card-icon-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #222222;
+}
+
+.card-icon-text i {
+  color: #444444;
+  font-size: 15px;
+}
+
+.text-muted {
+  color: #777777;
+}
+
+.btn-outline-sm {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #222222;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline-sm:hover {
+  border-color: #111111;
+  background: #fafafa;
+}
+
+.btn-save-sm {
+  background: #ad1f2b;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.profile-inline-editor {
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-inline-editor input {
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.profile-inline-editor input:focus {
+  border-color: #ad1f2b;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.profile-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.profile-switch .slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #cccccc;
+  border-radius: 24px;
+  transition: 0.25s;
+}
+
+.profile-switch .slider i {
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  color: #111111;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.profile-switch input:checked + .slider {
+  background-color: #111111;
+}
+
+.profile-switch input:checked + .slider i {
+  transform: translateX(20px);
+}
+
+.profile-signout-row {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.btn-text-link {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #222222;
+  cursor: pointer;
+}
+
+.btn-text-link:hover {
+  text-decoration: underline;
+  color: #ad1f2b;
+}
+
+.empty-orders-card {
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+  padding: 40px 20px;
+}
+
+.empty-orders-card i {
+  font-size: 28px;
+  color: #999999;
+}
+
+.empty-orders-card p {
+  color: #666666;
+  font-size: 14px;
+}
+
+.profile-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 20px 0;
+  margin-top: auto;
+}
+
+.profile-footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  color: #666666;
+}
+
+.profile-footer-inner a {
+  color: #666666;
+  text-decoration: none;
+}
+
+.profile-footer-inner a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .profile-main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .profile-sidebar {
+    flex-direction: row;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 12px;
+  }
+}
+
+/* Bổ sung (thay cho style nội tuyến, phù hợp CSP) */
+[hidden] {
+  display: none !important;
+}
+
+.btn-link {
+  text-decoration: none;
+}
+
+.icon-nho {
+  font-size: 10px;
+}
+
+.profile-status {
+  display: none;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-status.success {
+  display: block;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #c3e6cb;
+}
+
+.profile-status.error {
+  display: block;
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6cb;
+}
+
+.order-card + .order-card {
+  margin-top: 10px;
+}

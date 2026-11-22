@@ -298,7 +298,23 @@
           tkInput2.value = "dior";
           w.document.getElementById("stamv-header-search-form").dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
           await wait(1200);
-          check("Tìm kiếm: ngay tại trang Sản phẩm, lọc lại chỉ còn Dior", q(w, "#product-grid .san-pham").length > 0 && Array.prototype.every.call(q(w, "#product-grid .san-pham"), function (c) { return /dior/i.test(c.textContent); }), q(w, "#product-grid .san-pham").length);          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
+          check("Tìm kiếm: ngay tại trang Sản phẩm, lọc lại chỉ còn Dior", q(w, "#product-grid .san-pham").length > 0 && Array.prototype.every.call(q(w, "#product-grid .san-pham"), function (c) { return /dior/i.test(c.textContent); }), q(w, "#product-grid .san-pham").length);          /* Thông tin tài khoản */
+          window.localStorage.setItem("stamv_tai_khoan", JSON.stringify([{ name: "Nguyen Van A", email: "a@gmail.com", hash: "x", created: "2026" }]));
+          window.sessionStorage.setItem("stamv_phien_dang_nhap", JSON.stringify({ name: "Nguyen Van A", email: "a@gmail.com" }));
+          w = await open("pages/thongtintaikhoan.html");
+          check("Hồ sơ: hiện tên, email và chữ cái avatar", txt(w, "#display-user-name") === "Nguyen Van A" && txt(w, "#display-user-email") === "a@gmail.com" && txt(w, "#profile-avatar-initial") === "N", txt(w, "#display-user-name"));
+          w.document.getElementById("btn-edit-name").click();
+          w.document.getElementById("input-edit-name").value = "Tran Thi B";
+          w.document.getElementById("btn-save-name").click();
+          check("Hồ sơ: đổi tên được lưu vào tài khoản và phiên", txt(w, "#display-user-name") === "Tran Thi B" && JSON.parse(window.localStorage.getItem("stamv_tai_khoan"))[0].name === "Tran Thi B" && JSON.parse(window.sessionStorage.getItem("stamv_phien_dang_nhap")).name === "Tran Thi B", txt(w, "#display-user-name"));
+          w.document.getElementById("btn-address-action").click();
+          w.document.getElementById("input-edit-address").value = "12 Pho Hue, Hai Ba Trung, Ha Noi";
+          w.document.getElementById("btn-save-address").click();
+          check("Hồ sơ: lưu địa chỉ và nút đổi thành 'Sửa'", /Pho Hue/.test(txt(w, "#display-user-address")) && txt(w, "#btn-address-action") === "Sửa", txt(w, "#display-user-address"));
+          w.document.getElementById("btn-logout").click();
+          await wait(1200);
+          check("Hồ sơ: đăng xuất xóa phiên và về trang đăng nhập", /dangnhap\.html/.test(w.location.pathname) && !window.sessionStorage.getItem("stamv_phien_dang_nhap"), w.location.pathname);
+          window.localStorage.removeItem("stamv_tai_khoan");          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";
         }
 
