@@ -26,13 +26,7 @@
       if ($menu.hasClass("show")) {
         $menu.collapse("hide");
       }
-    });
-
-    $(".js-user").on("click", function (event) {
-      event.preventDefault();
-      Stamv.toast("Chức năng tài khoản chưa có trong bản mô phỏng.");
-    });
-  }
+    });  }
 
   /* 2. Thẻ sản phẩm ------------------------------------------------------------ */
   function refreshCardPrice($card) {
