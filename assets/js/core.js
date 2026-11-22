@@ -238,6 +238,9 @@
           brand: String(item.brand || ""),
           image: String(item.image || ""),
           price: Number(item.price) || 0,
+          // Sản phẩm có giá cố định theo dung tích (ví dụ Custom) mang theo unitPrice;
+          // sản phẩm thường không có trường này và tính theo hệ số dung tích.
+          unitPrice: item.unitPrice != null ? Number(item.unitPrice) : undefined,
           size: size,
           qty: qty,
         });
