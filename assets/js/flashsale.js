@@ -204,6 +204,51 @@
         }
     });
 
+    // -------------------------------------------------
+    // Bấm ảnh / tên sản phẩm để mở trang chi tiết (giống trang Sản phẩm)
+    // -------------------------------------------------
+    function moChiTiet(the) {
+        var ten = ((the.querySelector(".ten-sp-sale") || {}).textContent || "").trim();
+        if (!ten) {
+            return;
+        }
+        var hang = ((the.querySelector(".ten-hang-sale") || {}).textContent || "").trim();
+        var anh = the.querySelector(".anh-the-sp-sale img");
+        var giaCu = ((the.querySelector(".gia-cu") || {}).textContent || "").replace(/\D/g, "");
+        var tham = new URLSearchParams({
+            ten: ten,
+            thuongHieu: hang,
+            hinhAnh: anh ? window.Stamv.rootRelative(anh.getAttribute("src")) : "",
+            gia: String(giaTri(the, "data-price")),
+            giaCu: giaCu
+        });
+        window.location.href = "product-detail.html?" + tham.toString();
+    }
+
+    Array.prototype.forEach.call(cacThe, function (the) {
+        var tenEl = the.querySelector(".ten-sp-sale");
+        var anhEl = the.querySelector(".anh-the-sp-sale");
+        [tenEl, anhEl].forEach(function (el) {
+            if (el) {
+                el.style.cursor = "pointer";
+            }
+        });
+        if (tenEl) {
+            tenEl.setAttribute("tabindex", "0");
+            tenEl.setAttribute("role", "link");
+            tenEl.addEventListener("keydown", function (suKien) {
+                if (suKien.key === "Enter") {
+                    moChiTiet(the);
+                }
+            });
+        }
+        [tenEl, anhEl].forEach(function (el) {
+            if (el) {
+                el.addEventListener("click", function () { moChiTiet(the); });
+            }
+        });
+    });
+
     capNhatDongHo();
     setInterval(capNhatDongHo, 1000);
     veLai();

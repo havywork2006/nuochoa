@@ -251,6 +251,9 @@
           q(w, ".nut-mua-ngay")[1].click();
           await wait(700);
           check("Flash Sale: Mua ngay mở giỏ hàng với giá Flash Sale", /\.190\.000đ|\.0{3}đ/.test(txt(w, "#cartBody")) && w.document.querySelector(".cart-count").textContent === "2", txt(w, "#cartBody").slice(0, 120));
+          q(w, ".the-sp-sale .ten-sp-sale")[0].click();
+          await wait(1800);
+          check("Flash Sale: bấm tên sản phẩm mở trang chi tiết đúng sản phẩm", /product-detail\.html\?ten=/.test(w.location.href) && txt(w, "#product-name") !== "" && /Gucci|Dior|YSL|Tom|Chanel/i.test(txt(w, "#product-name")), w.location.href.slice(-80) + " | " + txt(w, "#product-name"));
           document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";
         }
