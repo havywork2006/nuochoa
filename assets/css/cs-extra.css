@@ -1,0 +1,57 @@
+/* cs-extra.css - bổ sung cho trang Custom (nạp sau cs.css): không đổi thiết kế của nhóm.
+   Chỉ chặn màu xanh mặc định của Bootstrap trên nút .btn-primary (cs.css không định nghĩa hover/focus)
+   và thêm thuộc tính truy cập. */
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary:not(:disabled):not(.disabled):active {
+  color: #fff;
+  background-color: #8b1d24;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background-color: #6f171d;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 3000;
+  padding: 10px 16px;
+  color: #fff;
+  background: #171717;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 2px;
+}
+
+/* Cho phép dùng bàn phím trên thẻ gợi ý và nút chọn kiểu chữ/màu */
+.suggest-card:focus-visible,
+.font-btn:focus-visible,
+.color-btn:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

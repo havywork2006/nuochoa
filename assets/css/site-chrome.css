@@ -167,3 +167,10 @@
   text-align: center;
   color: #888888;
   font-size: 14px;}
+
+/* Bo gach chan lien ket trong header/footer chung (trang nao khong co reset 'a' toan cuc, vi du Custom, van hien dung) */
+.top-bar a,
+.header a,
+.chan-trang-web a {
+  text-decoration: none;
+}
