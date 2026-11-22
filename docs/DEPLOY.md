@@ -92,3 +92,7 @@ Chạy cục bộ bằng `scripts\serve.ps1` (không cần Internet cho Bootstra
 git tag -a v1.0 -m "Ban nop chinh thuc"
 git push origin v1.0
 ```
+
+## Cache-busting khi sửa CSS/JS
+
+Server cache file CSS/JS/ảnh **7 ngày** (max-age=604800). Sau khi sửa một file CSS hoặc JS, **đổi số phiên bản trong địa chỉ file ở các trang HTML dùng nó** (ví dụ site-chrome.css?v=20261122 thành ?v=20261201) để người đã từng vào trang tải bản mới ngay. Nếu quên, người dùng sẽ thấy giao diện cũ (ví dụ chữ ở header bị gạch chân) cho đến khi hết hạn cache hoặc nhấn Ctrl+F5.

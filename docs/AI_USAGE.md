@@ -47,9 +47,9 @@
 - **Ngày:** 22/11/2026
 - **Mục đích:** Đưa trang `cs.html` + `cs.css` của nhóm vào cả thư mục gốc `nuochoa` và dự án `stamv-perfume`, dùng header/footer chung, nối nút “Custom Nước hoa” của header.
 - **Tóm tắt prompt:** “Bây giờ đến phần custom nước hoa nha” kèm file HTML và CSS.
-- **Đầu ra đã dùng:** `pages/custom.html` và `custom.html` (nội dung của nhóm, thay header/footer, ảnh ngoài tải về lưu cùng dự án), `assets/css/cs-extra.css`, `site-chrome.css`, **`assets/js/cs.js` do AI viết** (nhóm chưa gửi `cs.js`; viết theo đúng id/class trong HTML, khi nhóm gửi file thật thì thay), thêm trường `unitPrice` cho giỏ hàng (`core.js`, `main.js`) để sản phẩm Custom có giá riêng theo dung tích.
+- **Đầu ra đã dùng:** `pages/custom.html` và `custom.html` (nội dung của nhóm, thay header/footer, ảnh ngoài tải về lưu cùng dự án), `assets/css/cs-extra.css`, `site-chrome.css`, `assets/js/cs.js` (ban đầu AI viết theo id/class trong HTML vì chưa có JS; sau khi nhóm gửi `cs.js` thì thay bằng code của nhóm, AI chỉ thêm các đoạn đánh dấu `[TÍCH HỢP]`: bỏ qua giá trị không có trong danh sách hương, bấm cả thẻ/bàn phím cho gợi ý, aria-pressed, thêm vào giỏ hàng chung), thêm trường `unitPrice` cho giỏ hàng (`core.js`, `main.js`) để sản phẩm Custom có giá riêng theo dung tích.
 - **Cách kiểm chứng đã thực hiện:** 13 test mới trong `tests/smoke.html` (tổng 55/55 đạt), ảnh chụp desktop và điện thoại.
-- **Cách kiểm chứng nhóm còn phải làm:** `TODO` gửi `cs.js` của nhóm nếu có; `TODO` đọc và giải thích được `cs.js`; `TODO` xác nhận nguồn ảnh.
+- **Cách kiểm chứng nhóm còn phải làm:** `TODO` đọc và giải thích được `cs.js` (phần của nhóm và các đoạn `[TÍCH HỢP]`); `TODO` xác nhận nguồn ảnh.
 - **File/commit liên quan:** `TODO`
 ## Entry 05 – (mẫu, nhóm tự điền cho các lần dùng AI sau)
 
