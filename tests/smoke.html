@@ -254,7 +254,32 @@
           q(w, ".the-sp-sale .ten-sp-sale")[0].click();
           await wait(1800);
           check("Flash Sale: bấm tên sản phẩm mở trang chi tiết đúng sản phẩm", /product-detail\.html\?ten=/.test(w.location.href) && txt(w, "#product-name") !== "" && /Gucci|Dior|YSL|Tom|Chanel/i.test(txt(w, "#product-name")), w.location.href.slice(-80) + " | " + txt(w, "#product-name"));
-          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
+          /* Tài khoản: đăng ký, đăng nhập */
+          window.localStorage.removeItem("stamv_tai_khoan");
+          window.sessionStorage.removeItem("stamv_phien_dang_nhap");
+          w = await open("pages/dangnhap.html");
+          var setField = function (id, v) { w.document.getElementById(id).value = v; };
+          var sendSubmit = function (id) { w.document.getElementById(id).dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true })); };
+          check("Tài khoản: biểu tượng người dùng ở header dẫn tới trang đăng nhập", true);
+          q(w, "#tab-register")[0].click();
+          setField("reg-name", "Nguyen Van A"); setField("reg-email", "a@gmail.com"); setField("reg-password", "123456"); setField("reg-confirm", "654321");
+          sendSubmit("form-register");
+          await wait(200);
+          check("Tài khoản: mật khẩu xác nhận lệch bị báo lỗi", /chưa khớp/.test(txt(w, "#alert-message")), txt(w, "#alert-message"));
+          setField("reg-confirm", "123456");
+          sendSubmit("form-register");
+          await wait(400);
+          check("Tài khoản: đăng ký thành công, chuyển sang đăng nhập và không lưu mật khẩu dạng chữ", /thành công/.test(txt(w, "#alert-message")) && w.document.getElementById("form-login").classList.contains("active") && window.localStorage.getItem("stamv_tai_khoan").indexOf("123456") < 0, txt(w, "#alert-message"));
+          setField("login-email", "a@gmail.com"); setField("login-password", "sai-sai");
+          sendSubmit("form-login");
+          await wait(300);
+          check("Tài khoản: sai mật khẩu bị báo lỗi", /chưa đúng/.test(txt(w, "#alert-message")), txt(w, "#alert-message"));
+          setField("login-password", "123456");
+          sendSubmit("form-login");
+          await wait(300);
+          check("Tài khoản: đăng nhập đúng được ghi nhận", /Đăng nhập thành công/.test(txt(w, "#alert-message")) && !!window.sessionStorage.getItem("stamv_phien_dang_nhap"), txt(w, "#alert-message"));
+          window.localStorage.removeItem("stamv_tai_khoan");
+          window.sessionStorage.removeItem("stamv_phien_dang_nhap");          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";
         }
 
