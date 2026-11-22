@@ -1,3 +1,4 @@
+/* Da dong bo font (Montserrat) va bang mau (do #B51F2B/#A51D32, ruou vang #5C0A13, vang #D9A441) voi cac trang truoc cua website. */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -37,7 +38,7 @@ button, input, select { font: inherit; }
 
 .hero-content h1 {
     margin: 15px 0;
-    font: 700 42px/1.2 'Playfair Display', serif;
+    font: 700 42px/1.2 'Montserrat', sans-serif;
 }
 
 .hero-content p {
@@ -50,7 +51,7 @@ button, input, select { font: inherit; }
     margin-top: 30px;
     padding: 12px 28px;
     border-radius: 25px;
-    background: #8B1D24;
+    background: #B51F2B;
     color: #fff;
     text-decoration: none;
     font-weight: 600;
@@ -74,7 +75,7 @@ button, input, select { font: inherit; }
 
 .section-title {
     margin: 8px 0 40px;
-    font: 600 32px 'Playfair Display', serif;
+    font: 600 32px 'Montserrat', sans-serif;
 }
 
 .steps-grid {
@@ -143,9 +144,9 @@ button, input, select { font: inherit; }
 }
 
 .builder-options > h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 25px;
-    color: #92243a;
+    color: #B51F2B;
     margin: 0 0 8px;
 }
 
@@ -238,17 +239,17 @@ button, input, select { font: inherit; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #92243a;
+    background: #B51F2B;
     color: #fff;
     border-radius: 50%;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 17px;
     font-weight: 700;
 }
 
 .engraving-heading h3,
 .section-heading h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 19px;
     margin: 0;
     color: #252525;
@@ -294,8 +295,8 @@ button, input, select { font: inherit; }
 }
 
 .engrave-input-wrap input:focus {
-    border-color: #92243a;
-    box-shadow: 0 0 0 3px rgba(146,36,58,0.07);
+    border-color: #B51F2B;
+    box-shadow: 0 0 0 3px rgba(181,31,43,0.07);
 }
 
 #engrave-counter {
@@ -330,9 +331,9 @@ button, input, select { font: inherit; }
 
 .font-btn:hover,
 .font-btn.active {
-    background: #92243a;
+    background: #B51F2B;
     color: #fff;
-    border-color: #92243a;
+    border-color: #B51F2B;
 }
 
 /* CHỌN MÀU KHẮC */
@@ -353,7 +354,7 @@ button, input, select { font: inherit; }
 }
 
 .color-btn.active {
-    outline: 2px solid #92243a;
+    outline: 2px solid #B51F2B;
     outline-offset: 3px;
     border-color: #fff;
     transform: scale(1.05);
@@ -402,7 +403,7 @@ button, input, select { font: inherit; }
 
 .size-card:hover,
 .size-card.selected {
-    border-color: #92243a;
+    border-color: #B51F2B;
     background: #fcf3f4;
 }
 
@@ -412,14 +413,14 @@ button, input, select { font: inherit; }
 }
 
 .size-card strong {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 19px;
     color: #252525;
 }
 
 .size-price {
     font-size: 12px;
-    color: #92243a;
+    color: #B51F2B;
     font-weight: 600;
 }
 /* =====================================================
@@ -740,7 +741,7 @@ background: #fff;
 }
 
 .duration {
-    color: #92243a;
+    color: #B51F2B;
     font-weight: 600;
 }
 
@@ -776,10 +777,10 @@ background: #fff;
 }
 
 .price-amount {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 27px;
     font-weight: 700;
-    color: #92243a;
+    color: #B51F2B;
     white-space: nowrap;
 }
 
@@ -787,7 +788,7 @@ background: #fff;
     flex-shrink: 0;
     width: auto;
     padding: 16px 22px;
-    background: #92243a;
+    background: #B51F2B;
     color: #fff;
     border: none;
     border-radius: 35px;
@@ -802,7 +803,7 @@ background: #fff;
 .btn-add-cart:hover {
     background: #74182c;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(146,36,58,0.2);
+    box-shadow: 0 5px 15px rgba(181,31,43,0.2);
 }
 
 .cart-icon {
@@ -977,7 +978,7 @@ flex-direction: row;
     text-align: left;
 }
 
-.overlay-info h3 { font: 600 15px 'Playfair Display',serif; }
+.overlay-info h3 { font: 600 15px 'Montserrat', sans-serif; }
 .overlay-info p { font-size: 11px; opacity: .85; margin-top: 2px; }
 
 .arrow-btn {
@@ -998,7 +999,7 @@ flex-direction: row;
 
 .arrow-btn:hover {
     background: #fff;
-    color: #8B1D24;
+    color: #B51F2B;
 }
 
 /* THÔNG BÁO */
@@ -1013,7 +1014,7 @@ flex-direction: row;
     padding: 18px 22px;
     background: #fff;
     border-radius: 12px;
-    border-left: 4px solid #a31d24;
+    border-left: 4px solid #B51F2B;
     box-shadow: 0 5px 25px rgba(0,0,0,.12);
     opacity: 0;
     visibility: hidden;
