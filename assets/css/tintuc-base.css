@@ -1,0 +1,105 @@
+/* tintuc-base.css - kiểu nền cho trang Tin tức và bài viết.
+   Lấy từ css/style.css của trang chủ và chỉ áp dụng bên trong phần nội dung,
+   để không ảnh hưởng header, footer và cửa sổ giỏ hàng. */
+.khu-chinh-tin-tuc,
+.khu-chinh-tin-tuc *,
+.khu-bai-viet,
+.khu-bai-viet * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.khu-chinh-tin-tuc,
+.khu-bai-viet {
+  font-family: "Montserrat", sans-serif;
+  color: #171717;
+}
+
+.khu-chinh-tin-tuc a,
+.khu-bai-viet a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.khu-chinh-tin-tuc img,
+.khu-bai-viet img {
+  max-width: 100%;
+  display: block;
+}
+
+.khu-chinh-tin-tuc button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Tiêu đề trang (giống phần Giới thiệu ở trang chủ) */
+.product-intro-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 15px;
+  padding: 20px 0 0;
+}
+
+.intro-subtitle {
+  position: relative;
+  top: -8px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #b51d2b;
+}
+
+.intro-main-title {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #5c0a13;
+}
+
+.intro-description {
+  max-width: 650px;
+  margin: 18px auto 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #555555;
+}
+
+.product-intro-header::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  margin: 22px auto 0;
+  background: #d7a34a;
+  border-radius: 10px;
+}
+
+.nut-chuyen-muc,
+.phan-trang button {
+  font-family: inherit;
+}
+
+.phan-trang[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .intro-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .intro-main-title {
+    font-size: 30px;
+  }
+
+  .intro-description {
+    font-size: 12px;
+  }
+}

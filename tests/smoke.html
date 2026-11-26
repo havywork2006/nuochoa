@@ -314,7 +314,16 @@
           w.document.getElementById("btn-logout").click();
           await wait(1200);
           check("Hồ sơ: đăng xuất xóa phiên và về trang đăng nhập", /dangnhap\.html/.test(w.location.pathname) && !window.sessionStorage.getItem("stamv_phien_dang_nhap"), w.location.pathname);
-          window.localStorage.removeItem("stamv_tai_khoan");          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
+          window.localStorage.removeItem("stamv_tai_khoan");          /* Tin tức và bài viết */
+          w = await open("pages/tintuc.html");
+          var visNews = function () { return Array.prototype.filter.call(q(w, ".the-bai-viet"), function (c) { return !c.hidden; }).length; };
+          check("Tin tức: dùng header/footer chung, có 6 bài và menu Tin tức đang chọn", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".chan-trang-web") && visNews() === 6 && !!w.document.querySelector('.main-menu a.active[href$="tintuc.html"]'), visNews());
+          q(w, '.nut-chuyen-muc[data-cat="review"]')[0].click();
+          await wait(100);
+          check("Tin tức: lọc chuyên mục Review còn 2 bài", visNews() === 2, visNews());
+          w = await open("pages/baiviet1.html");
+          check("Bài viết: có mục lục, thân bài và 3 bài liên quan", !!w.document.querySelector(".muc-luc") && !!w.document.querySelector(".than-bai") && q(w, ".bai-lien-quan .the-bai-viet").length === 3);
+          check("Bài viết: ảnh chính tải được", Array.prototype.every.call(w.document.images, function (im) { return im.complete && im.naturalWidth > 0; }));          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";
         }
 
