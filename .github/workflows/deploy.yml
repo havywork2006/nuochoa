@@ -55,5 +55,6 @@ jobs:
             --exclude '.git' --exclude '.github' --exclude 'docs' --exclude 'tests' \
             --exclude 'scripts' --exclude 'deploy' --exclude 'README.md' --exclude 'CONTRIBUTING.md' \
             --exclude '.editorconfig' --exclude '.gitattributes' --exclude '.gitignore' \
+            --exclude 'lost+found' \
             -e "ssh -i $HOME/.ssh/id_deploy -p ${DEPLOY_PORT:-22} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
