@@ -1,0 +1,23 @@
+Họ và tên: Lưu Trà My
+Các phần phụ trách: mục Feedback , Mục Custom nước hoa trong trang 1, Chân trang (Footer) và các phần trong trang:custom nước hoa (trang riêng) Câu hỏi thường gặp (FAQ), Giới thiệu
+
+Mô tả công việc:
+Feedback (Đánh giá khách hàng):
+- Xây dựng giao diện hiển thị đánh giá và nhận xét từ khách hàng một cách trực quan, sinh động nhằm tăng độ uy tín cho thương hiệu.
+- Sắp xếp bố cục rõ ràng, cân đối giúp người dùng dễ dàng theo dõi trải nghiệm thực tế và tối ưu hiển thị trên mọi thiết bị.
+
+Trang Custom nước hoa:
+- Phát triển giao diện và tính năng cá nhân hóa, cho phép người dùng tự do lựa chọn nốt hương, dung tích và thiết kế chai theo sở thích.
+- Hoàn thiện trải nghiệm tương tác trực quan, sinh động giúp khách hàng dễ dàng hình dung sản phẩm độc bản của riêng mình.
+
+ Chân trang (Footer):
+- Thiết kế bố cục chân trang đồng bộ cho toàn bộ website, tổng hợp đầy đủ thông tin liên hệ, chính sách và liên kết điều hướng nhanh.
+- Đảm bảo tính thẩm mỹ, gọn gàng và hiển thị tương thích tốt trên cả giao diện máy tính lẫn điện thoại.
+
+Phần Câu hỏi thường gặp (FAQ):
+- Xây dựng giao diện danh sách giải đáp thắc mắc trực quan, phân chia bố cục rõ ràng giúp khách hàng dễ dàng tra cứu thông tin.
+- Lập trình hiệu ứng tương tác đóng/mở (accordion) mượt mà cho từng câu hỏi và tối ưu hiển thị chuẩn responsive trên mọi thiết bị.
+
+Phần Giới thiệu:
+- Thiết kế giao diện và bố cục truyền tải câu chuyện thương hiệu, tầm nhìn cùng giá trị cốt lõi của STAMV Perfume.
+- Tối ưu hiệu ứng hiển thị mượt mà, tạo điểm nhấn thị giác thu hút người dùng và đảm bảo tính đồng bộ xuyên suốt.
