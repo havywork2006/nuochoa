@@ -1,0 +1,256 @@
+<!doctype html>
+
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Perfume Shop</title>
+
+    <link rel="stylesheet" href="final.css" />
+    <link rel="stylesheet" href="lienhe.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Áp dụng các fonts chữ từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN </span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG - CHẤT LƯỢNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
+    </div>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+      <!-- LOGO -->
+
+      <div class="logo">
+        <a href="index.html">
+          <!-- bấm logo quay lại trang chủ -- -->
+          <img src="images/logo.jpg" alt="PerfumeShop" />
+        </a>
+      </div>
+
+      <!-- MENU -->
+      <nav class="main-menu">
+        <a href="index.html" class="active"> Trang chủ </a>
+
+        <a href="about.html"> Giới thiệu </a>
+
+        <a href="products.html"> Sản phẩm </a>
+
+        <a href="flash-sale.html"> Flash Sale </a>
+
+        <a href="news.html">
+          Tin tức
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
+        <a href="contact.html"> Liên hệ </a>
+
+        <a href="faq.html"> Câu hỏi thường gặp </a>
+      </nav>
+
+      <!-- CÁC NÚT BÊN PHẢI -->
+      <div class="header-actions">
+        <a href="#" class="fragrance-button">
+      
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span>
+            Custom<br />
+            Nước hoa
+          </span>
+        </a>
+
+        <a href="#" class="action-icon">
+          <i class="fa-solid fa-magnifying-glass"></i> 
+
+        <a href="#" class="action-icon">
+          <i class="fa-regular fa-user"></i> 
+        </a>
+
+        <a href="#" class="action-icon cart-icon">
+          <i class="fa-solid fa-bag-shopping"></i> 
+
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+ 
+
+<!-- =====================================================
+         PHẦN LIÊN HỆ
+    ====================================================== -->
+<section class="lien-he">
+  <div class="lien-he-content">
+    <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+    <p>
+      STAMV luôn sẵn sàng hỗ trợ bạn tìm ra mùi hương phù hợp. Hãy gửi thông tin để chúng tôi có thể tư vấn và giải đáp những thắc mắc của bạn.
+    </p>
+    <form action="#" method="post">
+    <div class="form-row">
+    <input type="text" name="hoten" placeholder="Họ và tên" required>
+    <input type="tel" name="dienthoai" placeholder="Điện thoại" required>
+    <input type="email" name="email" placeholder="Email">
+    <input type="text" name="diachi" placeholder="Địa chỉ">
+    <textarea name="noidung" placeholder="Nội dung" required></textarea>
+<button type="submit">Gửi tin nhắn</button>
+</div>
+</form>
+
+<div class="lien-he-info">
+  <h4>Thông tin liên hệ</h4>
+
+  <div class="info-container">
+    <div class="info-box">
+      <div class="info-icon">
+        <i class="fa-solid fa-location-dot"></i>
+      </div>
+      <h5>Địa chỉ</h5>
+      <p>Hà Nội, Việt Nam</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-icon">
+        <i class="fa-solid fa-phone"></i>
+      </div>
+      <h5>Hotline</h5>
+      <p>0123 456 789</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-icon">
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+      <h5>Email</h5>
+      <p>stamvperfume@gmail.com</p>
+    </div>
+  </div>
+
+  <div class="follow-us">
+    <h5>Follow Us</h5>
+    <div class="theo-doi">
+      <a href="https://facebook.com" target="_blank"
+         rel="noopener noreferrer" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+
+      <a href="https://instagram.com" target="_blank"
+         rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a href="https://tiktok.com" target="_blank"
+         rel="noopener noreferrer" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+  <div class="hinh-anh-lien-he">
+     <img src="../images/lienhe.jpg" alt="Hình ảnh liên hệ">
+  </div>
+</section>
+
+<!-- =========================
+ PHẦN 3: CHÂN TRANG
+     ========================= -->
+<footer class="chan-trang-web">
+
+  <div class="cac-cot-chan-trang">
+
+    <!-- CỘT 1 -->
+    <div class="cot-chan-trang cot-thuong-hieu">
+      <a href="index.html" class="logo-thuong-hieu-chan-trang">
+        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
+        <span class="logo-nuoc-hoa">PERFUME</span>
+      </a>
+
+      <p class="mo-ta-chan-trang">
+        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
+      </p>
+
+      <div class="mang-xa-hoi">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <!-- CỘT 2 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
+      <ul class="danh-muc-chan-trang">
+        <li><a href="index.html">Trang chủ</a></li> 
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="products.html">Sản phẩm</a></li>
+        <li><a href="brands.html">Thương hiệu</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 3 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
+      <ul class="danh-muc-chan-trang">
+        <li><a href="faq.html">Câu hỏi thường gặp</a></li>
+        <li><a href="shipping.html">Chính sách giao hàng</a></li> 
+        <li><a href="returns.html">Chính sách đổi trả</a></li>
+        <li><a href="terms.html">Điều khoản sử dụng</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 4 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
+      <ul class="danh-sach-lien-he">
+        <li>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            📍 Hà Nội, Việt Nam
+          </a>
+        </li>
+        <li>
+          <a href="tel:0123456789">
+            📞 0123 456 789
+          </a>
+        </li>
+        <li>
+          <a href="mailto:stamvperfume@gmail.com">
+            ✉ stamvperfume@gmail.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="ban-quyen">
+    © 2026 STAMV Perfume. All Rights Reserved.
+  </div>
+
+</footer>
+</body>
+</html>
