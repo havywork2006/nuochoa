@@ -1,0 +1,308 @@
+/* =====================================================
+            TRANG ĐĂNG NHẬP / ĐĂNG KÝ 
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Montserrat", sans-serif;
+}
+
+body.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdfbfb 0%, #f3ecec 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #222222;
+}
+
+/* Nút quay lại cửa hàng */
+.login-page .back-home {
+  position: absolute;
+  top: 24px;
+  left: 30px;
+  text-decoration: none;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s ease;
+}
+
+.login-page .back-home:hover {
+  color: #ad1f2b;
+}
+
+/* Khung chứa Form chính */
+.login-page .auth-container {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  padding: 36px 32px;
+  border: 1px solid #eeeeee;
+}
+
+.login-page .brand-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-page .brand-header h1 {
+  font-family: "Bodoni Moda", serif;
+  font-size: 28px;
+  color: #ad1f2b;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.login-page .brand-header p {
+  font-size: 13px;
+  color: #666666;
+}
+
+/* Thanh chuyển đổi Tab Đăng nhập / Đăng ký */
+.login-page .auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.login-page .tab-btn {
+  border: none;
+  background: transparent;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #666666;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.login-page .tab-btn.active {
+  background: #ffffff;
+  color: #ad1f2b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Form nhập liệu */
+.login-page .auth-form {
+  display: none;
+}
+
+.login-page .auth-form.active {
+  display: block;
+  animation: fadeInAuth 0.3s ease;
+}
+
+@keyframes fadeInAuth {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-page .form-group {
+  margin-bottom: 16px;
+}
+
+.login-page .form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333333;
+}
+
+.login-page .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-page .input-wrapper i.left-icon {
+  position: absolute;
+  left: 14px;
+  color: #888888;
+  font-size: 14px;
+}
+
+.login-page .input-wrapper input {
+  width: 100%;
+  padding: 12px 40px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-page .input-wrapper input:focus {
+  border-color: #ad1f2b;
+  box-shadow: 0 0 0 3px rgba(173, 31, 43, 0.1);
+}
+
+.login-page .toggle-password {
+  position: absolute;
+  right: 14px;
+  color: #888888;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.login-page .toggle-password:hover {
+  color: #ad1f2b;
+}
+
+.login-page .form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.login-page .form-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #555555;
+}
+
+.login-page .form-options a {
+  color: #ad1f2b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-page .form-options a:hover {
+  text-decoration: underline;
+}
+
+/* Nút Submit chính */
+.login-page .btn-submit {
+  width: 100%;
+  background: #ad1f2b;
+  color: #ffffff;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.login-page .btn-submit:hover {
+  background: #8c1822;
+}
+
+.login-page .btn-submit:active {
+  transform: scale(0.99);
+}
+
+/* Đăng nhập mạng xã hội */
+.login-page .divider {
+  text-align: center;
+  position: relative;
+  margin: 22px 0 18px;
+  font-size: 12px;
+  color: #888888;
+}
+
+.login-page .divider::before,
+.login-page .divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 32%;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.login-page .divider::before {
+  left: 0;
+}
+
+.login-page .divider::after {
+  right: 0;
+}
+
+.login-page .social-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.login-page .btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-page .btn-social:hover {
+  border-color: #ad1f2b;
+  background: #fff9f9;
+}
+
+/* Thông báo lỗi / thành công */
+.login-page .alert-box {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+  text-align: center;
+  font-weight: 500;
+}
+
+.login-page .alert-box.error {
+  display: block;
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6cb;
+}
+
+.login-page .alert-box.success {
+  display: block;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #c3e6cb;
+}
+
+@media (max-width: 480px) {
+  .login-page .back-home {
+    position: static;
+    margin-bottom: 16px;
+    align-self: flex-start;
+  }
+
+  .login-page .auth-container {
+    padding: 28px 20px;
+  }
+}
