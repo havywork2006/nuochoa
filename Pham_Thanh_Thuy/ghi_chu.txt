@@ -1,0 +1,15 @@
+Họ và tên: Phạm thanh Thùy
+Các trang phụ trách: Trang Giới thiệu ở trang 1 và phần ở trang 2, Trang Câu hỏi thường gặp (FAQ)- Trang 7, Trang Custom nước hoa ở mục riêng
+
+Mô tả công việc:
+1. Phần Giới thiệu (Trang 1 & Trang 2):
+- Thiết kế giao diện và bố cục truyền tải câu chuyện thương hiệu, tầm nhìn cùng giá trị cốt lõi của STAMV Perfume.
+- Tối ưu hiệu ứng hiển thị mượt mà, tạo điểm nhấn thị giác thu hút người dùng ngay từ trang đầu và đảm bảo tính đồng bộ xuyên suốt.
+
+2. Trang Câu hỏi thường gặp - FAQ (Trang 7):
+- Xây dựng giao diện danh sách giải đáp thắc mắc trực quan, phân chia bố cục rõ ràng giúp khách hàng dễ dàng tra cứu thông tin.
+- Lập trình hiệu ứng tương tác đóng/mở (accordion) mượt mà cho từng câu hỏi và tối ưu hiển thị chuẩn responsive trên mọi thiết bị.
+
+3. Trang Custom nước hoa (Mục riêng):
+- Phát triển giao diện và tính năng cá nhân hóa, cho phép người dùng tự do lựa chọn nốt hương, dung tích và thiết kế chai theo sở thích.
+- Hoàn thiện trải nghiệm tương tác trực quan, sinh động giúp khách hàng dễ dàng hình dung sản phẩm độc bản của riêng mình.
