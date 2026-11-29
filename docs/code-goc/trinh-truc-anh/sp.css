@@ -1,0 +1,214 @@
+
+.sp-noi-bat,
+.sp-moi,
+.flash-sale,
+.sp-nu,
+.sp-nam {
+    text-align: center; 
+    padding: 20px 20px; 
+}
+
+.sp-noi-bat h2,
+.sp-moi h2,
+.flash-sale h2,
+.sp-nu h2,
+.sp-nam h2 {
+    display: inline-block; 
+    font-size: 30px;
+    color: #171717;
+    text-align: center;
+    padding: 5px; 
+    margin: 0 0 5px;
+    transition: color 0.3s ease;
+}
+
+.sp-noi-bat h2:hover,
+.sp-moi h2:hover,
+.flash-sale h2:hover,
+.sp-nu h2:hover,
+.sp-nam h2:hover {
+    cursor: pointer;
+    color: #D9A441;
+}
+
+.sub-title {
+    display: block; /* Đảm bảo sub-title chiếm toàn bộ chiều rộng */
+    max-width: 900px; /* Giới hạn chiều rộng tối đa để tránh quá dài */
+    margin: 0 auto 20px;
+    font-size: 20px;
+    color: #A51D32;
+    font-weight: bold; /* Làm nổi bật sub-title */
+    line-height: 1.6; /* Tăng khoảng cách dòng để dễ đọc hơn */
+    text-align: center;
+}
+
+.khung-san-pham {
+    display: flex; 
+    gap: 25px; /* Khoảng cách giữa các sản phẩm */
+    overflow-x: auto; /* Cho phép cuộn ngang nếu sản phẩm vượt quá chiều rộng màn hình */
+    padding: 10px;
+    margin-top: 20px;
+    scrollbar-width: none; /* Ẩn thanh cuộn */
+    
+}
+
+.san-pham {
+    position: relative; /* Cho phép đặt các phần tử con tuyệt đối bên trong */
+    width: 320px; 
+    height: 520px;
+    padding: 15px; 
+    border: 1px solid #f0e3e3; 
+    border-radius: 30px;
+    background-color: #f0e3e3;
+    text-align: center;
+    box-sizing: border-box; /* Đảm bảo padding và border không làm tăng kích thước tổng thể */
+    flex-shrink: 0; /* Ngăn sản phẩm co lại khi container nhỏ hơn */
+    transition: transform 0.3s ease; /* Hiệu ứng khi hover */
+    box-shadow: 0 2px 5px rgba(24, 24, 24, 0.1);
+
+}
+
+.san-pham img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; /* Giữ tỷ lệ ảnh và cắt nếu cần */
+    border: 1px solid #f0e3e3;    
+    border-radius: 30px;
+
+}
+
+.san-pham h3 {
+    font-size: 20px;
+    text-align: center;
+}
+
+.price {
+    color: #A51D32;
+    font-weight: bold; /* Làm nổi bật giá sản phẩm */ 
+    text-align: center;
+}
+
+.san-pham:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.san-pham button {
+    background-color: #A51D32;
+    color: #ffffff;
+    border: none; /* Loại bỏ viền mặc định */
+    padding: 10px 15px; 
+    border-radius: 80px;
+    cursor: pointer; /* Thay đổi con trỏ khi hover */
+    font-size: 14px;
+    margin: 5px; 
+    display: inline-block; /* Đảm bảo các nút nằm trên cùng một dòng */
+    justify-content: center;
+    
+}
+
+.san-pham button:hover {
+    background-color: #881728;
+    transform: scale(1.05); /* Tăng kích thước nút khi hover */
+}
+
+.view-all {
+    display: flex; 
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px; 
+    width: 100%; 
+}
+
+.view-all-button {
+    background-color: #b21f35;
+    color: white;
+    border: none; 
+    border-radius: 100px;
+    padding: 15px 15px; 
+    font-size: 18px;
+    cursor: pointer; 
+    width: auto;
+    min-width: 220px;
+    height: auto;
+    justify-content: center;
+}
+
+.view-all-button:hover {
+    background-color: #881728; 
+}
+
+.flash-sale > span {
+    font-size: 16px;
+    color: #A51D32;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.time-box {
+    width: 40px;
+    height: 45px;
+    background: #a51d32;
+    color: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+}
+
+.colon {
+    color: #b21f35;
+    font-size: 28px;
+    margin: 0 2px;
+}
+
+.time-box span { 
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1; /* Giữ khoảng cách dòng bằng 1 để căn giữa nội dung */
+}
+
+.countdown-status {
+    display: block;
+    margin: 0 auto 12px;
+    color: #A51D32;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sale {
+    position: absolute;
+    top: 25px; 
+    right: 30px; /* Đặt sale tag ở góc trên bên phải của sản phẩm */
+    background-color: #FFD700; /* Màu vàng nổi bật */
+    color: #A51D32; 
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 1; /* Đảm bảo sale tag nằm trên cùng */
+    display: inline-block;
+}
+
+.old-price {
+    text-decoration: line-through; /* Gạch ngang giá cũ */
+    color: #888888; /* Màu xám nhạt cho giá cũ */
+    margin-bottom: 3px; /* Khoảng cách giữa giá cũ và giá mới */
+    justify-content: center; /* Căn giữa giá cũ và giá mới */
+}
+
+.sale-price {
+    color: #A51D32; /* Màu đỏ cho giá sale */
+    font-weight: bold; /* Làm nổi bật giá sale */
+    justify-content: center; /* Căn giữa giá cũ và giá mới */
+} 
