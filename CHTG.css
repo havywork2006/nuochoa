@@ -1,0 +1,1386 @@
+/* =====================================
+   1. CÀI ĐẶT CHUNG
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #FDFBF7;
+    color: #333333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+button {
+    cursor: pointer;
+}
+.an {
+    display: none !important;
+}
+/* =====================================
+   2. THANH THÔNG BÁO
+===================================== */
+.thanh-thong-bao {
+    background: linear-gradient(
+        90deg,
+        #420A0F,
+        #80151E,
+        #420A0F
+    );
+    color: #F4E09E;
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.thanh-thong-bao i {
+    margin-right: 8px;
+    color: #D4AF37;
+}
+/* =====================================
+   3. HEADER
+===================================== */
+.dau-trang {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+.khung-dau-trang {
+    max-width: 1400px;
+    height: 100px;
+    margin: auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.logo-bieu-tuong {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #9B1B28,
+        #420A0F
+    );
+    color: #F4E09E;
+    border: 1px solid #D4AF37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(66, 10, 15, 0.2);
+}
+.logo-noi-dung span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #80151E;
+    line-height: 1;
+}
+
+.logo-noi-dung small {
+    display: block;
+    color: #9B1B28;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+/* Menu */
+.menu-chinh {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+.menu-chinh a {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #3F4655;
+    transition: 0.3s;
+}
+.menu-chinh a:hover {
+    color: #9B1B28;
+}
+/* Nút gọi điện */
+.nut-goi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 40px;
+    background: linear-gradient(
+        135deg,
+        #9B1B28,
+        #80151E
+    );
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(155, 27, 40, 0.25);
+    transition: 0.3s;
+}
+.nut-goi:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(155, 27, 40, 0.35);
+}
+.nut-goi i {
+    color: #F4E09E;
+}
+/* =====================================
+   4. BANNER CHÍNH
+===================================== */
+.banner-chinh {
+    position: relative;
+    min-height: 620px;
+    background: #420A0F;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px;
+    overflow: hidden;
+}
+.lop-anh-nen {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(66, 10, 15, 0.78),
+            rgba(66, 10, 15, 0.96)
+        ),
+        url("https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&q=80&w=2000");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.95;
+}
+.noi-dung-banner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+/* Nhãn banner */
+.nhan-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 25px;
+    border-radius: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    background: rgba(212, 175, 55, 0.1);
+    color: #F4E09E;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+.nhan-banner i {
+    color: #D4AF37;
+}
+/* Tiêu đề */
+.noi-dung-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 65px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+.noi-dung-banner h1 span {
+    display: block;
+    font-size: 70px;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(
+        135deg,
+        #F4E09E,
+        #D4AF37,
+        #8C6E19
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.noi-dung-banner p {
+    max-width: 850px;
+    margin: auto auto 50px;
+    color: #F3EAD7;
+    font-size: 20px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* Ô tìm kiếm */
+
+.khung-tim-kiem {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.khung-tim-kiem > i {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #D4AF37;
+    font-size: 20px;
+}
+
+.khung-tim-kiem input {
+    width: 100%;
+    height: 85px;
+    padding: 15px 65px;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    border-radius: 22px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.96);
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    transition: 0.3s;
+}
+
+.khung-tim-kiem input:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.15);
+}
+
+.khung-tim-kiem input::placeholder {
+    color: #9CA3AF;
+}
+
+.nut-xoa {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 20px;
+}
+
+.nut-xoa:hover {
+    color: #9B1B28;
+}
+
+
+/* =====================================
+   5. DANH MỤC LỌC
+===================================== */
+
+.khu-vuc-danh-muc {
+    max-width: 1400px;
+    margin: -35px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.danh-sach-danh-muc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.nut-danh-muc {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 40px;
+    background: transparent;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nut-danh-muc i {
+    margin-right: 7px;
+    color: #D4AF37;
+}
+
+.nut-danh-muc:hover {
+    background: #FDF2F3;
+    color: #9B1B28;
+}
+
+.nut-danh-muc.dang-chon {
+    background: linear-gradient(
+        135deg,
+        #9B1B28,
+        #80151E
+    );
+    color: white;
+    box-shadow: 0 5px 15px rgba(155, 27, 40, 0.25);
+}
+
+.nut-danh-muc.dang-chon i {
+    color: #F4E09E;
+}
+
+
+/* =====================================
+   6. NỘI DUNG CHÍNH
+===================================== */
+
+.noi-dung-chinh {
+    max-width: 1400px;
+    margin: auto;
+    padding: 90px 20px 60px;
+}
+
+#faqContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.faq-category {
+    width: 100%;
+}
+
+/* Banner danh mục */
+
+.banner-danh-muc {
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 40px 50px;
+    border-radius: 35px;
+    margin-bottom: 45px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.banner-do {
+    background: linear-gradient(
+        110deg,
+        #80151E,
+        #661017,
+        #420A0F
+    );
+    color: white;
+}
+
+.banner-sang {
+    background: linear-gradient(
+        110deg,
+        #F3EAD7,
+        #FDFBF7
+    );
+    color: #420A0F;
+    border: 1px solid #E8D7B5;
+}
+
+.thong-tin-danh-muc {
+    flex: 1;
+}
+
+.thong-tin-danh-muc > span {
+    display: block;
+    color: #D4AF37;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.thong-tin-danh-muc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.thong-tin-danh-muc p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.banner-do p {
+    color: #F3EAD7;
+}
+
+.banner-sang p {
+    color: #475569;
+}
+
+.banner-danh-muc img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 3px solid #D4AF37;
+    transform: rotate(3deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: 0.4s;
+}
+
+.banner-danh-muc img:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+
+/* =====================================
+   7. TIÊU ĐỀ DANH MỤC
+===================================== */
+
+.tieu-de-danh-muc {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(66, 10, 15, 0.15);
+}
+
+.bieu-tuong-danh-muc {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #9B1B28;
+    color: #F4E09E;
+    border-radius: 18px;
+    font-size: 25px;
+    box-shadow: 0 5px 12px rgba(66, 10, 15, 0.2);
+}
+
+.tieu-de-danh-muc h2 {
+    font-family: 'Playfair Display', serif;
+    color: #420A0F;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   8. CÂU HỎI VÀ TRẢ LỜI
+===================================== */
+
+.danh-sach-cau-hoi {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 24px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
+}
+
+/* Nút câu hỏi */
+
+.accordion-header {
+    width: 100%;
+    min-height: 120px;
+    padding: 25px 35px;
+    border: none;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+}
+
+.noi-dung-cau-hoi {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: 'Playfair Display', serif;
+    color: #420A0F;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.so-cau-hoi {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FDF2F3;
+    border: 1px solid #F8C5C8;
+    color: #9B1B28;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Nút cộng trừ */
+
+.nut-mo-rong {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F9F5EC;
+    color: #9B1B28;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.faq-item.dang-mo .nut-mo-rong {
+    background: #FDF2F3;
+    color: #9B1B28;
+}
+
+/* Nội dung trả lời */
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    background: #FDFBF7;
+    transition:
+        max-height 0.45s ease,
+        opacity 0.3s ease;
+}
+
+.accordion-content.active {
+    max-height: 1000px;
+    opacity: 1;
+}
+
+.noi-dung-tra-loi {
+    padding: 30px;
+    border-top: 1px solid #F0EEEE;
+    border-left: 5px solid #9B1B28;
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.noi-dung-tra-loi strong {
+    color: #80151E;
+}
+
+.ghi-chu {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #F8C5C8;
+    font-size: 14px;
+}
+
+.ghi-chu i {
+    color: #9B1B28;
+    margin-right: 5px;
+}
+
+/* Danh sách nội dung */
+
+.danh-sach-goi-y {
+    padding-left: 25px;
+    margin-top: 12px;
+}
+
+.danh-sach-goi-y li {
+    padding: 5px 0;
+}
+
+/* Các hạng thẻ */
+
+.danh-sach-hang-the {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.hang-the {
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #E5E7EB;
+    background: white;
+}
+
+.hang-the span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.hang-the strong {
+    font-size: 15px;
+}
+
+.hang-the p {
+    margin-top: 10px;
+    color: #D4AF37;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hang-the-vang {
+    background: #FDFBF4;
+    border-color: #D4AF37;
+}
+
+.hang-the-kim-cuong {
+    background: #420A0F;
+    border-color: #D4AF37;
+}
+
+.hang-the-kim-cuong span,
+.hang-the-kim-cuong strong {
+    color: #F4E09E;
+}
+
+.hang-the-kim-cuong p {
+    color: #D4AF37;
+}
+
+/* Nồng độ nước hoa */
+
+.danh-sach-nong-do {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.muc-nong-do {
+    padding: 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 15px;
+    background: white;
+}
+
+.muc-nong-do h4 {
+    color: #9B1B28;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.muc-nong-do p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.muc-nong-do strong {
+    font-size: 13px;
+}
+
+.muc-dac-biet {
+    background: #420A0F;
+    border-color: #D4AF37;
+}
+
+.muc-dac-biet h4,
+.muc-dac-biet p,
+.muc-dac-biet strong {
+    color: #F4E09E;
+}
+
+
+/* =====================================
+   9. PHẢN HỒI HỮU ÍCH
+===================================== */
+
+.phan-hoi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #E5E7EB;
+    font-size: 13px;
+    color: #777;
+}
+
+.feedback-btn {
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.feedback-btn:hover {
+    color: #9B1B28;
+}
+
+.feedback-btn:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+
+/* =====================================
+   10. KHÔNG TÌM THẤY KẾT QUẢ
+===================================== */
+
+.khong-co-ket-qua {
+    padding: 60px 20px;
+    margin-top: 40px;
+    text-align: center;
+    background: white;
+    border: 2px dashed #E5E7EB;
+    border-radius: 25px;
+}
+
+.bieu-tuong-tim-kiem {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FDF2F3;
+    color: #9B1B28;
+    font-size: 30px;
+}
+
+.khong-co-ket-qua h3 {
+    font-family: 'Playfair Display', serif;
+    color: #420A0F;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.khong-co-ket-qua p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.nut-do {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #9B1B28;
+    color: white;
+    font-weight: 700;
+}
+
+.nut-do:hover {
+    background: #420A0F;
+}
+
+
+/* =====================================
+   11. FORM GỬI CÂU HỎI
+===================================== */
+
+.khu-vuc-gui-cau-hoi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    margin-top: 100px;
+    padding: 55px;
+    background: white;
+    border: 1px solid #E8D7B5;
+    border-radius: 35px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Thông tin bên trái */
+
+.thong-tin-lien-he > span {
+    display: block;
+    color: #D4AF37;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.thong-tin-lien-he h2 {
+    color: #420A0F;
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin-bottom: 20px;
+}
+
+.thong-tin-lien-he > p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.thong-tin-ho-tro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.thong-tin-ho-tro div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #444;
+    font-size: 16px;
+}
+
+.thong-tin-ho-tro i {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FDF2F3;
+    color: #9B1B28;
+}
+
+/* Form bên phải */
+
+.bieu-mau {
+    padding: 35px;
+    background: #FDFBF7;
+    border: 1px solid #E5E7EB;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.truong-nhap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.truong-nhap label {
+    color: #420A0F;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.truong-nhap input,
+.truong-nhap select,
+.truong-nhap textarea {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #D1D5DB;
+    border-radius: 17px;
+    outline: none;
+    background: white;
+    font-size: 16px;
+    color: #333;
+    transition: 0.3s;
+}
+
+.truong-nhap input:focus,
+.truong-nhap select:focus,
+.truong-nhap textarea:focus {
+    border-color: #9B1B28;
+    box-shadow: 0 0 0 3px rgba(155, 27, 40, 0.1);
+}
+
+.truong-nhap input::placeholder,
+.truong-nhap textarea::placeholder {
+    color: #9CA3AF;
+}
+
+.truong-nhap textarea {
+    resize: vertical;
+}
+
+.hang-nhap {
+    display: flex;
+    gap: 18px;
+}
+
+/* Nút gửi */
+
+.nut-gui-cau-hoi {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 17px;
+    background: linear-gradient(
+        135deg,
+        #9B1B28,
+        #80151E
+    );
+    color: #F4E09E;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 12px rgba(155, 27, 40, 0.2);
+    transition: 0.3s;
+}
+
+.nut-gui-cau-hoi:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(155, 27, 40, 0.3);
+}
+
+.nut-gui-cau-hoi i {
+    margin-right: 8px;
+}
+
+/* Thông báo gửi */
+
+.thong-bao-gui {
+    padding: 15px;
+    border-radius: 12px;
+    background: #DCFCE7;
+    border: 1px solid #86EFAC;
+    color: #166534;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.thong-bao-gui i {
+    margin-right: 5px;
+}
+
+
+/* =====================================
+   12. NÚT HỖ TRỢ NỔI
+===================================== */
+
+.nut-ho-tro {
+    position: fixed;
+    right: 25px;
+    bottom: 30px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nut-zalo,
+.nut-dien-thoai {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+
+.nut-zalo {
+    background: #2864E8;
+    font-size: 16px;
+}
+
+.nut-dien-thoai {
+    background: #9B1B28;
+    color: #F4E09E;
+    font-size: 23px;
+    border-color: #D4AF37;
+}
+
+.nut-zalo:hover,
+.nut-dien-thoai:hover {
+    transform: scale(1.1);
+}
+
+
+/* =====================================
+   13. FOOTER
+===================================== */
+
+.chan-trang {
+    background: #420A0F;
+    color: #F3EAD7;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 55px 25px 0;
+}
+
+.noi-dung-chan-trang {
+    max-width: 1400px;
+    margin: auto;
+    padding-bottom: 45px;
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1fr;
+    gap: 50px;
+}
+
+.gioi-thieu-thuong-hieu h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.gioi-thieu-thuong-hieu p {
+    max-width: 500px;
+    color: #E8D7B5;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.chan-trang h4 {
+    color: #D4AF37;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.lien-he-vip p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.lien-he-vip i {
+    color: #D4AF37;
+    margin-right: 10px;
+}
+
+.danh-sach-mang-xa-hoi {
+    display: flex;
+    gap: 12px;
+}
+
+.danh-sach-mang-xa-hoi a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.danh-sach-mang-xa-hoi a:hover {
+    background: #D4AF37;
+    color: #420A0F;
+}
+
+.ban-quyen {
+    padding: 25px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    color: #B9B9B9;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   14. GIAO DIỆN ĐIỆN THOẠI
+===================================== */
+
+@media (max-width: 1000px) {
+    .menu-chinh {
+        gap: 15px;
+    }
+
+    .menu-chinh a {
+        font-size: 11px;
+    }
+
+    .noi-dung-banner h1 {
+        font-size: 48px;
+    }
+
+    .noi-dung-banner h1 span {
+        font-size: 55px;
+    }
+
+    .thong-tin-danh-muc h2 {
+        font-size: 30px;
+    }
+
+    .khu-vuc-gui-cau-hoi {
+        gap: 25px;
+        padding: 35px;
+    }
+
+    .thong-tin-lien-he h2 {
+        font-size: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .khung-dau-trang {
+        height: auto;
+        min-height: 80px;
+        padding: 12px 15px;
+    }
+
+    .logo-bieu-tuong {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .logo-noi-dung span {
+        font-size: 25px;
+    }
+
+    .logo-noi-dung small {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .menu-chinh {
+        display: none;
+    }
+
+    .nut-goi {
+        padding: 12px 16px;
+        font-size: 12px;
+    }
+
+    .banner-chinh {
+        min-height: 550px;
+        padding: 70px 18px;
+    }
+
+    .nhan-banner {
+        font-size: 10px;
+        padding: 9px 15px;
+    }
+
+    .noi-dung-banner h1 {
+        font-size: 38px;
+    }
+
+    .noi-dung-banner h1 span {
+        font-size: 43px;
+    }
+
+    .noi-dung-banner p {
+        font-size: 15px;
+        margin-bottom: 35px;
+    }
+
+    .khung-tim-kiem input {
+        height: 65px;
+        font-size: 13px;
+        padding-left: 50px;
+    }
+
+    .khung-tim-kiem > i {
+        left: 18px;
+        font-size: 16px;
+    }
+
+    .khu-vuc-danh-muc {
+        margin-top: -20px;
+    }
+
+    .danh-sach-danh-muc {
+        border-radius: 20px;
+    }
+
+    .nut-danh-muc {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .noi-dung-chinh {
+        padding: 60px 15px;
+    }
+
+    #faqContainer {
+        gap: 55px;
+    }
+
+    .banner-danh-muc {
+        padding: 28px;
+        border-radius: 25px;
+        min-height: auto;
+    }
+
+    .banner-danh-muc img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .thong-tin-danh-muc h2 {
+        font-size: 25px;
+    }
+
+    .thong-tin-danh-muc p {
+        font-size: 14px;
+    }
+
+    .tieu-de-danh-muc h2 {
+        font-size: 26px;
+    }
+
+    .bieu-tuong-danh-muc {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .accordion-header {
+        min-height: 90px;
+        padding: 20px;
+    }
+
+    .noi-dung-cau-hoi {
+        font-size: 17px;
+        gap: 12px;
+    }
+
+    .so-cau-hoi {
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .nut-mo-rong {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .noi-dung-tra-loi {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+    .danh-sach-hang-the,
+    .danh-sach-nong-do {
+        grid-template-columns: 1fr;
+    }
+
+    .khu-vuc-gui-cau-hoi {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        margin-top: 65px;
+    }
+
+    .thong-tin-lien-he h2 {
+        font-size: 32px;
+    }
+
+    .thong-tin-lien-he > p {
+        font-size: 15px;
+    }
+
+    .bieu-mau {
+        padding: 22px;
+    }
+
+    .hang-nhap {
+        flex-direction: column;
+    }
+
+    .noi-dung-chan-trang {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .nut-ho-tro {
+        right: 15px;
+        bottom: 20px;
+    }
+
+    .nut-zalo,
+    .nut-dien-thoai {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media (max-width: 480px) {
+    .thanh-thong-bao {
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    .nut-goi {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .noi-dung-banner h1 {
+        font-size: 31px;
+    }
+
+    .noi-dung-banner h1 span {
+        font-size: 35px;
+    }
+
+    .banner-danh-muc {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .banner-danh-muc img {
+        align-self: flex-end;
+    }
+
+    .phan-hoi {
+        gap: 10px;
+    }
+
+    .phan-hoi span {
+        width: 100%;
+    }
+}
