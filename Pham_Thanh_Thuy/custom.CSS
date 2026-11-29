@@ -1,0 +1,1160 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --primary-red: #8B1D24;
+    --primary-red-hover: #6e151b;
+    --bg-pink-light: #FAF6F0;
+    --text-dark: #222;
+    --text-muted: #666;
+    --border-color: #E8D8D7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background: #fff;
+    line-height: 1.6;
+}
+
+button, input, select { font: inherit; }
+
+/* HERO */
+.hero-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 60px max(5%, calc((100% - 1500px) / 2));
+    background: var(--bg-pink-light);
+}
+
+.hero-content { flex: 1; }
+
+.sub-title, .section-subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.hero-content h1 {
+    margin: 15px 0;
+    font: 700 42px/1.2 'Playfair Display', serif;
+}
+
+.hero-content p {
+    max-width: 600px;
+    font-size: 15px;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 28px;
+    border-radius: 25px;
+    background: var(--primary-red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-image { flex: 0 1 420px; }
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* QUY TRÌNH */
+.steps-section, .suggestions-section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.section-title {
+    margin: 8px 0 40px;
+    font: 600 32px 'Playfair Display', serif;
+}
+
+.steps-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.step-card {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 15px;
+    border-radius: 16px;
+    background: var(--bg-pink-light);
+}
+
+.step-icon { font-size: 27px; margin-bottom: 8px; }
+.step-card h3 { font-size: 15px; margin-bottom: 7px; }
+.step-card p { font-size: 12px; color: var(--text-muted); }
+.step-arrow { color: #bbb; font-size: 24px; }
+
+/* CUSTOM BUILDER - HAI KHUNG CÂN ĐỐI */
+/* =====================================================
+   CUSTOM BUILDER - STAMV
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;60…700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* TỔNG THỂ */
+.custom-builder {
+    background: #FDFBF8;
+    padding: 60px 5%;
+    font-family: 'Montserrat', sans-serif;
+    color: #252525;
+    box-sizing: border-box;
+}
+
+.custom-builder *,
+.custom-builder *::before,
+.custom-builder *::after {
+    box-sizing: border-box;
+}
+
+.builder-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* =====================================================
+   LEFT PANEL
+   ===================================================== */
+
+.builder-options {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #eee9e2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.builder-options > h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #92243a;
+    margin: 0 0 8px;
+}
+
+.builder-desc {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.7;
+    margin: 0 0 25px;
+}
+
+/* CHỌN TẦNG HƯƠNG */
+
+.scent-selection {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+.scent-box {
+    background: #FAF8F5;
+    border: 1px solid #EFEAE4;
+    padding: 13px 10px;
+    border-radius: 13px;
+    text-align: center;
+    min-width: 0;
+    transition: 0.3s;
+}
+
+.scent-box:hover {
+    border-color: #b77a83;
+    transform: translateY(-3px);
+}
+
+.scent-box img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 8px;
+}
+
+.scent-box h4 {
+    font-size: 13px;
+    margin: 0 0 5px;
+    color: #333;
+}
+
+.scent-note {
+    font-size: 10px;
+    color: #999;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.scent-box select {
+    width: 100%;
+    padding: 8px 5px;
+    border: 1px solid #e4dfd8;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 11px;
+    color: #444;
+    outline: none;
+    cursor: pointer;
+}
+
+/* =====================================================
+   ENGRAVING OPTIONS
+   ===================================================== */
+
+.engraving-options {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 25px 0;
+}
+
+.engraving-heading,
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.step-number {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #92243a;
+    color: #fff;
+    border-radius: 50%;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.engraving-heading h3,
+.section-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin: 0;
+    color: #252525;
+}
+
+.engraving-heading p {
+    font-size: 12px;
+    color: #999;
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+/* Ô NHẬP CHỮ KHẮC */
+
+.engrave-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.engrave-input-wrap input {
+    width: 100%;
+    height: 53px;
+    padding: 12px 65px 12px 16px;
+    border: 1px solid #dedbd6;
+    border-radius: 15px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background: #fff;
+}
+
+.engrave-input-wrap input:focus {
+    border-color: #92243a;
+    box-shadow: 0 0 0 3px rgba(146,36,58,0.07);
+}
+
+#engrave-counter {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 12px;
+}
+
+/* CHỌN FONT */
+
+.font-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.font-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 5px;
+    background: #faf8f5;
+    border: 1px solid #e5e0d9;
+    border-radius: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #555;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.font-btn:hover,
+.font-btn.active {
+    background: #92243a;
+    color: #fff;
+    border-color: #92243a;
+}
+
+/* CHỌN MÀU KHẮC */
+
+.color-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.color-btn {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    border: 2px solid #e5e0d9;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.color-btn.active {
+    outline: 2px solid #92243a;
+    outline-offset: 3px;
+    border-color: #fff;
+    transform: scale(1.05);
+}
+
+/* =====================================================
+   BOTTLE SIZE
+   ===================================================== */
+
+.bottle-size-section {
+    padding-top: 25px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.size-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.size-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 125px;
+    padding: 15px 7px;
+    background: #fff;
+    border: 2px solid #e9e5df;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.25s;
+    text-align: center;
+}
+
+.size-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.size-card:hover,
+.size-card.selected {
+    border-color: #92243a;
+    background: #fcf3f4;
+}
+
+.size-title {
+    color: #777;
+    font-size: 12px;
+}
+
+.size-card strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: #252525;
+}
+
+.size-price {
+    font-size: 12px;
+    color: #92243a;
+    font-weight: 600;
+}
+/* =====================================================
+   RIGHT PANEL - PREVIEW
+   ===================================================== */
+
+.builder-preview {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: 25px;
+    background: #F8F4EC;
+    border-radius: 20px;
+}
+
+/* KHUNG CHAI */
+
+.preview-bottle-card {
+    width: 100%;
+    min-height: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #F5F1E9;
+    border: 1px solid #eee8dc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* =====================================================
+   LUXURY PERFUME BOTTLE
+   GIỮ NGUYÊN THIẾT KẾ CHAI MÔ PHỎNG
+   ===================================================== */
+
+.bottle-mockup {
+    width: 240px;
+    height: 390px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 22px 22px rgba(0,0,0,0.12));
+}
+
+/* NẮP CHAI */
+
+.bottle-cap {
+    position: absolute;
+    top: 0;
+    width: 112px;
+    height: 65px;
+    z-index: 5;
+    border-radius: 8px 8px 5px 5px;
+    background: linear-gradient(
+        105deg,
+        #171717 0%,
+        #444 18%,
+        #080808 42%,
+        #303030 72%,
+        #080808 100%
+    );
+    box-shadow:
+        inset 2px 0 3px rgba(255,255,255,0.35),
+        inset -3px 0 5px rgba(0,0,0,0.5),
+        0 5px 9px rgba(0,0,0,0.2);
+}
+
+.bottle-cap::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    right: 5px;
+    height: 2px;
+    background: rgba(255,255,255,0.45);
+}
+
+/* CỔ CHAI */
+
+.bottle-neck {
+    position: absolute;
+    top: 60px;
+    width: 72px;
+    height: 45px;
+    z-index: 3;
+    background: linear-gradient(
+        90deg,
+        #a87935,
+        #f9e5aa 25%,
+        #c99b53 50%,
+        #fff0c6 75%,
+        #98702e
+    );
+    border: 2px solid #b88b49;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+/* THÂN CHAI */
+
+.bottle-body {
+    position: absolute;
+    top: 100px;
+    width: 230px;
+    height: 270px;
+    overflow: hidden;
+    border-radius: 22px 22px 17px 17px;
+    background: linear-gradient(
+        90deg,
+        rgba(180,180,180,0.65) 0%,
+        rgba(255,255,255,0.9) 7%,
+        rgba(225,225,225,0.35) 16%,
+        rgba(255,255,255,0.65) 50%,
+        rgba(215,215,215,0.4) 83%,
+        rgba(255,255,255,0.9) 94%,
+        rgba(160,160,160,0.65) 100%
+    );
+    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow:
+        inset 5px 0 8px rgba(255,255,255,0.9),
+        inset -6px 0 10px rgba(120,120,120,0.18),
+        inset 0 0 12px rgba(255,255,255,0.8),
+        0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* ÁNH SÁNG THỦY TINH */
+
+.bottle-glass-highlight {
+    position: absolute;
+    top: 12px;
+    left: 13px;
+    width: 9px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    filter: blur(3px);
+    z-index: 3;
+}
+/* DUNG DỊCH NƯỚC HOA */
+
+.bottle-liquid {
+    position: absolute;
+    bottom: 15px;
+    left: 12px;
+    right: 12px;
+    height: 165px;
+    border-radius: 5px 5px 10px 10px;
+    background: linear-gradient(
+        90deg,
+        rgba(230,205,155,0.32),
+        rgba(255,246,220,0.45),
+        rgba(220,185,120,0.28)
+    );
+    z-index: 1;
+}
+
+/* LỚP KÍNH PHÍA TRƯỚC */
+
+.bottle-glass-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    border-top: 1.5px solid rgba(255,255,255,0.95);
+    border-radius: 16px 16px 17px 17px;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.28) 0%,
+        rgba(255,255,255,0.04) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ĐÁY CHAI */
+
+.bottle-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.3),
+        rgba(180,180,180,0.45),
+        rgba(255,255,255,0.85)
+    );
+    border-top: 2px solid rgba(255,255,255,0.9);
+    z-index: 3;
+}
+
+/* BÓNG ĐỔ */
+
+.bottle-shadow {
+    position: absolute;
+    bottom: 0;
+    width: 245px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.17);
+    filter: blur(13px);
+    z-index: -1;
+}
+
+/* CHỮ KHẮC TRÊN CHAI */
+
+.bottle-center-engraving {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 84%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.bottle-engraving {
+    width: 100%;
+    font-family: 'Cinzel', "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    min-height: 27px;
+    overflow-wrap: anywhere;
+    color: #9c7a3c;
+    text-shadow:
+        0 1px 1px rgba(255,255,255,0.95),
+        0 -0.5px 1px rgba(95,72,32,0.25);
+}
+
+.bottle-sub-type {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(156,122,60,0.28);
+    width: 65%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: rgba(125,102,62,0.85);
+    text-shadow: 0 1px 1px rgba(255,255,255,0.9);
+}
+
+/* LOGO STAMV */
+
+.bottle-bottom-brand {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(130,118,100,0.65);
+    text-shadow:
+        0 1px 1px rgba(255,255,255,0.95),
+        0 -1px 1px rgba(80,70,55,0.2);
+    pointer-events: none;
+}
+
+/* =====================================================
+   SCENT SUMMARY
+   ===================================================== */
+
+.scent-summary-card {
+    width: 100%;
+background: #fff;
+    border: 1px solid #eee9e2;
+    border-radius: 20px;
+    padding: 17px 22px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1eee9;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.row-label {
+    color: #858585;
+    flex-shrink: 0;
+}
+
+.row-value {
+    font-weight: 600;
+    color: #292929;
+    text-align: right;
+}
+
+.highlight-row {
+    margin-top: 3px;
+    padding-top: 13px;
+}
+
+.duration {
+    color: #92243a;
+    font-weight: 600;
+}
+
+.clock-icon {
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+/* =====================================================
+   PRICE + ADD TO CART
+   ===================================================== */
+
+.purchase-bottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-display {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.price-label {
+    font-size: 12px;
+    color: #999;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+}
+
+.price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #92243a;
+    white-space: nowrap;
+}
+
+.btn-add-cart {
+    flex-shrink: 0;
+    width: auto;
+    padding: 16px 22px;
+    background: #92243a;
+    color: #fff;
+    border: none;
+    border-radius: 35px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.btn-add-cart:hover {
+    background: #74182c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(146,36,58,0.2);
+}
+
+.cart-icon {
+    margin-right: 5px;
+}
+
+/* =====================================================
+   PURCHASE BENEFITS
+   ===================================================== */
+
+.purchase-benefits {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #e9e2d8;
+    padding-top: 17px;
+    color: #888;
+    font-size: 11px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1050px) {
+    .builder-container {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 20px;
+    }
+
+    .builder-options {
+        padding: 22px;
+    }
+
+    .builder-preview {
+        padding: 18px;
+    }
+
+    .btn-add-cart {
+        padding: 14px 15px;
+        font-size: 12px;
+    }
+
+    .price-amount {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-builder {
+        padding: 35px 4%;
+    }
+
+    .builder-container {
+        grid-template-columns: 1fr;
+    }
+
+    .builder-options {
+        padding: 20px;
+    }
+
+    .builder-preview {
+        padding: 18px;
+    }
+
+    .preview-bottle-card {
+        min-height: 420px;
+    }
+
+    .purchase-bottom {
+flex-direction: row;
+    }
+}
+
+@media (max-width: 480px) {
+    .scent-selection {
+        gap: 7px;
+    }
+
+    .scent-box {
+        padding: 10px 5px;
+    }
+
+    .scent-box select {
+        font-size: 10px;
+    }
+
+    .font-selector {
+        flex-direction: column;
+    }
+
+    .size-options {
+        gap: 7px;
+    }
+
+    .size-card {
+        min-height: 110px;
+    }
+
+    .size-card strong {
+        font-size: 16px;
+    }
+
+    .size-price {
+        font-size: 10px;
+    }
+
+    .summary-row {
+        font-size: 12px;
+    }
+
+    .builder-preview {
+        padding: 12px;
+    }
+
+    .price-amount {
+        font-size: 21px;
+    }
+
+    .btn-add-cart {
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+
+    .purchase-benefits {
+        font-size: 9px;
+    }
+}
+
+/* GỢI Ý MÙI HƯƠNG */
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.suggest-card {
+    position: relative;
+    height: 260px;
+    min-width: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.suggest-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.suggest-card:hover img { transform: scale(1.05); }
+
+.suggest-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.3) 70%,transparent);
+    color: #fff;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+}
+
+.overlay-info h3 { font: 600 15px 'Playfair Display',serif; }
+.overlay-info p { font-size: 11px; opacity: .85; margin-top: 2px; }
+
+.arrow-btn {
+    flex: 0 0 32px;
+    background: rgba(255,255,255,.25);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.arrow-btn:hover {
+    background: #fff;
+    color: var(--primary-red);
+}
+
+/* THÔNG BÁO */
+.cart-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    background: #fff;
+    border-radius: 12px;
+    border-left: 4px solid #a31d24;
+    box-shadow: 0 5px 25px rgba(0,0,0,.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+    transition: .3s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.toast-check {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    border-radius: 50%;
+    background: #edf7ef;
+    color: #31965b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.cart-toast strong { font-size: 14px; color: #333; }
+.cart-toast p { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .builder-container {
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+        gap: 18px;
+    }
+
+    .builder-options, .builder-preview { padding: 22px; }
+    .scent-selection { gap: 9px; }
+    .scent-box { padding: 10px; }
+    .scent-box select { font-size: 11px; }
+    .step-heading h3 { font-size: 20px; }
+    .engraving-options { padding: 18px; }
+    .engraving-bottom { gap: 12px; }
+    .color-options { gap: 8px; }
+    .color-btn { width: 32px; height: 32px; flex-basis: 32px; }
+    .price-cart-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+    .builder-container { grid-template-columns: 1fr; }
+    .builder-options, .builder-preview { width: 100%; }
+    .builder-preview { min-height: auto; }
+    .preview-bottle-card { flex: none; }
+    .scent-selection { gap: 14px; }
+    .scent-box { padding: 14px; }
+    .scent-box select { font-size: 13px; }
+    .suggestions-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width: 700px) {
+    .hero-banner {
+        flex-direction: column;
+        padding: 35px 20px;
+    }
+
+    .hero-content h1 { font-size: 32px; }
+    .hero-image { width: 100%; flex: auto; }
+
+    .steps-section, .suggestions-section { padding: 40px 18px; }
+    .section-title { font-size: 26px; margin-bottom: 25px; }
+    .steps-grid { flex-direction: column; }
+    .step-card { width: 100%; }
+    .step-arrow { transform: rotate(90deg); }
+
+    .custom-builder { padding: 25px 12px; }
+
+    .builder-options, .builder-preview {
+        padding: 18px 14px;
+        border-radius: 20px;
+    }
+
+    .step-heading h3 { font-size: 18px; }
+    .step-heading p { font-size: 12px; }
+    .scent-selection { grid-template-columns: 1fr; }
+
+    .scent-box {
+        display: grid;
+        grid-template-columns: 100px minmax(0,1fr);
+        column-gap: 12px;
+        align-items: center;
+        padding: 11px;
+    }
+
+    .scent-image {
+        grid-row: span 2;
+        height: 95px;
+        margin: 0;
+    }
+
+    .scent-box h4 { font-size: 13px; margin-bottom: 5px; }
+    .scent-box select { grid-column: 2; height: 39px; font-size: 12px; }
+    .builder-divider { margin: 25px 0; }
+    .engraving-options { min-height: 0; padding: 17px 13px; }
+
+    .engraving-bottom {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .input-wrapper input {
+        height: 52px;
+        font-size: 15px;
+        padding-left: 12px;
+    }
+
+    .size-options { gap: 7px; }
+    .size-card { min-height: 100px; padding: 8px 4px; }
+    .size-card strong { font-size: 17px; }
+    .size-description, .size-price { font-size: 10px; }
+    .preview-bottle-card { min-height: 410px; }
+    .scent-summary-card { padding: 15px 13px; }
+    .row-label, .row-value { font-size: 11px; }
+
+    .price-cart-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .price-display { align-items: center; }
+    .btn-add-cart { width: 100%; }
+    .preview-benefits { justify-content: center; }
+    .suggestions-grid { grid-template-columns: 1fr; }
+    .suggest-card { height: 260px; }
+    .cart-toast { left: 12px; right: 12px; top: 12px; padding: 14px; }
+}
