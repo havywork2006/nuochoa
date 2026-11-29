@@ -21,3 +21,11 @@ Trang lam: Lien he, Flash Sale, Tin tuc
    tintuc.js dung de loc bai theo chuyen muc.
    Kem theo 7 trang chi tiet bai viet (bai-viet-*.html), dung chung
    baiviet.css: muc luc, bang, khung meo va bai viet lien quan.
+4. Trang Trang chu (cac muc san pham)
+   File: sp.html, sp.css, sp.js
+   Mo ta: Viet giao dien trang San pham chia thanh cac khu:
+   - San pham noi bat: hien thi cac san pham duoc quan tam nhat.
+   - San pham moi: hien thi cac san pham moi ve.
+   - Flash Sale: hien thi san pham dang giam gia, co nhan giam gia va gia cu/gia moi.
+   - San pham nam / san pham nu: tach rieng nuoc hoa nam va nuoc hoa nu de de tim.
+   Moi san pham co anh, ten, thuong hieu, gia va nut them vao gio hang.
