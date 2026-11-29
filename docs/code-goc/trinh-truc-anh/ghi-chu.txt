@@ -1,4 +1,23 @@
 Ten: Trinh Truc Anh
-Trang lam: Lien he (lienhe.html)
-Mo ta: Viet giao dien trang Lien he gom thong tin cua hang (dia chi, so dien thoai, email), form gui tin nhan. tintuc.css: kieu giao dien trang Tin tuc (bo loc chuyen muc, luoi bai viet, phan trang, responsive).
+Trang lam: Lien he, Flash Sale, Tin tuc
 
+1. Trang Lien he
+   File: lienhe.html, lienhe.css
+   Mo ta: Viet giao dien trang Lien he gom thong tin cua hang,
+   form gui tin nhan.
+
+2. Trang Flash Sale
+   File: flashsale.html, flashsale.css, flashsale.js
+   Mo ta: Viet giao dien trang Flash Sale gom dong ho dem nguoc theo
+   khung gio (08:00, 12:00, 16:00, 20:00), loc san pham theo khung gio,
+   sap xep theo muc giam gia hoac gia, the san pham co nhan giam gia,
+   gia cu/gia moi va thanh "da ban". Nut them vao gio hang cap nhat
+   so luong tren icon gio hang (flashsale.js).
+
+3. Trang Tin tuc
+   File: tintuc.html, tintuc.css, tintuc.js, baiviet.css
+   Mo ta: Viet giao dien trang Tin tuc gom bai noi bat, bo loc chuyen
+   muc (Cam nang, Xu huong, Review), luoi bai viet va phan trang.
+   tintuc.js dung de loc bai theo chuyen muc.
+   Kem theo 7 trang chi tiet bai viet (bai-viet-*.html), dung chung
+   baiviet.css: muc luc, bang, khung meo va bai viet lien quan.
