@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông Tin Tài Khoản - STAMV Perfume</title>
+
+    <link rel="stylesheet" href="thongtintaikhoan.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body class="profile-page">
+    <!-- HEADER TỐI GIẢN -->
+    <header class="profile-topbar">
+      <div class="profile-topbar-inner">
+        <a href="productsforles.html" class="profile-brand">STAMV PERFUME</a>
+
+        <div class="profile-topbar-right">
+          <a href="productsforles.html" class="profile-shop-link">
+            <i class="fa-solid fa-store"></i> Quay lại cửa hàng
+          </a>
+          <div class="profile-avatar-circle" id="profile-avatar-initial">U</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH 2 CỘT -->
+    <main class="profile-main">
+      <!-- MENU BÊN TRÁI -->
+      <aside class="profile-sidebar">
+        <button type="button" class="profile-nav-item" id="nav-orders" onclick="switchProfileSection('orders')">
+          Đơn hàng
+        </button>
+        <button type="button" class="profile-nav-item active" id="nav-profile" onclick="switchProfileSection('profile')">
+          Hồ sơ
+        </button>
+      </aside>
+
+      <!-- CHI TIẾT BÊN PHẢI -->
+      <section class="profile-content">
+        <!-- TAB HỒ SƠ -->
+        <div id="section-profile" class="profile-section active">
+          <div class="profile-row-header">
+            <h2 id="display-user-name">Khách hàng</h2>
+            <button type="button" class="btn-outline-sm" onclick="toggleEditName()">Chỉnh sửa</button>
+          </div>
+
+          <div id="edit-name-box" class="profile-inline-editor" style="display: none;">
+            <input type="text" id="input-edit-name" placeholder="Nhập họ và tên mới" />
+            <div class="editor-actions">
+              <button type="button" class="btn-save-sm" onclick="saveUserName()">Lưu</button>
+              <button type="button" class="btn-outline-sm" onclick="toggleEditName()">Hủy</button>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <span class="card-label">Email</span>
+            <span class="card-value" id="display-user-email">email@example.com</span>
+          </div>
+
+          <div class="profile-row-header mt-28">
+            <h3>Địa chỉ</h3>
+            <button type="button" class="btn-outline-sm" id="btn-address-action" onclick="toggleEditAddress()">
+              Thêm
+            </button>
+          </div>
+
+          <div id="edit-address-box" class="profile-inline-editor" style="display: none;">
+            <input type="text" id="input-edit-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" />
+            <div class="editor-actions">
+              <button type="button" class="btn-save-sm" onclick="saveUserAddress()">Lưu địa chỉ</button>
+              <button type="button" class="btn-outline-sm" onclick="toggleEditAddress()">Hủy</button>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="card-icon-text">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="display-user-address" class="text-muted">Chưa có địa chỉ nào được thêm</span>
+            </div>
+          </div>
+
+          <div class="profile-row-header mt-28">
+            <h3>Tùy chọn tiếp thị</h3>
+          </div>
+
+          <div class="profile-card">
+            <div class="card-icon-text">
+              <i class="fa-regular fa-envelope"></i>
+              <span>Email</span>
+            </div>
+
+            <label class="profile-switch">
+              <input type="checkbox" id="marketing-toggle" checked onchange="saveMarketingPref()" />
+              <span class="slider">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </label>
+          </div>
+
+          <div class="profile-signout-row">
+            <button type="button" class="btn-outline-sm" onclick="logoutUser()">Đăng xuất</button>
+            <button type="button" class="btn-text-link" onclick="logoutUser(true)">
+              Đăng xuất khỏi tất cả thiết bị
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB ĐƠN HÀNG -->
+        <div id="section-orders" class="profile-section">
+          <div class="profile-row-header">
+            <h2>Đơn hàng của bạn</h2>
+          </div>
+          <div class="profile-card empty-orders-card">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <p>Bạn chưa có đơn hàng nào tại STAMV Perfume.</p>
+            <a href="productsforles.html" class="btn-save-sm" style="text-decoration: none;">Khám phá sản phẩm</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER TỐI GIẢN -->
+    <footer class="profile-footer">
+      <div class="profile-footer-inner">
+        <span>Việt Nam <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></span>
+        <a href="faq.html">Điều khoản và chính sách</a>
+      </div>
+    </footer>
+
+    <script src="thongtintaikhoan.js"></script>
+  </body>
+</html>
