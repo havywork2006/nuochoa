@@ -1,0 +1,180 @@
+
+/* Khung tổng thể */
+.lien-he {
+    display: flex;
+    align-items: stretch;
+    gap: 30px;
+    padding: 30px;
+}
+
+/* Cột form bên trái */
+.lien-he-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Tiêu đề */
+.lien-he-content h2 {
+    color: #b21f2d;
+    font-size: 36px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Đoạn giới thiệu */
+.lien-he-content > p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Sắp xếp các ô nhập liệu */
+.form-row {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống dòng nếu không đủ chỗ */
+    gap: 15px;
+}
+
+/* Hai ô đầu nằm cùng hàng */
+.form-row input:nth-child(1),
+.form-row input:nth-child(2) {
+    width: calc(50% - 7.5px);
+}
+
+/* Các ô còn lại chiếm toàn bộ chiều rộng */
+.form-row input:nth-child(3),
+.form-row input:nth-child(4),
+.form-row textarea {
+    width: 100%;
+}
+
+/* Kiểu dáng ô nhập */
+.form-row input,
+.form-row textarea {
+    box-sizing: border-box; 
+    padding: 15px 20px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-family: Arial, sans-serif; /* Đảm bảo font chữ đồng nhất */
+}
+
+.form-row textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* Nút gửi */
+.form-row button {
+    padding: 15px 25px;
+    background-color: #b21f2d;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.form-row button:hover {
+    background-color: #8f1724;
+}
+
+/* Cột ảnh bên phải */
+.hinh-anh-lien-he {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+}
+
+.hinh-anh-lien-he img {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+/* Khung thông tin liên hệ */
+.lien-he-info {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.lien-he-info > h4 {
+    font-size: 22px;
+    margin: 0 0 18px;
+    color: #222;
+}
+
+
+.info-container {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+}
+
+.info-box {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 8px;
+    text-align: center;
+    border: 1px solid #e5e0d8;
+    border-radius: 10px;
+    background-color: #faf9f6;
+    box-sizing: border-box;
+}
+
+.info-box h5 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.info-box p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere; /* Cho phép xuống dòng ở bất kỳ đâu nếu quá dài */
+}
+
+
+/* Mạng xã hội */
+.follow-us {
+    margin-top: 22px;
+}
+
+.follow-us h5 {
+    font-size: 16px;
+    margin: 0 0 12px;
+    color: #222;
+}
+
+.theo-doi {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.theo-doi a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f3eee7;
+    color: #333;
+    font-size: 17px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.theo-doi a:hover {
+    background: #b51f2e;
+    color: white;
+}
+
+
