@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh Sách Sản Phẩm - STAMV Perfume</title>
+
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="product.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- TOP BAR THÔNG BÁO -->
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN </span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG - CHẤT LƯỢNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
+    </div>
+
+    <!-- HEADER / THANH ĐIỀU HƯỚNG -->
+    <header class="header">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo.jpg" alt="PerfumeShop" />
+        </a>
+      </div>
+
+      <nav class="main-menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="aboutus.html">Giới thiệu</a>
+        <!-- MỤC SẢN PHẨM CÓ MEGA MENU -->
+        <div class="mega-item">
+          <a href="product.html" class="active" id="btn-san-pham">
+            Sản phẩm <i class="fa-solid fa-chevron-down"></i>
+          </a>
+
+          <!-- BẢNG POPUP 8 DANH MỤC -->
+          <!-- KHUNG MEGA MENU 8 Ô CÓ HÌNH ANH -->
+          <div class="mega-menu">
+            <div class="mega-grid">
+              <a href="product.html?cat=nam" class="mega-card">
+                <img src="images/yslydt.jpg" alt="Nước hoa nam" />
+                <span>NƯỚC HOA NAM</span>
+              </a>
+              <a href="product.html?cat=nu" class="mega-card">
+                <img src="images/diorrose.webp" alt="Nước hoa nữ" />
+                <span>NƯỚC HOA NỮ</span>
+              </a>
+              <a href="product.html?cat=unisex" class="mega-card">
+                <img src="images/chnaelcoco.jpg" alt="Nước hoa unisex" />
+                <span>NƯỚC HOA UNISEX</span>
+              </a>
+              <a href="product.html?cat=chiet" class="mega-card">
+                <img src="images/GucciGuilty.jpg" alt="Nước hoa chiết" />
+                <span>NƯỚC HOA CHIẾT</span>
+              </a>
+              <a href="product.html?cat=mini" class="mega-card">
+                <img src="images/ysl-babydoll.jpg" alt="Nước hoa mini" />
+                <span>NƯỚC HOA MINI</span>
+              </a>
+              <a href="product.html?cat=giftset" class="mega-card">
+                <img src="images/tomford-soleilblanc.jpg" alt="Gift Set" />
+                <span>GIFT SET</span>
+              </a>
+              <a href="product.html?cat=mua-he" class="mega-card">
+                <img src="images/chanel-eaufraiche.jpg" alt="Nước hoa mùa hè" />
+                <span>NƯỚC HOA MÙA HÈ</span>
+              </a>
+              <a href="product.html?cat=mua-dong" class="mega-card">
+                <img src="images/tomford-tobaccovanille.jpg" alt="Nước hoa mùa đông" />
+                <span>NƯỚC HOA MÙA ĐÔNG</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="flash-sale.html">Flash Sale</a>
+        <a href="news.html">Tin tức <i class="fa-solid fa-chevron-down"></i></a>
+        <a href="lienhe.html">Liên hệ</a>
+        <a href="faq.html">Câu hỏi thường gặp</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="custom.html" class="fragrance-button">
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span>Custom<br />Nước hoa</span>
+        </a>
+        <a href="#" class="action-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="dangnhap.html" class="action-icon" title="Tài khoản">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <a href="#" class="action-icon cart-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <div class="banner-content">
+        <p class="banner-subtitle">KHÁM PHÁ THẾ GIỚI MÙI HƯƠNG</p>
+        <h1>
+          TỎA SÁNG THEO<br />
+          <span>PHONG CÁCH CỦA RIÊNG BẠN</span>
+        </h1>
+        <p class="banner-description">
+          Thỏa thích khám phá 100 dòng nước hoa chính hãng đến từ các thương hiệu nổi tiếng thế giới.
+        </p>
+        <a href="aboutus.html" class="banner-button">
+          TÌM HIỂU NGAY <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- DANH MỤC SẢN PHẨM -->
+    <section class="product-categories">
+      <div class="category-heading">
+        <p class="category-tag">EXPLORE OUR COLLECTION</p>
+        <h2>DANH MỤC SẢN PHẨM</h2>
+        <div class="category-line"></div>
+      </div>
+
+      <div class="category-list">
+        <a href="product.html?category=nam" class="category-card">
+          <div class="category-image">
+            <img src="images/yslydt.jpg" alt="Nước hoa nam">
+          </div>
+          <div class="category-info">
+            <h3>Nước hoa nam</h3>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="product.html?category=nu" class="category-card">
+          <div class="category-image">
+            <img src="images/diorrose.webp" alt="Nước hoa nữ">
+          </div>
+          <div class="category-info">
+            <h3>Nước hoa nữ</h3>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="product.html?category=unisex" class="category-card">
+          <div class="category-image">
+            <img src="images/chnaelcoco.jpg" alt="Nước hoa unisex">
+          </div>
+          <div class="category-info">
+            <h3>Nước hoa unisex</h3>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="product.html?category=bosuutap" class="category-card">
+          <div class="category-image">
+            <img src="images/GucciGuilty.jpg" alt="Bộ sưu tập nước hoa">
+          </div>
+          <div class="category-info">
+            <h3>Bộ sưu tập</h3>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- KHU VỰC TẤT CẢ SẢN PHẨM (SẢN PHẨM + BỘ LỌC + PHÂN TRANG) -->
+    <main class="trang-san-pham" id="khu-vuc-san-pham-main">
+      <div class="boc-trang-san-pham">
+
+        <!-- CỘT BỘ LỌC BÊN TRÁI -->
+        <aside class="cot-bo-loc-phai">
+          <div class="filter-title-header">
+            <svg width="16" height="16" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M1.5 1.5H13.5L9 6.8V11.5M6 13V6.8L1.5 1.5"
+                stroke="#222222"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>BỘ LỌC TÌM KIẾM</span>
+      </div>
+
+          <div class="nhom-bo-loc">
+            <h4>CHỌN MỨC GIÁ</h4>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Từ 1 triệu - 2 triệu</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Từ 2 triệu - 6 triệu</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Từ 6 triệu - 15 triệu</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Từ 15 triệu - 20 triệu</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Trên 20 triệu</span></label>
+          </div>
+
+          <div class="nhom-bo-loc">
+            <h4>LOẠI SẢN PHẨM</h4>
+            <div class="o-tim-kiem-bo-loc">
+              <input type="text" placeholder="Tìm kiếm">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Nước hoa nam</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Nước hoa nữ</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Nước hoa unisex</span></label>
+          </div>
+
+          <div class="nhom-bo-loc">
+            <h4>THƯƠNG HIỆU</h4>
+            <div class="o-tim-kiem-bo-loc">
+              <input type="text" placeholder="Tìm kiếm">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>YSL</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Dior</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Gucci</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Chanel</span></label>
+            <label class="dong-lua-chon"><input type="checkbox"> <span>Tom Ford</span></label>
+          </div>
+        </aside>
+
+        <!-- CỘT SẢN PHẨM BÊN PHẢI -->
+        <section class="cot-san-pham-chinh">
+          <div class="tieu-de-thuong-hieu">
+            <p class="nhan-dan-muc">STAMV PERFUME COLLECTION</p>
+            <h2 class="tieu-de-chinh">TẤT CẢ SẢN PHẨM (100)</h2>
+            <p class="mo-ta-chung">
+              Hiển thị 20 sản phẩm / trang (Trang <span id="so-trang-chu">1</span> / 5)
+            </p>
+          </div>
+
+          <!-- THANH SẮP XẾP -->
+          <div class="thanh-sap-xep">
+            <div class="nhan-sap-xep">
+              <i class="fa-solid fa-arrow-down-a-z"></i>
+              <span>Sắp xếp</span>
+            </div>
+            <button class="nut-sap-xep active" type="button">Mặc định</button>
+            <button class="nut-sap-xep" type="button">Tên A-Z</button>
+            <button class="nut-sap-xep" type="button">Tên Z-A</button>
+            <button class="nut-sap-xep" type="button">Giá thấp đến cao</button>
+            <button class="nut-sap-xep" type="button">Giá cao xuống thấp</button>
+          </div>
+
+          <!-- DANH SÁCH LƯỚI 100 SẢN PHẨM (MỖI TRANG 20 SP) -->
+          <div class="Khu-vu-san-pham">
+
+          
+            <div class="danh-sach-san-pham">
+
+              <!-- ================= TRANG 1 (SẢN PHẨM 1 - 20) ================= -->
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/gucci-elixir.jpg" alt="Guilty Elixir de Parfum pour Homme"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Elixir de Parfum pour Homme</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.000.000đ</p><p class="old-price">3.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/guccipourhomme.jpg" alt="Guilty Cologne Pour Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Cologne Pour Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.500.000đ</p><p class="old-price">2.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/dior-sauvageedt.jpg" alt="Sauvage EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Sauvage EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.400.000đ</p><p class="old-price">3.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/ysl-babydoll.jpg" alt="Baby Doll EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Baby Doll EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.990.000đ</p><p class="old-price">3.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/ysl-manifesto.jpg" alt="Manifesto EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Manifesto EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.290.000đ</p><p class="old-price">3.700.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/dior-hommeedt.jpg" alt="Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.200.000đ</p><p class="old-price">3.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/gucci-chant.jpg" alt="A Chant For The Nymph EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">A Chant For The Nymph EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">12.500.000đ</p><p class="old-price">13.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/ysl-myslf-parfum.jpg" alt="MYSLF Le Parfum"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">MYSLF Le Parfum</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.290.000đ</p><p class="old-price">4.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/chanel-bleuedt.jpg" alt="Bleu de Chanel EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Bleu de Chanel EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.650.000đ</p><p class="old-price">5.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/ysl-opium-homme.jpg" alt="Opium Pour Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Opium Pour Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.690.000đ</p><p class="old-price">4.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/tomford-noiranthracite.jpg" alt="Noir Anthracite EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Noir Anthracite EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.650.000đ</p><p class="old-price">2.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/gucci-bamboo.jpg" alt="Bamboo EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Bamboo EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.000.000đ</p><p class="old-price">2.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/jasminerouge.jpg" alt="Jasmin Rouge"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Jasmin Rouge</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.200.000đ</p><p class="old-price">3.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/ysl-jazz.jpg" alt="Jazz EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Jazz EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.090.000đ</p><p class="old-price">3.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/diorLookEaude.jpg" alt="New Look EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">New Look EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">8.000.000đ</p><p class="old-price">8.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/GucciGuilty.jpg" alt="Guilty Pour Femme EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Pour Femme EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.900.000đ</p><p class="old-price">4.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/dior-higherenergy.jpg" alt="Higher Energy EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Higher Energy EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.500.000đ</p><p class="old-price">6.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/tomford-soleilblanc.jpg" alt="Soleil Blanc"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Soleil Blanc</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">8.700.000đ</p><p class="old-price">9.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/chanel1975.jpg" alt="N°5 EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">N°5 EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">8.900.000đ</p><p class="old-price">9.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="1">
+                <div class="anh-san-pham"><img src="images/tomford-fuckingfabulous.jpg" alt="Fucking Fabulous EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Fucking Fabulous EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">13.350.000đ</p><p class="old-price">14.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+
+              <!-- ================= TRANG 2 (SẢN PHẨM 21 - 40) ================= -->
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/dior-dolcevita.jpg" alt="Dolce Vita"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Dolce Vita</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.900.000đ</p><p class="old-price">3.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/gucci-madetomeasure.jpg" alt="By Gucci Made To Measure EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">By Gucci Made To Measure EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.000.000đ</p><p class="old-price">4.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/dior-eausauvage.jpg" alt="Eau Sauvage EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Eau Sauvage EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.900.000đ</p><p class="old-price">3.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/tomfordvelvet.jpeg" alt="Velvet Orchid"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Velvet Orchid</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.590.000đ</p><p class="old-price">4.000.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/chanel-parisdeauville.jpg" alt="Paris Deauville EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Paris Deauville EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.590.000đ</p><p class="old-price">2.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/dior-hommecologne.jpg" alt="Homme Cologne"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Homme Cologne</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.500.000đ</p><p class="old-price">2.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/ysl-parisienne.jpg" alt="Parisienne EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Parisienne EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.890.000đ</p><p class="old-price">3.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/ysl-cinema.jpg" alt="Cinema EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Cinema EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.290.000đ</p><p class="old-price">3.700.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/dior-purepoison.jpg" alt="Pure Poison"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Pure Poison</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.500.000đ</p><p class="old-price">3.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/ysl-elle.jpg" alt="Elle EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Elle EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.190.000đ</p><p class="old-price">3.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/chanel-alluresensuelle.jpg" alt="Allure Sensuelle EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Allure Sensuelle EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.900.000đ</p><p class="old-price">6.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/gucci-guiltyhomme.jpg" alt="Guilty Pour Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Pour Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.000.000đ</p><p class="old-price">2.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/ysl-lhomme.jpg" alt="L'Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">L'Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">1.890.000đ</p><p class="old-price">2.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/tomford-lostcherry.jpg" alt="Lost Cherry"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Lost Cherry</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">8.700.000đ</p><p class="old-price">9.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/tomford-noiredp.jpg" alt="Noir EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Noir EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.850.000đ</p><p class="old-price">4.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/gucci-platinum.jpg" alt="Guilty Platinum Edition Pour Homme"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Platinum Edition Pour Homme</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.500.000đ</p><p class="old-price">2.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/tomfordwhite.webp" alt="White Suede"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">White Suede</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">6.800.000đ</p><p class="old-price">7.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/diorhomesport.webp" alt="Homme Sport"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Homme Sport</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.700.000đ</p><p class="old-price">3.000.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/gucci-pourhomme.jpg" alt="Pour Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Pour Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.000.000đ</p><p class="old-price">3.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="2">
+                <div class="anh-san-pham"><img src="images/ysl-blackopium.jpg" alt="Black Opium EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Black Opium EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.890.000đ</p><p class="old-price">3.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+
+              <!-- ================= TRANG 3 (SẢN PHẨM 41 - 60) ================= -->
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/gucciachant.jpg" alt="Flora Gorgeous Gardenia EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Flora Gorgeous Gardenia EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.500.000đ</p><p class="old-price">2.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/chanel-eaufraiche.jpg" alt="Chance Eau Fraiche EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Chance Eau Fraiche EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.800.000đ</p><p class="old-price">6.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/gucci-guiltyabsolute.jpg" alt="Guilty Absolute EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Absolute EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.999.000đ</p><p class="old-price">3.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/gucci-guiltyblack.jpg" alt="Guilty Black Pour Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Black Pour Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.900.000đ</p><p class="old-price">3.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/guccibloom.webp" alt="Bloom Deluxe Edition EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Bloom Deluxe Edition EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.500.000đ</p><p class="old-price">6.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/dior-blooming.jpg" alt="Miss Dior Blooming Bouquet"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Miss Dior Blooming Bouquet</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.600.000đ</p><p class="old-price">2.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/ysl-lanuit.jpg" alt="La Nuit de L'Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">La Nuit de L'Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.690.000đ</p><p class="old-price">3.000.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/dior-lordejadore.jpg" alt="L'Or de J'adore"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">L'Or de J'adore</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.500.000đ</p><p class="old-price">6.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/chanel-superleggera.jpg" alt="Allure Homme Sport Superleggera"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Allure Homme Sport Superleggera</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.150.000đ</p><p class="old-price">5.700.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/dior-fahrenheit.jpg" alt="Fahrenheit"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Fahrenheit</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.000.000đ</p><p class="old-price">3.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/yslydt.jpg" alt="Y EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Y EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.290.000đ</p><p class="old-price">2.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/gucci-guiltyintense.jpg" alt="Guilty Pour Femme EDP Intense"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Pour Femme EDP Intense</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.000.000đ</p><p class="old-price">2.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/dioraddict.webp" alt="Addict EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Addict EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.800.000đ</p><p class="old-price">3.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/dior-hommeintense.jpg" alt="Homme Intense"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Homme Intense</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.000.000đ</p><p class="old-price">4.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/chanel-bleuparfum.jpg" alt="Bleu de Chanel Parfum"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Bleu de Chanel Parfum</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.800.000đ</p><p class="old-price">6.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/tomford-greyvetiver.jpg" alt="Grey Vetiver"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Grey Vetiver</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.500.000đ</p><p class="old-price">5.000.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/ysl-kouros.jpg" alt="Kouros EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Kouros EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.490.000đ</p><p class="old-price">2.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/monparis(1).jpg" alt="Mon Paris EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Mon Paris EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.190.000đ</p><p class="old-price">2.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/tomford-caferose.jpg" alt="Café Rose EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Café Rose EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">6.520.000đ</p><p class="old-price">7.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="3">
+                <div class="anh-san-pham"><img src="images/ysl-libre.jpg" alt="Libre EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Libre EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.790.000đ</p><p class="old-price">3.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+
+              <!-- ================= TRANG 4 (SẢN PHẨM 61 - 80) ================= -->
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-eautendre.jpg" alt="Chance Eau Tendre EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Chance Eau Tendre EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.300.000đ</p><p class="old-price">5.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-eauextreme.jpg" alt="Allure Homme Sport Eau Extrême"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Allure Homme Sport Eau Extrême</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.130.000đ</p><p class="old-price">4.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-alluresport.jpg" alt="Allure Homme Sport EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Allure Homme Sport EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.780.000đ</p><p class="old-price">6.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/diorrose.webp" alt="Miss Dior Rose N'Roses"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Miss Dior Rose N'Roses</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.300.000đ</p><p class="old-price">3.700.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-parisvenise.jpg" alt="Paris Venise EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Paris Venise EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.950.000đ</p><p class="old-price">4.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/gucci-profumo.jpg" alt="Bloom Profumo Di Fiori EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Bloom Profumo Di Fiori EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.000.000đ</p><p class="old-price">3.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/tomford-oudwood.jpg" alt="Oud Wood"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Oud Wood</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">7.500.000đ</p><p class="old-price">8.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/gucci-loveedition.jpg" alt="Guilty Love Edition MMXXI EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Guilty Love Edition MMXXI EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.500.000đ</p><p class="old-price">3.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/dior-sauvageedp.jpg" alt="Sauvage EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Sauvage EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.800.000đ</p><p class="old-price">4.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/guccibygucci.jpg" alt="By Gucci EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">By Gucci EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">7.500.000đ</p><p class="old-price">8.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-1957.jpg" alt="1957 EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">1957 EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">7.150.000đ</p><p class="old-price">7.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/tomford-tobaccovanille.jpg" alt="Tobacco Vanille"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Tobacco Vanille</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">6.980.000đ</p><p class="old-price">7.700.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/dior-joy.jpg" alt="Joy by Dior"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Joy by Dior</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.100.000đ</p><p class="old-price">3.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/ysl-supremebouquet.jpg" alt="Supreme Bouquet EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Supreme Bouquet EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.490.000đ</p><p class="old-price">6.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/dior-hypnoticpoison.jpg" alt="Hypnotic Poison"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Hypnotic Poison</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.000.000đ</p><p class="old-price">4.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/tomford-roseprick.jpg" alt="Rose Prick EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Rose Prick EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">9.000.000đ</p><p class="old-price">9.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-chance.jpg" alt="Chance EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Chance EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.300.000đ</p><p class="old-price">5.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/tomford-neroli.jpg" alt="Neroli Portofino EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Neroli Portofino EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">6.800.000đ</p><p class="old-price">7.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/dior-poisongirl.jpg" alt="Poison Girl"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">Poison Girl</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.700.000đ</p><p class="old-price">4.100.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="4">
+                <div class="anh-san-pham"><img src="images/chanel-n5leau.jpg" alt="N°5 L'Eau EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">N°5 L'Eau EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.700.000đ</p><p class="old-price">6.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+
+              <!-- ================= TRANG 5 (SẢN PHẨM 81 - 100) ================= -->
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/ysl-m7.jpg" alt="M7 Oud Absolu"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">M7 Oud Absolu</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.590.000đ</p><p class="old-price">4.000.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/tomford-costaazzurra.jpg" alt="Costa Azzurra"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Costa Azzurra</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">8.900.000đ</p><p class="old-price">9.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/chnaelcoco.jpg" alt="Coco Mademoiselle EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Coco Mademoiselle EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.300.000đ</p><p class="old-price">5.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/ysl-rivegauche.jpg" alt="Rive Gauche Pour Homme"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Rive Gauche Pour Homme</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.990.000đ</p><p class="old-price">3.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/tomford-whitepatchouli.jpg" alt="White Patchouli"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">White Patchouli</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.650.000đ</p><p class="old-price">2.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/chanel-allurehomme.jpg" alt="Allure Homme EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Allure Homme EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.850.000đ</p><p class="old-price">5.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/dior-jadoreintense.jpg" alt="J'adore Intense"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">DIOR</p><h4 class="ten-san-pham">J'adore Intense</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.500.000đ</p><p class="old-price">5.000.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/tomford-noirextreme.jpg" alt="Noir Extreme EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Noir Extreme EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.200.000đ</p><p class="old-price">4.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/tomfordbitter.jpg" alt="Bitter Peach"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Bitter Peach</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.700.000đ</p><p class="old-price">5.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/yslmyslf.webp" alt="MYSLF EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">MYSLF EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.190.000đ</p><p class="old-price">3.500.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/gucci-classic.jpg" alt="Pour Homme EDT Classic"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Pour Homme EDT Classic</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.600.000đ</p><p class="old-price">2.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/tomfordblack.jpeg" alt="Black Orchid EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Black Orchid EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.200.000đ</p><p class="old-price">3.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/guccibloomaqua.webp" alt="Bloom Acqua Di Fiori EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Bloom Acqua Di Fiori EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.500.000đ</p><p class="old-price">2.800.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/chanel-coconoir.jpg" alt="Coco Noir EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Coco Noir EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.800.000đ</p><p class="old-price">6.400.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/tomford-ombreleather.jpg" alt="Eau D’ombre Leather EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">TOM FORD</p><h4 class="ten-san-pham">Eau D’ombre Leather EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.400.000đ</p><p class="old-price">4.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/gucciflora.webp" alt="Flora EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">GUCCI</p><h4 class="ten-san-pham">Flora EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">2.999.999đ</p><p class="old-price">3.300.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/chanel-sycomore.jpg" alt="Sycomore EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Sycomore EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">4.680.000đ</p><p class="old-price">5.200.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/chanel-editionblanche.jpg" alt="Allure Homme Edition Blanche"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Allure Homme Edition Blanche</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.150.000đ</p><p class="old-price">5.700.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/chanel-bleuedp.jpg" alt="Bleu de Chanel EDP"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">CHANEL</p><h4 class="ten-san-pham">Bleu de Chanel EDP</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">5.100.000đ</p><p class="old-price">5.600.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+              <div class="san-pham" data-page="5">
+                <div class="anh-san-pham"><img src="images/ysl-paris.jpg" alt="Paris EDT"><span class="sale">-10% <i class="fa-solid fa-tag"></i></span></div>
+                <p class="ten-thuong-hieu">YSL</p><h4 class="ten-san-pham">Paris EDT</h4>
+                <div class="chon-dung-tich"><label>Dung tích:</label><select class="select-dung-tich"><option>50ml</option><option selected>100ml</option></select></div>
+                <div class="khu-vuc-gia"><p class="sale-price">3.490.000đ</p><p class="old-price">3.900.000đ</p></div>
+                <div class="nhom-nut"><button class="nut-them-vao-gio-hang">Thêm giỏ</button><button class="nut-mua-ngay">Mua ngay</button></div>
+              </div>
+
+            </div>
+
+            <!-- THANH PHÂN TRANG (PAGINATION) -->
+            <div class="thanh-phan-trang">
+              <button class="nut-trang nut-dieu-huong" id="nut-truoc" onclick="thayDoiTrang(-1)">«</button>
+              <div class="cac-nut-so-trang">
+                <button class="nut-trang nut-so active" onclick="chuyenDenTrang(1)">1</button>
+                <button class="nut-trang nut-so" onclick="chuyenDenTrang(2)">2</button>
+                <button class="nut-trang nut-so" onclick="chuyenDenTrang(3)">3</button>
+                <button class="nut-trang nut-so" onclick="chuyenDenTrang(4)">4</button>
+                <button class="nut-trang nut-so" onclick="chuyenDenTrang(5)">5</button>
+              </div>
+              <button class="nut-trang nut-dieu-huong" id="nut-sau" onclick="thayDoiTrang(1)">»</button>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- JAVASCRIPT XỬ LÝ CHUYỂN TRANG -->
+    <script>
+      let trangHienTai = 1;
+      const tongSoTrang = 5;
+
+      function hienThiTrang(trang) {
+        trangHienTai = trang;
+        const tatCaSanPham = document.querySelectorAll('.san-pham');
+        
+        tatCaSanPham.forEach(sp => {
+          const page = parseInt(sp.getAttribute('data-page'));
+          if (page === trangHienTai) {
+            sp.style.display = 'flex';
+          } else {
+            sp.style.display = 'none';
+          }
+        });
+
+        // Cập nhật trạng thái nút bấm số trang
+        const nutSoTrang = document.querySelectorAll('.nut-so');
+        nutSoTrang.forEach((nut, index) => {
+          if (index + 1 === trangHienTai) {
+            nut.classList.add('active');
+          } else {
+            nut.classList.remove('active');
+          }
+        });
+
+        // Cập nhật trạng thái nút Trước / Sau
+        const nutTruoc = document.getElementById('nut-truoc');
+        const nutSau = document.getElementById('nut-sau');
+        if (nutTruoc) nutTruoc.disabled = (trangHienTai === 1);
+        if (nutSau) nutSau.disabled = (trangHienTai === tongSoTrang);
+
+        // Cập nhật số trang hiển thị ở đầu danh sách
+        const spanSoTrang = document.getElementById('so-trang-chu');
+        if (spanSoTrang) spanSoTrang.textContent = trangHienTai;
+
+        // Cuộn mượt lên vị trí sản phẩm
+        const main = document.getElementById('khu-vuc-san-pham-main');
+        if (main) {
+          main.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      function chuyenDenTrang(trang) {
+        if (trang >= 1 && trang <= tongSoTrang) {
+          hienThiTrang(trang);
+        }
+      }
+
+      function thayDoiTrang(huong) {
+        const trangMoi = trangHienTai + huong;
+        if (trangMoi >= 1 && trangMoi <= tongSoTrang) {
+          hienThiTrang(trangMoi);
+        }
+      }
+
+      // Kích hoạt hiển thị Trang 1 khi vừa mở web
+      document.addEventListener('DOMContentLoaded', () => {
+        hienThiTrang(1);
+      });
+    </script>
+
+    <!-- file sắp xếp -->
+    <script src="product.js"></script>
+  </body>
+</html>

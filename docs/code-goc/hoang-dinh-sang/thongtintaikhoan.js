@@ -69,7 +69,7 @@ function logoutUser(allDevices = false) {
     : "Bạn có chắc muốn đăng xuất?";
   if (confirm(msg)) {
     localStorage.removeItem("stamv_current_user");
-    window.location.href = "productsforles.html";
+    window.location.href = "product.html";
   }
 }
 
