@@ -1,0 +1,11 @@
+Hoàng Đình Sáng và những việc cậu ấy đã làm gần đây:
+1. Trang Danh sách sản phẩm (productsforles.html, productsforles.css, productsforles.js)
+- Thiết kế giao diện lưới sản, tích hợp Mega Menu 
+- Xây dựn bộ lọc tìm kiếm và lập trình hoàn chỉnh bộ lọc đa điều kiện, kết hợp ô tìm kiếm nhanh từng nhóm
+- Lập trình thanh tìm kiếm có gợi ý sản phẩm trực tiếp kèm ảnh, giá tiền và chức năng sắp xếp theo tên/giá
+2. Trang Đăng ký , Đăng nhập (dangnhap.html, dangnhap.css, dangnhap.js)
+- Xây dựng giao diện chuyển đổi qua lại giữa 2 tab Đăng ký và Đăng nhập, tích hợp nút nn/hiện mật khẩu và kiểm tra xác nhận mật khẩu
+- Lưu trữ thông tin tài khoản vào localStorage và tự động điều hướng người dung sang trang hồ sơ sau khi đăng nhập thành công
+3. Trang Thông tin tài khoản (thongtintaikhoan.html, thongtintaikhoan.css, thongtintaikhoan.js)
+- Tạo trang quản lý hồ sơ cá nhân, cho phép xem, chỉnh sửa, cập nhật thông tin cá
+- Đồng bộ dữ liệu người dung, phân luồng bảo vệ trang khi chưa đăng nhập
