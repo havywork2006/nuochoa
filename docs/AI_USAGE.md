@@ -2,6 +2,24 @@
 
 > Nhật ký này ghi nhận việc dùng AI **đúng như đã diễn ra**. Mục có `TODO` là việc nhóm phải tự xác nhận/điền – **không điền thay bằng thông tin chưa làm thật**. Đề bài yêu cầu mọi mã do AI gợi ý phải được đọc, kiểm thử, chỉnh sửa và giải thích được; giảng viên có thể yêu cầu viết lại/sửa một phần mã khi bảo vệ.
 
+## Phần nhóm tự thực hiện (không dùng AI)
+
+Mã gốc của từng thành viên được lưu nguyên trạng trong `docs/code-goc/<tên-thành-viên>/`, kèm file ghi chú do chính thành viên viết. Đây là nguồn của giao diện và phần lớn tính năng trang; AI (xem các Entry bên dưới) dùng các file này làm đầu vào để ghép vào cấu trúc chung và bổ sung chức năng đề yêu cầu.
+
+| Thành viên | Phần tự làm | File gốc (`docs/code-goc/…`) | Đã đưa vào website |
+|---|---|---|---|
+| Hoàng Đình Sáng | Trang danh sách sản phẩm: lưới sản phẩm, header 3 nút, mega menu ghim, bộ lọc đa điều kiện (mức giá, loại, thương hiệu) có ô tìm trong từng nhóm, thanh tìm kiếm trượt có gợi ý kèm ảnh/giá, sắp xếp theo tên/giá. Trang đăng nhập/đăng ký: 2 tab, ẩn/hiện mật khẩu, kiểm tra xác nhận mật khẩu, lưu tài khoản bằng `localStorage`. Trang thông tin tài khoản: xem/sửa hồ sơ, địa chỉ, tùy chọn email, chặn trang khi chưa đăng nhập, đăng xuất. | `hoang-dinh-sang/`: `product.*`, `dangnhap.*`, `thongtintaikhoan.*` | `pages/products.html` (giao diện), `pages/dangnhap.html`, `pages/thongtintaikhoan.html` + CSS/JS tương ứng |
+| Lưu Trà My | Mục Feedback (đánh giá khách hàng), mục Custom nước hoa ở trang chủ, chân trang (footer) chung; tham gia trang Custom nước hoa, FAQ, Giới thiệu. | `luu-tra-my/`: `fb.*`, `custom.*`, `cs.js`, `CHTG.*`, `about.*` | Khối feedback và footer, `pages/custom.html` + `assets/js/cs.js`, `pages/faq.html`, `pages/about.html` |
+| Phạm Thanh Thùy | Phần Giới thiệu (trang chủ và trang riêng); trang FAQ (giao diện, accordion, responsive); trang Custom nước hoa. | `pham-thanh-thuy/`: `about.html`, `CHTG.*`, `custom.*` | `pages/about.html`, `pages/faq.html` + `assets/js/chtg.js`, `pages/custom.html` |
+| Trịnh Trúc Anh | Trang Liên hệ (thông tin cửa hàng, form); Flash Sale (đồng hồ đếm ngược theo khung giờ, lọc theo khung giờ, sắp xếp, nhãn giảm giá, thanh "đã bán", thêm giỏ); Tin tức (bài nổi bật, lọc chuyên mục, phân trang) và 7 trang chi tiết bài viết; các khu sản phẩm trang chủ (nổi bật, mới, flash sale, nam/nữ). | `trinh-truc-anh/`: `lienhe.*`, `flashsale.*`, `tintuc.*`, `baiviet*.html`, `baiviet.css`, `sp.*` | `pages/contact.html`, `pages/flashsale.html`, `pages/tintuc.html`, `pages/baiviet1–7.html`, các khối sản phẩm trang chủ |
+
+Ghi chú:
+
+- Với trang FAQ (`chtg.js`) và Custom (`cs.js`), code chạy trên website là code của nhóm; AI chỉ thêm các đoạn có đánh dấu `[TÍCH HỢP]` (xem Entry 03, 04).
+- Ở các trang còn lại, giao diện HTML/CSS là của nhóm, còn phần JS xử lý dữ liệu (AJAX, lọc/sắp xếp, giỏ hàng, tính giá, validation) do AI viết lại theo markup gốc (xem Entry 01, 02).
+- `TODO` Lưu Trà My và Phạm Thanh Thùy cùng ghi phụ trách FAQ, Custom và Giới thiệu: hai bạn ghi rõ ai làm phần nào (giao diện/CSS/JS) để tránh trùng.
+- `TODO` Bổ sung MSSV và phần việc của các thành viên chưa có trong bảng (nếu có).
+
 ## Entry 01 – Dựng khung dự án và mã nguồn
 
 - **Công cụ:** Claude Code (mô hình Claude Sonnet 5.5, Anthropic)
