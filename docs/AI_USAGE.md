@@ -21,7 +21,7 @@
 - **Công cụ:** Claude Code (mô hình Claude Sonnet 5.5, Anthropic)
 - **Ngày:** 20/11/2026
 - **Mục đích:** Bản dựng ở Entry 01 có giao diện khác thiết kế gốc của nhóm. Yêu cầu: sửa lại để trông giống bản gốc, vẫn giữ các chức năng đề yêu cầu (JSON/AJAX, Bootstrap, jQuery, công cụ tính, validation).
-- **Tóm tắt prompt:** “Trang web bạn đang đẩy lên khác của tui tạo ra quá, sửa lại giống 100%.” Nhóm chọn hướng “giữ giao diện gốc, thêm tính năng đề yêu cầu”.
+- **Tóm tắt prompt:** Nhóm chọn hướng “giữ giao diện gốc, thêm tính năng đề yêu cầu”.
 - **Đầu ra đã dùng:**
   - Chuyển HTML và CSS gốc của nhóm sang cấu trúc mới bằng script (đổi đường dẫn ảnh/video, tách script inline, thay danh sách sản phẩm viết cứng bằng vùng nạp dữ liệu). Script chuyển đổi chỉ chạy một lần ngoài repo; HTML trong repo là nguồn chính.
   - `assets/js/*.js` viết lại theo markup gốc (`core.js`, `main.js`, `home.js`, `brand-tabs.js`, `products.js`, `product-detail.js`, `contact.js`); `calculator.js` và `validation.js` giữ lại.
