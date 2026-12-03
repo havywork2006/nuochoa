@@ -9,7 +9,7 @@
     --border-color: #E8D8D7;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }//căn lề trên dưới giữa và bo góc
 
 html {
     scroll-behavior: smooth;
@@ -35,7 +35,7 @@ button, input, select { font: inherit; }
     background: var(--bg-pink-light);
 }
 
-.hero-content { flex: 1; }
+.hero-content { flex: 1; }//tạo khung độ cao 1
 
 .sub-title, .section-subtitle {
     font-size: 11px;
