@@ -1,7 +1,7 @@
 /* =====================================
    1. CÀI ĐẶT CHUNG
 ===================================== */
-
+//Thiết kế cho khung CHTG
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +16,7 @@ body {
     color: #333333;
     line-height: 1.6;
 }
-:root {
+:root {//đưa ra màu cho toàn bộ trang
     --do-dam: #420A0F;
     --do-vang: #661017;
     --do-chinh: #80151E;
