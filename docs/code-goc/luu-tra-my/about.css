@@ -94,7 +94,7 @@ nav .active {
     color: #a31d24;
 }
 
-.hero > p:not(.tag) {
+.hero > p:not(.tag) { /*Trong .hero có nhiều thẻ <p>. Dấu > chỉ chọn thẻ <p> là con trực tiếp của .hero, và :not(.tag) loại trừ thẻ <p class="tag"> ra.
     max-width: 650px;
     margin: 25px auto 30px;
     color: #716969;
