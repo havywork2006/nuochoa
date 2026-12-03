@@ -30,13 +30,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // 2. KHẮC TÊN LÊN THÂN CHAI
     // =================================================
 
-    function updateEngraving() {
+    function updateEngraving() { //Định nghĩa hàm updateEngraving. Dòng if kiểm tra nếu không tìm thấy ô nhập hoặc vùng hiển thị chữ thì dừng hàm ngay (return) để tránh báo lỗi.
 
         if (!engraveInput || !textOverlay) return;
 
         const engravedName = engraveInput.value.trim();
 
-        textOverlay.textContent = engravedName || "your name";
+        textOverlay.textContent = engravedName || "your name";//Gán nội dung đó lên thân chai (textOverlay.textContent). Nếu chưa nhập gì (chuỗi rỗng), hiển thị chữ mặc định "your name".
 
         // Cập nhật bộ đếm ký tự
         if (engraveCounter) {
