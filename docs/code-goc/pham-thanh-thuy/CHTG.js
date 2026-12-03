@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
     // 2. CHỨC NĂNG MỞ / ĐÓNG CÂU HỎI
     // =====================================
-    cacNutCauHoi.forEach(function (nut) {
+    cacNutCauHoi.forEach(function (nut) {// Gắn sự kiện lắng nghe khi người dùng click chuột vào tiêu đề đó
         nut.addEventListener("click", function () {
             const cauHoi = nut.closest(".faq-item");
             const noiDung = nut.nextElementSibling;
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     });
-
+// Kiểm tra nếu trang có ít nhất 1 câu hỏi (độ dài danh sách > 0)
     // Mặc định mở câu hỏi đầu tiên
     if (cacNutCauHoi.length > 0) {
         cacNutCauHoi[0].click();
