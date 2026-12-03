@@ -1,0 +1,554 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+  margin: 0; /* Xóa khoảng cách mặc định của các phần tử */
+  padding: 0; /* Xóa khoảng cách mặc định của các phần tử */
+  box-sizing: border-box; /* Đặt box-sizing để tính toán kích thước phần tử bao gồm padding và border */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: #171717;
+  background: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.top-bar {
+  height: 50px;
+  background-color: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.top-bar-content {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  animation: chaychu 20s linear infinite;
+}
+.top-bar-content span {
+  white-space: nowrap; /* Ngăn không cho văn bản xuống dòng */
+  font-size: 14px;
+  font-weight: 600;
+}
+@keyframes chaychu {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 0 70px;
+  background: #ffffff;
+}
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+  width: 220px;
+  flex-shrink: 0; /* Ngăn logo bị co lại khi không gian hẹp */
+}
+.logo a {
+  display: inline-block;
+}
+.logo img {
+  width: 140px;
+  height: auto;
+  display: block; /* Đảm bảo hình ảnh hiển thị đúng kích thước */
+  object-fit: contain; /* Giữ tỷ lệ ảnh và không bị méo */
+}
+/* =====================================================
+   MENU
+===================================================== */
+
+.main-menu {
+  flex: 1; /* Chiếm toàn bộ không gian còn lại của header */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px; /* Khoảng cách giữa các liên kết menu */
+}
+.main-menu a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.3s ease; /* Hiệu ứng chuyển màu khi hover */
+}
+/* Trang hiện tại */
+.main-menu a.active {
+  color: #b51f2b;
+  font-weight: 600;
+}
+/* Khi đưa chuột vào menu */
+.main-menu a:hover {
+  color: #b51f2b;
+}
+/* Icon mũi tên trong menu */
+.main-menu a i {
+  font-size: 10px;
+}
+
+/* =====================================================
+   HEADER ACTIONS
+===================================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0; /* Ngăn các nút bị co lại khi không gian hẹp */
+}
+/* =====================================================
+   NÚT TRỢ LÝ MÙI HƯƠNG
+===================================================== */
+.fragrance-button {
+  min-width: 180px; /* Đặt chiều rộng tối thiểu cho nút */
+  height: 62px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  background: #b51f2b;
+  border-radius: 18px; /* Bo tròn các góc của nút */
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3; /* Đặt khoảng cách dòng cho văn bản trong nút */
+  transition: all 0.3s ease;
+}
+/* Icon trong nút */
+.fragrance-button i {
+  font-size: 21px;
+}
+/* Hover nút */
+.fragrance-button:hover {
+  background: #8f1721;
+  transform: translateY(-2px); /* Hiệu ứng di chuyển nút lên khi hover */
+}
+/* =====================================================
+   ICON TÌM KIẾM / TÀI KHOẢN / GIỎ HÀNG
+===================================================== */
+.action-icon {
+  position: relative; /* Cho phép đặt các phần tử con tuyệt đối bên trong */
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b51f2b;
+  border: 1px solid #b51f2b;
+  border-radius: 50%;
+  font-size: 19px;
+  transition: all 0.3s ease;
+}
+/* Hover icon */
+.action-icon:hover {
+  color: #ffffff;
+  background: #b51f2b;
+}
+
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 6%;
+  font-size: 12px;
+  color: #777;
+}
+
+.breadcrumb a:hover {
+  color: #b51f2b;
+}
+
+.breadcrumb i {
+  font-size: 9px;
+}
+
+/* BỐ CỤC CHÍNH */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  max-width: 1350px;
+  margin: 10px auto 70px;
+  padding: 0 6%;
+}
+
+/* ẢNH SẢN PHẨM */
+.product-gallery {
+  min-width: 0;
+}
+
+.main-image {
+  height: 570px;
+  background: #f8f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-image img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.image-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #8b7770;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* THÔNG TIN SẢN PHẨM */
+.product-information {
+  padding-top: 15px;
+}
+
+.product-brand {
+  color: #ad1f2b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.product-information h1 {
+  font-family: "Bodoni Moda", serif;
+  font-size: 35px;
+  color: #281c1c;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.product-rating span {
+  color: #d7a34a;
+  letter-spacing: 3px;
+}
+
+.product-rating small {
+  font-size: 11px;
+  color: #888;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.product-price span {
+  font-size: 25px;
+  color: #ad1f2b;
+  font-weight: 700;
+}
+
+.product-price del {
+  font-size: 14px;
+  color: #999;
+}
+
+.product-description {
+  color: #666;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 22px;
+}
+
+.product-divider {
+  height: 1px;
+  background: #e9e2df;
+  margin: 22px 0;
+}
+
+/* TẦNG HƯƠNG */
+.scent-information h3 {
+  color: #5c0a13;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.scent-row {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  color: #666;
+}
+
+.scent-label {
+  width: 100px;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #333;
+}
+
+/* LỰA CHỌN */
+.option-group {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.option-group select {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 4px;
+}
+
+/* SỐ LƯỢNG */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+}
+
+.quantity-control button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: #fff;
+  font-size: 18px;
+}
+
+.quantity-control input {
+  width: 45px;
+  height: 38px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+/* NÚT MUA */
+.purchase-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.purchase-buttons button {
+  min-height: 50px;
+  padding: 12px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.add-cart {
+  flex: 1.3;
+  border: 1px solid #ad1f2b;
+  background: #fff;
+  color: #ad1f2b;
+}
+
+.add-cart:hover {
+  background: #fdf0f1;
+}
+
+.buy-now {
+  flex: 1;
+  border: 1px solid #ad1f2b;
+  background: #ad1f2b;
+  color: #fff;
+}
+
+.buy-now:hover {
+  background: #8f1721;
+}
+
+/* CHÍNH SÁCH */
+/* CHÍNH SÁCH */
+.product-policies {
+  margin-top: 30px;
+  margin-left: -10px;
+  display: grid;
+  gap: 16px;
+}
+
+.product-policies p {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.product-policies i {
+  width: 25px;
+  font-size: 15px;
+  color: #ad1f2b;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   4. PHẦN CHÂN TRANG (FOOTER)
+===================================================== */
+.chan-trang-web {
+  padding: 60px 20px 25px;
+  background: #171717;
+  color: #ffffff;
+}
+
+.cac-cot-chan-trang {
+  max-width: 1280px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  align-items: flex-start;
+}
+
+.cot-chan-trang {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-thuong-hieu-chan-trang {
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.chu-logo {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.chu-a-logo {
+  color: #a51d32;
+}
+
+.logo-nuoc-hoa {
+  color: #888888;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+.mo-ta-chan-trang {
+  max-width: 280px;
+  margin: 0 0 18px 0;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mang-xa-hoi {
+  display: flex;
+  gap: 15px;
+}
+
+.mang-xa-hoi a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #eeeeee;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.mang-xa-hoi a:hover {
+  color: #a51d32;
+  transform: translateX(4px);
+}
+
+.tieu-de-chan-trang {
+  margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.danh-muc-chan-trang,
+.danh-sach-lien-he {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.danh-muc-chan-trang a,
+.danh-sach-lien-he a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #888888;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.danh-muc-chan-trang a:hover,
+.danh-sach-lien-he a:hover {
+  color: #a51d32;
+  transform: translateX(4px);
+}
+
+.ban-quyen {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Sửa đường kẻ chân trang hợp màu nền tối */
+  text-align: center;
+  color: #888888;
+  font-size: 14px;
+}

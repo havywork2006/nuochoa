@@ -1,0 +1,205 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+  margin: 0; /* Xóa khoảng cách mặc định của các phần tử */
+  padding: 0; /* Xóa khoảng cách mặc định của các phần tử */
+  box-sizing: border-box; /* Đặt box-sizing để tính toán kích thước phần tử bao gồm padding và border */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: #171717;
+  background: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.top-bar {
+  height: 50px;
+  background-color: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.top-bar-content {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  animation: chaychu 20s linear infinite;
+}
+.top-bar-content span {
+  white-space: nowrap; /* Ngăn không cho văn bản xuống dòng */
+  font-size: 14px;
+  font-weight: 600;
+}
+@keyframes chaychu {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 0 70px;
+  background: #ffffff;
+}
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+  width: 220px;
+  flex-shrink: 0; /* Ngăn logo bị co lại khi không gian hẹp */
+}
+.logo a {
+  display: inline-block;
+}
+.logo img {
+  width: 140px;
+  height: auto;
+  display: block; /* Đảm bảo hình ảnh hiển thị đúng kích thước */
+  object-fit: contain; /* Giữ tỷ lệ ảnh và không bị méo */
+}
+/* =====================================================
+   MENU
+===================================================== */
+
+.main-menu {
+  flex: 1; /* Chiếm toàn bộ không gian còn lại của header */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px; /* Khoảng cách giữa các liên kết menu */
+}
+.main-menu a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.3s ease; /* Hiệu ứng chuyển màu khi hover */
+}
+/* Trang hiện tại */
+.main-menu a.active {
+  color: #b51f2b;
+  font-weight: 600;
+}
+/* Khi đưa chuột vào menu */
+.main-menu a:hover {
+  color: #b51f2b;
+}
+/* Icon mũi tên trong menu */
+.main-menu a i {
+  font-size: 10px;
+}
+
+/* =====================================================
+   HEADER ACTIONS
+===================================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0; /* Ngăn các nút bị co lại khi không gian hẹp */
+}
+/* =====================================================
+   NÚT TRỢ LÝ MÙI HƯƠNG
+===================================================== */
+.fragrance-button {
+  min-width: 180px; /* Đặt chiều rộng tối thiểu cho nút */
+  height: 62px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  background: #b51f2b;
+  border-radius: 18px; /* Bo tròn các góc của nút */
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3; /* Đặt khoảng cách dòng cho văn bản trong nút */
+  transition: all 0.3s ease;
+}
+/* Icon trong nút */
+.fragrance-button i {
+  font-size: 21px;
+}
+/* Hover nút */
+.fragrance-button:hover {
+  background: #8f1721;
+  transform: translateY(-2px); /* Hiệu ứng di chuyển nút lên khi hover */
+}
+/* =====================================================
+   ICON TÌM KIẾM / TÀI KHOẢN / GIỎ HÀNG
+===================================================== */
+.action-icon {
+  position: relative; /* Cho phép đặt các phần tử con tuyệt đối bên trong */
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b51f2b;
+  border: 1px solid #b51f2b;
+  border-radius: 50%;
+  font-size: 19px;
+  transition: all 0.3s ease;
+}
+/* Hover icon */
+.action-icon:hover {
+  color: #ffffff;
+  background: #b51f2b;
+}
+/* =====================================================
+   SỐ LƯỢNG GIỎ HÀNG
+===================================================== */
+.cart-icon {
+  position: relative;
+}
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  width: 19px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #b51f2b;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+}
