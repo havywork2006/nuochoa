@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khung san pham</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" >
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" >
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" >
+  <link rel="stylesheet" href="css/khung-san-pham.css">
+</head>
+<body>
+<main class="trang-san-pham">
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <section class="khu-san-pham sp-noi-bat">
+        <div class="tieu-de-khu">
+            <p class="nhan-khu">STAMV SELECTION</p>
+            <h2>SẢN PHẨM NỔI BẬT</h2>
+            <span class="sub-title">Khám phá những sản phẩm nước hoa nổi bật, được yêu thích và đánh giá cao bởi khách hàng.</span>
+        </div>
+
+        <div class="khung-san-pham">
+            <article class="san-pham">
+                <div class="anh-san-pham"><img src="images/diorhomesport.webp" alt="Dior Homme Sport"></div>
+                <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+                <div class="thong-tin-san-pham">
+                    <p class="thuong-hieu">DIOR</p>
+                    <h3>Dior Homme Sport</h3>
+                    <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label for="dung-tich-dior-sport">Chọn dung tích:</label>
+    <select id="dung-tich-dior-sport" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">2.860.000 VNĐ</p>
+    <p class="sale-price">2.600.000 VNĐ</p>
+</div>
+
+                    <div class="nhom-nut">
+                        <button type="button" class="nut-gio-hang"><i class="fa-solid fa-basket-shopping"></i> Thêm vào giỏ hàng</button>
+                        <button type="button" class="nut-mua">Mua ngay</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM MỚI -->
+    <section class="khu-san-pham sp-moi">
+        <div class="tieu-de-khu">
+            <p class="nhan-khu">JUST ARRIVED</p>
+            <h2>SẢN PHẨM MỚI</h2>
+            <span class="sub-title">Khám phá những sản phẩm nước hoa mới nhất, mang đến trải nghiệm hương thơm độc đáo và tinh tế.</span>
+        </div>
+
+        <div class="khung-san-pham">
+            <article class="san-pham">
+                <div class="anh-san-pham"><img src="images/diorhomesport.webp" alt="Dior Homme Sport"></div>
+                <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+                <div class="thong-tin-san-pham"><p class="thuong-hieu">DIOR</p><h3>Dior Homme Sport</h3>
+                  <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label for="dung-tich-dior-sport">Chọn dung tích:</label>
+    <select id="dung-tich-dior-sport" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">3.200.000 VNĐ</p>
+    <p class="sale-price">2.700.000 VNĐ</p>
+</div>
+                  <div class="nhom-nut"><button type="button" class="nut-gio-hang"><i class="fa-solid fa-basket-shopping"></i> Thêm vào giỏ hàng</button><button type="button" class="nut-mua">Mua ngay</button></div></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FLASH SALE -->
+    <section class="khu-san-pham flash-sale">
+        <div class="tieu-de-khu">
+            <p class="nhan-khu">DEALS YOU DON'T WANT TO MISS</p>
+            <h2>🔥 FLASH SALE 🔥</h2>
+            <span class="sub-title">Nhanh tay sở hữu những sản phẩm nước hoa chính hãng với mức giá ưu đãi đặc biệt trong thời gian có hạn!</span>
+        </div>
+
+        <div class="countdown" aria-label="Thời gian đến mốc Flash Sale tiếp theo">
+            <div class="time-box"><span id="hours">00</span><small>GIỜ</small></div>
+            <span class="colon">:</span>
+            <div class="time-box"><span id="minutes">00</span><small>PHÚT</small></div>
+            <span class="colon">:</span>
+            <div class="time-box"><span id="seconds">00</span><small>GIÂY</small></div>
+        </div>
+        <p class="countdown-status" id="countdown-status" aria-live="polite"></p>
+
+        <div class="khung-san-pham">
+            <article class="san-pham">
+                <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+                <div class="anh-san-pham"><img src="images/diorhomesport.webp" alt="Dior Homme Sport"></div>
+                <div class="thong-tin-san-pham"><p class="thuong-hieu">DIOR</p><h3>Dior Homme Sport</h3>
+                  <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label for="dung-tich-dior-sport">Chọn dung tích:</label>
+    <select id="dung-tich-dior-sport" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">3.200.000 VNĐ</p>
+    <p class="sale-price">2.700.000 VNĐ</p>
+</div>
+                  <div class="nhom-nut"><button type="button" class="nut-gio-hang"><i class="fa-solid fa-basket-shopping"></i> Thêm vào giỏ hàng</button><button type="button" class="nut-mua">Mua ngay</button></div></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM NỮ -->
+    <section class="khu-san-pham sp-nu">
+        <div class="tieu-de-khu"><p class="nhan-khu">FOR HER</p><h2>SẢN PHẨM NỮ</h2><span class="sub-title">Khám phá những sản phẩm nước hoa dành cho nữ, được thiết kế tinh tế và quyến rũ.</span></div>
+        <div class="khung-san-pham">
+            <article class="san-pham"><div class="anh-san-pham"><img src="images/jasminerouge.jpg" alt="Tom Ford Jasmin Rouge">
+            <span class="sale">-10% <i class="fa-solid fa-tag"></i></span>
+            </div><div class="thong-tin-san-pham"><p class="thuong-hieu">TOM FORD</p><h3>Tom Ford Jasmin Rouge</h3>
+               <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label for="dung-tich-dior-sport">Chọn dung tích:</label>
+    <select id="dung-tich-dior-sport" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">4.500.000 VNĐ</p>
+    <p class="sale-price">3.200.000 VNĐ</p>
+</div></p><div class="nhom-nut"><button type="button" class="nut-gio-hang"><i class="fa-solid fa-basket-shopping"></i> Thêm vào giỏ hàng</button><button type="button" class="nut-mua">Mua ngay</button></div></div></article>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM NAM -->
+    <section class="khu-san-pham sp-nam">
+        <div class="tieu-de-khu"><p class="nhan-khu">FOR HIM</p><h2>SẢN PHẨM NAM</h2><span class="sub-title">Khám phá những sản phẩm nước hoa dành cho phái nam, được thiết kế nam tính và quyến rũ.</span></div>
+        <div class="khung-san-pham">
+            <article class="san-pham"><div class="anh-san-pham"><img src="images/tomfordnoir.webp" alt="Tom Ford Noir Extreme EDP"></div><span class="sale">-10% <i class="fa-solid fa-tag"></i></span><div class="thong-tin-san-pham"><p class="thuong-hieu">TOM FORD</p><h3>Tom Ford Noir Extreme EDP</h3>
+               <!-- CHỌN DUNG TÍCH -->
+<div class="chon-dung-tich">
+    <label for="dung-tich-dior-sport">Chọn dung tích:</label>
+    <select id="dung-tich-dior-sport" class="select-dung-tich">
+        <option value="50ml">50ml</option>
+        <option value="100ml">100ml</option>
+    </select>
+</div>
+
+<!-- HIỂN THỊ GIÁ -->
+<div class="khu-vuc-gia">
+    <p class="old-price">5.500.000 VNĐ</p>
+    <p class="sale-price">4.200.000 VNĐ</p>
+</div><div class="nhom-nut"><button type="button" class="nut-gio-hang"><i class="fa-solid fa-basket-shopping"></i> Thêm vào giỏ hàng</button><button type="button" class="nut-mua">Mua ngay</button></div></div></article>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>
