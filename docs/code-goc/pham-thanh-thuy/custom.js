@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =================================================
-    // 3. THAY ĐỔI FONT CHỮ KHẮC
+    // 3. THAY ĐỔI FONT CHỮ KHẮC trên chai
     // =================================================
 
     if (fontButtons.length > 0 && textOverlay) {
