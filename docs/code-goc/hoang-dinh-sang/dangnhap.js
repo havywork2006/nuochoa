@@ -9,7 +9,7 @@ function showAlert(message, type) {
   alertBox.className = "alert-box " + type;
 }
 
-// Chuyển đổi qua lại giữa Tab Đăng nhập và Đăng ký
+// Chuyển đổi qua lại giữa Tab Đăng nhập & Đăng ký
 function switchTab(tab) {
   const alertBox = document.getElementById("alert-message");
   if (alertBox) alertBox.className = "alert-box";
