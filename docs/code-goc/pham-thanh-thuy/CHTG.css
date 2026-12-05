@@ -109,7 +109,7 @@ button {
     font-family: 'Playfair Display', serif;
     font-size: 27px;
     font-weight: bold;
-    box-shadow: 0 5px 15px rgba(66, 10, 15, 0.2);
+    box-shadow: 0 5px 15px rgba(66, 10, 15, 0.2);//bo các góc
 }
 .logo-noi-dung span {
     display: block;
@@ -245,7 +245,6 @@ button {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-
 .noi-dung-banner p {
     max-width: 850px;
     margin: auto auto 50px;
@@ -254,7 +253,6 @@ button {
     line-height: 1.8;
     font-weight: 300;
 }
-
 /* Ô tìm kiếm */
 
 .khung-tim-kiem {
@@ -271,7 +269,6 @@ button {
     color: var(--vang-chinh);
     font-size: 20px;
 }
-
 .khung-tim-kiem input {
     width: 100%;
     height: 85px;
@@ -285,16 +282,13 @@ button {
     color: #333;
     transition: 0.3s;
 }
-
 .khung-tim-kiem input:focus {
     border-color: var(--vang-chinh);
     box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.15);
 }
-
 .khung-tim-kiem input::placeholder {
     color: #9CA3AF;
 }
-
 .nut-xoa {
     position: absolute;
     right: 20px;
@@ -305,12 +299,9 @@ button {
     color: #999;
     font-size: 20px;
 }
-
 .nut-xoa:hover {
     color: var(--do-nhat);
 }
-
-
 /* =====================================
    5. DANH MỤC LỌC
 ===================================== */
@@ -322,7 +313,6 @@ button {
     position: relative;
     z-index: 10;
 }
-
 .danh-sach-danh-muc {
     display: flex;
     align-items: center;
@@ -346,17 +336,14 @@ button {
     font-weight: 600;
     transition: 0.3s;
 }
-
 .nut-danh-muc i {
     margin-right: 7px;
     color: var(--vang-chinh);
 }
-
 .nut-danh-muc:hover {
     background: #FDF2F3;
     color: var(--do-nhat);
 }
-
 .nut-danh-muc.dang-chon {
     background: linear-gradient(
         135deg,
@@ -366,7 +353,6 @@ button {
     color: white;
     box-shadow: 0 5px 15px rgba(155, 27, 40, 0.25);
 }
-
 .nut-danh-muc.dang-chon i {
     color: var(--vang-nhat);
 }
