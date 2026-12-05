@@ -1,6 +1,6 @@
 
 /* ==============================
-   CAU HINH CHUNG
+   CAU HINH CHUNG ĐỊNH DẠNG CHO TOÀN BÀI
 ================================ */
 * {
     margin: 0;
@@ -70,7 +70,7 @@ h1, h2, h3 {
     color: #a31d2406;
     pointer-events: none;
 }
-
+//Khi di chuyển
 .hero > * {
     position: relative;
     animation: fadeUp 0.8s ease both;
