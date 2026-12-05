@@ -19,7 +19,7 @@
 /* 1. Ép lưới chính căn cao bằng nhau */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;//tạo 2 cột 
   gap: 30px;
   align-items: stretch; /* Ép 2 cột chính cao bằng nhau */
 }
@@ -42,7 +42,7 @@
   left: 0;
   width: 100%; 
   height: 100%; 
-  object-position: center;
+  object-position: center;//căn vị trí trung tâm
   border-radius: 28px;
 }
 
