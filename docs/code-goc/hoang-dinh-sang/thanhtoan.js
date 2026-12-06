@@ -1,5 +1,5 @@
 // thanhtoan.js - Trang Thanh toán: đọc giỏ hàng, kiểm tra thông tin giao hàng, lưu đơn hàng.
-// Đơn hàng lưu trong localStorage của trình duyệt (trang Thông tin tài khoản đọc để hiển thị).
+// Đơn hàng lưu trong localstorage của trình duyệt (trang Thông tin tài khoản đọc để hiển thị).
 (function () {
     "use strict";
 
