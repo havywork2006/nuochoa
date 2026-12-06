@@ -1,5 +1,5 @@
 // =====================================
-// 1. KHỞI TẠO CÁC THÀNH PHẦN
+// 1. KHỞI TẠO CÁC THÀNH PHẦN MẶC ĐỊNH
 // =====================================
 document.addEventListener("DOMContentLoaded", function () {
     const cacNutCauHoi = document.querySelectorAll(".accordion-header");
