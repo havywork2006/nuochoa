@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {//Dom-Lấy danh sác
     const thongBaoGui = document.getElementById("formToast");
 
     // =====================================
-    // 2. CHỨC NĂNG MỞ / ĐÓNG CÂU HỎI
+    // 2. CHỨC NĂNG MỞ / ĐÓNG CÂU HỎI//2 điều khiển trực tiếp các class .active và .dang-mo để kích hoạt hiệu ứng trượt max-height trong file CSS
     // =====================================
     cacNutCauHoi.forEach(function (nut) {// Gắn sự kiện lắng nghe khi người dùng click chuột vào tiêu đề đó
         nut.addEventListener("click", function () {
