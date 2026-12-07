@@ -1149,3 +1149,119 @@ flex-direction: row;
     .suggest-card { height: 260px; }
     .cart-toast { left: 12px; right: 12px; top: 12px; padding: 14px; }
 }
+/* =====================================================
+   4. PHẦN CHÂN TRANG (FOOTER)
+===================================================== */
+.chan-trang-web {
+  padding: 60px 20px 25px;
+  background: #171717;
+  color: #ffffff;
+}
+
+.cac-cot-chan-trang {
+  max-width: 1280px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  align-items: flex-start;
+}
+
+.cot-chan-trang {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-thuong-hieu-chan-trang {
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.chu-logo {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.chu-a-logo {
+  color: #A51D32;
+}
+
+.logo-nuoc-hoa {
+  color: #888888;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+.mo-ta-chan-trang {
+  max-width: 280px;
+  margin: 0 0 18px 0;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mang-xa-hoi {
+  display: flex;
+  gap: 15px;
+}
+
+.mang-xa-hoi a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #EEEEEE;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.mang-xa-hoi a:hover {
+  color: #A51D32;
+  transform: translateX(4px);
+}
+
+.tieu-de-chan-trang {
+  margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.danh-muc-chan-trang,
+.danh-sach-lien-he {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.danh-muc-chan-trang a,
+.danh-sach-lien-he a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #888888;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.danh-muc-chan-trang a:hover,
+.danh-sach-lien-he a:hover {
+  color: #A51D32;
+  transform: translateX(4px);
+}
+
+.ban-quyen {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Sửa đường kẻ chân trang hợp màu nền tối */
+  text-align: center;
+  color: #888888;
+  font-size: 14px;
+}
