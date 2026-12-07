@@ -3,11 +3,9 @@
   padding: 0;
   box-sizing: border-box;
 }
-
 [hidden] {
   display: none !important;
 }
-
 body {
   font-family: "Montserrat", sans-serif;
   color: #171717;
@@ -23,14 +21,12 @@ body {
   background: #fff;
   border-bottom: 1px solid #eee;
 }
-
 .tt-logo {
   color: #5c0a13;
   font-size: 22px;
   font-weight: 800;
   text-decoration: none;
 }
-
 .tt-quay-lai {
   color: #555;
   font-size: 14px;
@@ -43,13 +39,11 @@ body {
   margin: 0 auto;
   padding: 36px 20px 60px;
 }
-
 .tt-chinh h1 {
   color: #5c0a13;
   font-size: 32px;
   margin-bottom: 24px;
 }
-
 .tt-chinh h2 {
   color: #5c0a13;
   font-size: 18px;
@@ -62,14 +56,12 @@ body {
   gap: 24px;
   align-items: start;
 }
-
 .tt-khung {
   background: #fff;
   border: 1px solid #f0e3e3;
   border-radius: 18px;
   padding: 24px;
 }
-
 .tt-giua {
   display: flex;
   flex-direction: column;
@@ -82,13 +74,11 @@ body {
   display: flex;
   flex-direction: column;
 }
-
 #tt-form label {
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 6px;
 }
-
 #tt-form input[type="text"],
 #tt-form input[type="tel"],
 #tt-form textarea {
@@ -100,13 +90,11 @@ body {
   font: inherit;
   font-size: 14px;
 }
-
 #tt-form input:focus,
 #tt-form textarea:focus {
   outline: 2px solid #ad1f36;
   border-color: transparent;
 }
-
 #tt-form .tt-chon {
   display: flex;
   align-items: center;
@@ -114,9 +102,7 @@ body {
   font-weight: 500;
   font-size: 14px;
   margin-bottom: 10px;
-  cursor: pointer;
 }
-
 .tt-loi {
   color: #b71c1c;
   font-size: 13px;
@@ -138,11 +124,9 @@ body {
   text-decoration: none;
   cursor: pointer;
 }
-
 .tt-nut:hover {
   background: #5c0a13;
 }
-
 .tt-lien-ket {
   color: #ad1f36;
   font-size: 14px;
@@ -151,10 +135,7 @@ body {
 
 .tt-ds {
   list-style: none;
-  max-height: 360px;
-  overflow-y: auto;
 }
-
 .tt-ds li {
   display: flex;
   gap: 12px;
@@ -163,7 +144,6 @@ body {
   border-bottom: 1px solid #eee;
   font-size: 14px;
 }
-
 .tt-ds img {
   width: 56px;
   height: 56px;
@@ -171,11 +151,9 @@ body {
   border: 1px solid #eee;
   border-radius: 8px;
 }
-
 .tt-ds .tt-ten-sp {
   flex: 1;
 }
-
 .tt-ds small {
   display: block;
   color: #777;
@@ -187,7 +165,6 @@ body {
   padding-top: 12px;
   font-size: 14px;
 }
-
 .tt-tong {
   font-size: 18px;
   font-weight: 800;
