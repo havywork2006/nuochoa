@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {//DOM-Truy xuất to�
 btn.classList.remove("active");
                 });
 
-                this.classList.add("active");
+                this.classList.add("active");//Đổi Font chữ khắc
 
                 const selectedColor = this.getAttribute("data-color");
 
@@ -209,7 +209,7 @@ btn.classList.remove("active");
     // 7. ĐỒNG BỘ TẦNG HƯƠNG VỚI BẢNG CHI TIẾT
     // =================================================
 
-    function updateSummary() {
+    function updateSummary() {//Đồng bộ tầng hương
 
         if (summaryTop && topNoteSelect) {
             summaryTop.textContent = topNoteSelect.value;
