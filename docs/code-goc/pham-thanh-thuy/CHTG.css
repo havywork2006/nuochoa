@@ -254,7 +254,7 @@ button {
     font-weight: 300;
 }
 /* Ô tìm kiếm */
-
+//đặt ngay tâm điểm thị giác của Banner.
 .khung-tim-kiem {
     position: relative;
     max-width: 850px;
@@ -581,7 +581,7 @@ button {
 }
 
 /* Nội dung trả lời */
-
+//Hiệu ứng đóng/mở câu trả lời
 .accordion-content {
     max-height: 0;
     overflow: hidden;
