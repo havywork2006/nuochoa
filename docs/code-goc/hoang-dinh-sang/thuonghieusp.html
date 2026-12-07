@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thương Hiệu Nước Hoa</title>
+  
+  <!-- Font chữ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">  
+  <!-- File CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="thuong-hieu-nuoc-hoa">
+    
+    <!-- 1. KHỐI TIÊU ĐỀ TRANG -->
+    <div class="tieu-de-thuong-hieu">
+      <h2 class="tieu-de-chinh">THƯƠNG HIỆU NƯỚC HOA</h2> 
+      <p class="mo-ta-chung">Mỗi thương hiệu nước hoa đều có một câu chuyện độc đáo và một phong cách riêng biệt, mang đến cho người dùng trải nghiệm độc đáo và tinh tế trong mỗi tầng hương</p>
+    </div>
+
+    <!-- 2. KHỐI HIỂN THỊ THÔNG TIN & VIDEO NỀN THƯƠNG HIỆU -->
+    <div class="the-thuong-hieu"> 
+      
+      <!-- Video nền chạy ngầm -->
+      <video class="video-nen" autoplay loop muted playsinline id="video-nen-thuong-hieu"> <!-- id được sử dụng để tham chiếu đến phần tử video trong JavaScript -->
+        <source src="Videonen/Gucci.mp4" type="video/mp4">
+      </video>
+
+    </div>
+
+    <!-- 3. KHỐI THANH NÚT CHUYỂN TAB -->
+    <div class="thanh-chuyen-tab">
+      <button class="nut-tab dang-chon" data-brand="gucci">GUCCI</button> <!-- data-brand được sử dụng để xác định thương hiệu tương ứng với mỗi nút tab. Khi người dùng nhấp vào một nút tab, JavaScript sẽ sử dụng giá trị data-brand để hiển thị danh sách sản phẩm tương ứng với thương hiệu đó và ẩn các danh sách sản phẩm của các thương hiệu khác. -->
+      <button class="nut-tab" data-brand="chanel">CHANEL</button>
+      <button class="nut-tab" data-brand="dior">DIOR</button>
+      <button class="nut-tab" data-brand="tomford">TOM FORD</button>
+      <button class="nut-tab" data-brand="ysl">YSL</button>
+    </div>
+
+    <!-- 4. KHỐI DANH SÁCH SẢN PHẨM (NẰM DƯỚI THANH TAB) -->
+    <div class="khu-vuc-san-pham">
+      
+      <!-- SẢN PHẨM GUCCI -->
+      <div class="danh-sach-san-pham dang-chon" id="san-pham-gucci"> 
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/Gucci/GucciFloraEDT.webp" alt="Gucci Flora EDT">
+          </div>
+          <h4 class="ten-san-pham">Gucci Flora EDT</h4>
+          <p class="thong-so-san-pham">75ml • Eau de Toilette</p>
+          <span class="gia-san-pham">2.999.999 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/Gucci/GucciBloomEDT.webp" alt="Gucci Bloom EDT">
+          </div> 
+          <h4 class="ten-san-pham">Gucci Bloom EDT</h4>
+          <p class="thong-so-san-pham">100ml • Eau de Parfum</p>
+          <span class="gia-san-pham">4.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/Gucci/GucciBloomEDP.webp" alt="Gucci Guilty Pour Femme">
+          </div>
+          <h4 class="ten-san-pham">Gucci Guilty Pour Femme</h4>
+          <p class="thong-so-san-pham">90ml • Eau de Parfum</p>
+          <span class="gia-san-pham">3.600.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/Gucci/GucciBloomEDT.webp" alt="Gucci Bloom EDT">
+          </div> 
+          <h4 class="ten-san-pham">Gucci Bloom EDT</h4>
+          <p class="thong-so-san-pham">100ml • Eau de Parfum</p>
+          <span class="gia-san-pham">4.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/Gucci/GucciBloomEDT.webp" alt="Gucci Bloom EDT">
+          </div> 
+          <h4 class="ten-san-pham">Gucci Bloom EDT</h4>
+          <p class="thong-so-san-pham">100ml • Eau de Parfum</p>
+          <span class="gia-san-pham">4.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/Gucci/GucciBloomEDT.webp" alt="Gucci Bloom EDT">
+          </div> 
+          <h4 class="ten-san-pham">Gucci Bloom EDT</h4>
+          <p class="thong-so-san-pham">100ml • Eau de Parfum</p>
+          <span class="gia-san-pham">4.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SẢN PHẨM CHANEL -->
+      <div class="danh-sach-san-pham" id="san-pham-chanel">
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Chanel N°5 EDP 200ml/1.jpg" alt="Chanel N°5 Eau de Parfum">
+          </div>
+          <h4 class="ten-san-pham">Chanel N°5 Eau de Parfum</h4>
+          <p class="thong-so-san-pham">200ml • Iconic Fragrance</p>
+          <span class="gia-san-pham">8.900.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Chanel Coco Noir EDP 100ml/1.jpg" alt="Chanel Coco Noir EDP">
+          </div>
+          <h4 class="ten-san-pham">Chanel Coco Noir EDP</h4>
+          <p class="thong-so-san-pham">100ml • Iconic Fragrance</p>
+          <span class="gia-san-pham">5.800.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Chanel Chance Eau Fraiche EDT 100ml/1.jpg" alt="Chanel Chance Eau Fraiche EDT">
+          </div>
+          <h4 class="ten-san-pham">Chanel Chance Eau Fraiche EDT</h4>
+          <p class="thong-so-san-pham">100ml • Iconic Fragrance</p>
+          <span class="gia-san-pham">5.800.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Chanel Allure Sensuelle EDP 100ml/1.jpg" alt="Chanel Allure Sensuelle EDP">
+          </div>
+          <h4 class="ten-san-pham">Chanel Allure Sensuelle EDP</h4>
+          <p class="thong-so-san-pham">100ml • Iconic Fragrance</p>
+          <span class="gia-san-pham">5.900.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Chanel Coco Mademoiselle EDP 100ml/1.jpg" alt="Chanel Coco Mademoiselle EDP">
+          </div>
+          <h4 class="ten-san-pham">Chanel Coco Mademoiselle EDP</h4>
+          <p class="thong-so-san-pham">100ml • Intense EDP</p>
+          <span class="gia-san-pham">5.300.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Chanel Paris Deauville EDT 50ml/1.jpg" alt="Chanel Paris Deauville EDT">
+          </div>
+          <h4 class="ten-san-pham">Chanel Paris Deauville EDT</h4>
+          <p class="thong-so-san-pham">50ml • Intense EDT</p>
+          <span class="gia-san-pham">4.850.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SẢN PHẨM DIOR -->
+      <div class="danh-sach-san-pham" id="san-pham-dior">
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Dior/2.Dior Addict EDP (nữ)/2.1.jpg" alt="Dior Addict EDP">
+          </div>
+          <h4 class="ten-san-pham">Dior Addict EDP</h4>
+          <p class="thong-so-san-pham">100ml • Floral Bouquet</p>
+          <span class="gia-san-pham">2.800.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Dior/1.Miss Dior Blooming Bouquet(nữ)/1.3.webp" alt="Miss Dior Blooming Bouquet">
+          </div>
+          <h4 class="ten-san-pham">Miss Dior Blooming Bouquet</h4>
+          <p class="thong-so-san-pham">100ml • Floral Bouquet</p>
+          <span class="gia-san-pham">2.600.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Dior/3.Dolce Vita(nữ)/3.1.webp" alt="Dolce Vita">
+          </div>
+          <h4 class="ten-san-pham">Dolce Vita</h4>
+          <p class="thong-so-san-pham">100ml • Floral Bouquet</p>
+          <span class="gia-san-pham">2.900.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Dior/7.Poison Girl(nữ)/7.1.webp" alt="Poison Girl">
+          </div>
+          <h4 class="ten-san-pham">Poison Girl</h4>
+          <p class="thong-so-san-pham">100ml • Floral Bouquet</p>
+          <span class="gia-san-pham">3.700.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Dior/6.Pure Poison(nữ)/6.2.jpg" alt="Pure Poison">
+          </div>
+          <h4 class="ten-san-pham">Pure Poison</h4>
+          <p class="thong-so-san-pham">100ml • Grand Floral</p>
+          <span class="gia-san-pham">3.500.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Danh sách nước hoa/Dior/16.Sauvage EDT (nam)/16.1.webp" alt="Sauvage EDT">
+          </div>
+          <h4 class="ten-san-pham">Sauvage EDT</h4>
+          <p class="thong-so-san-pham">100ml • Grand Floral</p>
+          <span class="gia-san-pham">2.900.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SẢN PHẨM TOMFORD -->
+      <div class="danh-sach-san-pham" id="san-pham-tomford">
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/TomFord/bitter peach.jpg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/TomFord/bitter peach.jpg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/TomFord/bitter peach.jpg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/TomFord/bitter peach.jpg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/TomFord/white 1.jpg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham">
+            <img src="Anhsanpham/TomFord/velvet 4.jpeg" alt="Tom Ford Black Orchid">
+          </div>
+          <h4 class="ten-san-pham">Tom Ford Black Orchid</h4>
+          <p class="thong-so-san-pham">100ml • Luxury Unisex</p>
+          <span class="gia-san-pham">5.200.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SẢN PHẨM YSL -->
+      <div class="danh-sach-san-pham" id="san-pham-ysl">
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+
+        <div class="san-pham">
+          <div class="anh-san-pham"><span>YSL</span></div>
+          <h4 class="ten-san-pham">YSL Libre Eau de Parfum</h4>
+          <p class="thong-so-san-pham">90ml • Floral Lavender</p>
+          <span class="gia-san-pham">3.950.000 đ</span>
+          <div class="nhom-nut">
+            <button class=" nut-them-vao-gio-hang">Thêm vào giỏ hàng</button> <button class="nut-mua-ngay">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Nhúng file JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
