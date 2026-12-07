@@ -1,7 +1,7 @@
 // =====================================
 // 1. KHỞI TẠO CÁC THÀNH PHẦN MẶC ĐỊNH
 // =====================================
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {//Dom-Lấy danh sách các nút bấm, ô tìm kiếm, danh mục, câu hỏi và form để dùng chung cho toàn bộ file.
     const cacNutCauHoi = document.querySelectorAll(".accordion-header");
     const oTimKiem = document.getElementById("searchInput");
     const nutXoaTimKiem = document.getElementById("clearSearch");
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Hàm đặt lại tìm kiếm
-    window.resetSearch = function () {
+    window.resetSearch = function () {//giúp các nút bấm trong HTML (như nút "Xem tất cả câu hỏi" khi không có kết quả, hoặc nút Có / Không ở cuối mỗi câu trả lời)
         oTimKiem.value = "";
         nutXoaTimKiem.classList.add("an");
         thongBaoKhongCo.classList.add("an");
