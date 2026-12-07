@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {//DOM-Truy xuất toàn bộ ô nhập liệu, nút chọn font/màu, radio dung tích, thẻ <select> ẩn, 3 dropdown tầng hương và khung hiển thị tóm tắt.
 
     // =================================================
     // 1. KHAI BÁO CÁC PHẦN TỬ
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const engravedName = engraveInput.value.trim();
 
-        textOverlay.textContent = engravedName || "your name";
+        textOverlay.textContent = engravedName || "your name";//Khắc tên trực tiếp
 
         // Cập nhật bộ đếm ký tự
         if (engraveCounter) {
