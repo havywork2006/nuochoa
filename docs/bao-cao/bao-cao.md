@@ -31,7 +31,7 @@ Mục tiêu của dự án:
 
 ## Phạm vi
 
-Website thuộc nhóm **Front-End thuần**. Dự án không có backend, không có cơ sở dữ liệu, không có đăng nhập hay thanh toán thật. Toàn bộ giá, ưu đãi, mã giảm giá và thông tin liên hệ là **dữ liệu giả lập**. Website không thu thập hay lưu dữ liệu cá nhân thật.
+Website thuộc nhóm **Front-End thuần**. Dự án không có backend, không có cơ sở dữ liệu và không có thanh toán thật. Chức năng đăng ký, đăng nhập và thông tin tài khoản là **mô phỏng**: dữ liệu chỉ lưu trong trình duyệt của người dùng (mật khẩu được băm SHA-256, không lưu dạng chữ). Toàn bộ giá, ưu đãi, mã giảm giá và thông tin liên hệ là **dữ liệu giả lập**. Website không thu thập hay lưu dữ liệu cá nhân thật.
 
 # Phân tích người dùng và yêu cầu
 
@@ -75,11 +75,15 @@ Người mới mua nước hoa thường khó chọn giữa nhiều mùi hương
 ```
 index.html (Trang chủ)
 ├── pages/products.html ──► pages/product-detail.html?id=…
+├── pages/flashsale.html
+├── pages/custom.html (Custom nước hoa)
 ├── pages/calculator.html
 ├── pages/about.html
+├── pages/tintuc.html ──► pages/baiviet1.html … baiviet7.html
+├── pages/contact.html
 ├── pages/faq.html
-└── pages/contact.html
-(Giỏ hàng: cửa sổ modal dùng chung trên mọi trang)
+└── pages/dangnhap.html ──► pages/thongtintaikhoan.html
+(Giỏ hàng: cửa sổ modal dùng chung; Tìm kiếm: khung trượt xuống từ header, có trên mọi trang)
 ```
 
 ## Wireframe
@@ -115,12 +119,16 @@ Quyết định thiết kế chính:
 ```
 stamv-perfume/
 ├── index.html
-├── pages/        products, product-detail, calculator, about, faq, contact
+├── pages/        products, product-detail, calculator, about, faq, contact,
+│                 custom, flashsale, tintuc, baiviet1..7, dangnhap, thongtintaikhoan
 ├── assets/
 │   ├── css/      bootstrap-lite.css, style.css, style2.css, sanphamstyle.css,
-│   │             chitietsanpham.css, lienhestyle.css, cauhoi.css, app.css
+│   │             chitietsanpham.css, lienhestyle.css, cauhoi.css, app.css,
+│   │             chtg.css, cs.css, flashsale.css, tintuc.css, baiviet.css,
+│   │             dangnhap.css, thongtintaikhoan.css, timkiem.css, site-chrome.css
 │   ├── js/       jquery, bootstrap bundle, core, main, home, brand-tabs, products,
-│   │             product-detail, calculator, validation, contact
+│   │             product-detail, calculator, validation, contact, chtg, cs,
+│   │             flashsale, tintuc, dangnhap, thongtintaikhoan, timkiem
 │   ├── data/     products.json (100 bản ghi), home.json (25 sản phẩm trang chủ)
 │   ├── video/    video nền theo thương hiệu (5 file mp4)
 │   └── images/
@@ -144,7 +152,7 @@ Cấu trúc bám theo thư mục đề xuất của đề bài; HTML, CSS và Ja
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Một `<main>`, một `<h1>` trên mỗi trang | Đạt (đã kiểm tra trên 7 trang) |
+| Một `<main>`, một `<h1>` trên mỗi trang | Đạt trên 7 trang đầu; các trang thêm sau (Flash Sale, Custom, Tin tức, tài khoản…) nhóm cần kiểm tra lại |
 | Thẻ `alt` cho ảnh có nội dung | Đạt |
 | `label` liên kết với từng ô nhập | Đạt |
 | Nút dùng `<button>`, liên kết dùng `<a>` | Đạt |
@@ -240,6 +248,22 @@ Trang liên hệ (`validation.js` + `contact.js`) có sáu trường: họ tên,
 - Khi gửi sai, con trỏ nhảy tới trường lỗi đầu tiên; khi đúng hiện thông báo thành công bằng alert của Bootstrap.
 - Biểu mẫu chỉ kiểm tra và hiển thị kết quả, **không gửi hay lưu** dữ liệu; trang nhắc người dùng không nhập thông tin cá nhân thật.
 
+## Các trang do từng thành viên thiết kế và cách tích hợp
+
+Sau khi có bộ khung chung, các thành viên làm riêng phần giao diện (HTML, CSS) của từng trang. Nhóm ghép các trang này vào website chính theo quy tắc: **giữ nguyên HTML và CSS của thành viên**, thay phần đầu trang và chân trang bằng bản chung (menu thống nhất, giỏ hàng, tìm kiếm), sửa lại mọi đường dẫn liên kết và ảnh. Chỗ nào thành viên chưa có file JavaScript thì nhóm viết bổ sung; chỗ có sẵn thì giữ nguyên và chỉ thêm các đoạn có đánh dấu `[TÍCH HỢP]`.
+
+| Trang | Chức năng chính |
+|---|---|
+| Flash Sale (`flashsale.html`) | 4 khung giờ mỗi ngày (08:00, 12:00, 16:00, 20:00), đồng hồ đếm ngược, lọc theo khung giờ, sắp xếp, thanh "đã bán", bấm vào sản phẩm để xem chi tiết, thêm vào giỏ với đúng giá Flash Sale |
+| Custom nước hoa (`custom.html`) | Chọn tầng hương đầu, giữa, cuối; khắc tên lên chai (kiểu chữ, màu chữ); chọn dung tích; giá cập nhật theo dung tích; thêm vào giỏ |
+| Câu hỏi thường gặp (`faq.html`) | Trang câu hỏi thường gặp do nhóm thiết kế, xử lý bằng `chtg.js` |
+| Đăng nhập, đăng ký (`dangnhap.html`) | Chuyển tab; kiểm tra họ tên, email, mật khẩu tối thiểu 6 ký tự, xác nhận mật khẩu, email trùng; ghi nhớ đăng nhập; mật khẩu băm SHA-256 |
+| Thông tin tài khoản (`thongtintaikhoan.html`) | Xem và đổi họ tên, thêm hoặc sửa địa chỉ, bật tắt email ưu đãi, mục đơn hàng, đăng xuất; chưa đăng nhập thì chuyển về trang đăng nhập |
+| Tin tức (`tintuc.html`) và 7 bài viết | Bài nổi bật, lọc theo chuyên mục (Cẩm nang, Xu hướng, Review), phân trang 6 bài mỗi trang; bài viết có mục lục, bảng, khung mẹo và bài liên quan |
+| Tìm kiếm trên header (`timkiem.js`) | Bấm kính lúp để mở khung tìm kiếm; gợi ý tối đa 5 sản phẩm khi gõ; ở trang Sản phẩm lọc ngay, ở trang khác chuyển sang `products.html?q=…` |
+
+Mỗi trang trên đều có kiểm thử tự động ở `tests/smoke.html`.
+
 ## Giỏ hàng và jQuery
 
 Giỏ hàng lưu trong `localStorage` (có xử lý trường hợp trình duyệt chặn lưu trữ), mở bằng modal Bootstrap trên mọi trang, cho phép tăng, giảm, xóa và hiển thị tạm tính. Khi giỏ thay đổi, mã phát sự kiện `cart:changed` để huy hiệu và modal tự cập nhật.
@@ -253,7 +277,7 @@ jQuery được dùng ở các xử lý có ý nghĩa: gọi AJAX (`$.ajax`), d�
 Nhóm xây dựng hai bộ kiểm thử chạy ngay trên trình duyệt và có thể mở lại bất kỳ lúc nào qua máy chủ cục bộ:
 
 - `tests/unit.html`: **31 test** cho công cụ tính giá, hàm kiểm tra biểu mẫu và hàm tiện ích.
-- `tests/smoke.html`: **28 test** thao tác giao diện thật (tab thương hiệu, tìm kiếm, lọc theo giá/loại/thương hiệu, sắp xếp, phân trang, trang chi tiết, giỏ hàng, công cụ tính, biểu mẫu).
+- `tests/smoke.html`: **79 test** thao tác giao diện thật (tab thương hiệu, tìm kiếm, lọc theo giá/loại/thương hiệu, sắp xếp, phân trang, trang chi tiết, giỏ hàng, công cụ tính, biểu mẫu, và các trang thêm sau: câu hỏi thường gặp, Custom, Flash Sale, đăng ký và đăng nhập, thông tin tài khoản, tìm kiếm trên header, Tin tức và bài viết).
 
 Bảng test case đầy đủ nằm ở `docs/TESTCASES.md`. Một số trường hợp tiêu biểu:
 
@@ -275,7 +299,7 @@ Bảng test case đầy đủ nằm ở `docs/TESTCASES.md`. Một số trườn
 
 ## Kết quả
 
-Khi chạy trên trình duyệt Microsoft Edge (chế độ không giao diện), **31/31 test logic và 28/28 test giao diện đều đạt**. Ngoài ra đã kiểm tra: toàn bộ liên kết và ảnh nội bộ không bị hỏng, các trang không tràn ngang ở 360px và 768px (đã bổ sung responsive cho footer, bộ lọc, đánh giá và trang giới thiệu), và máy chủ cục bộ chặn truy cập ra ngoài thư mục dự án.
+Khi chạy trên trình duyệt Microsoft Edge (chế độ không giao diện), **31/31 test logic và 79/79 test giao diện đều đạt** (lần chạy gần nhất sau khi thêm trang Tin tức). Ngoài ra đã kiểm tra: toàn bộ liên kết và ảnh nội bộ không bị hỏng, các trang không tràn ngang ở 360px và 768px (đã bổ sung responsive cho footer, bộ lọc, đánh giá và trang giới thiệu), và máy chủ cục bộ chặn truy cập ra ngoài thư mục dự án.
 
 Trong quá trình làm, nhóm gặp và sửa các lỗi sau:
 
@@ -288,6 +312,11 @@ Trong quá trình làm, nhóm gặp và sửa các lỗi sau:
 | Trang chi tiết hiển thị giá chai 50ml thay vì giá niêm yết vì ô dung tích mặc định là 50ml | Đặt mặc định 100ml |
 | Footer, bộ lọc, khối đánh giá và trang giới thiệu bị tràn ngang trên điện thoại (360px) | Bổ sung quy tắc responsive trong `app.css` |
 | Cấu hình Nginx chặn thư mục `tests/`, `docs/` có thể bị bỏ qua vì thứ tự khớp `location` | Đưa khối chặn lên trước các khối khớp theo đuôi file |
+| Chính sách bảo mật của server không cho chạy script nội tuyến và `onclick=`, nhưng HTML các thành viên gửi có dùng | Chuyển sang gắn sự kiện bằng `addEventListener` trong file JavaScript riêng, dùng thuộc tính `data-*` thay cho tham số gọi hàm |
+| Chữ ở menu bị gạch chân trên trang Custom dù đã sửa CSS | Nguyên nhân là trình duyệt giữ bản cũ của file CSS (server cache 7 ngày); thêm số phiên bản vào địa chỉ file (`?v=…`) mỗi khi sửa |
+| Phần nút "Thêm vào giỏ" của trang Flash Sale bị đếm trùng với nút của thẻ sản phẩm thường | Cho mã dùng chung bỏ qua nút không nằm trong thẻ sản phẩm; Flash Sale tự xử lý giá riêng |
+| Deploy tự động báo lỗi `Permission denied (publickey)` từ 26/11 | Web đã chuyển sang máy chủ mới nhưng thông tin kết nối trong GitHub Secrets còn trỏ về máy cũ; cập nhật địa chỉ, cổng và mã nhận diện máy chủ |
+| Sau khi sửa vẫn báo lỗi mã 23 vì không đọc được thư mục hệ thống `lost+found` | Thêm `--exclude 'lost+found'` vào quy trình deploy |
 
 ## Kiểm thử thủ công (nhóm tự điền)
 
@@ -305,7 +334,7 @@ Trong quá trình làm, nhóm gặp và sửa các lỗi sau:
 
 Mã nguồn được quản lý trên GitHub (`havywork2006/nuochoa`), nhánh `main`. Quy ước làm việc nhóm nằm ở `CONTRIBUTING.md`: mỗi tính năng một nhánh `feature/...`, mở Pull Request và có người review; commit message dạng câu mệnh lệnh mô tả hành động (ví dụ "Add price range filter to products page").
 
-Lịch sử hiện có 12 commit khởi tạo, tách theo từng nhóm thay đổi (dữ liệu, CSS, JavaScript, HTML, kiểm thử, tài liệu).
+Lịch sử hiện có hơn 60 commit, tách theo từng nhóm thay đổi (dữ liệu, giao diện, JavaScript, kiểm thử, tài liệu, triển khai). Phần lớn commit được tạo từ một tài khoản GitHub của nhóm (`havywork2006`), nên số commit theo từng người trong bảng dưới cần nhóm đối chiếu và giải trình lại cho đúng thực tế đóng góp.
 
 | Thành viên | Số commit | Nội dung đóng góp chính |
 |---|---|---|
@@ -326,6 +355,8 @@ Website là file tĩnh nên chỉ cần máy chủ web. Nhóm triển khai trên
 
 URL website: https://nuochoa.demoproject.io.vn (máy chủ do người quản lý Zafago cung cấp; trang có `noindex` nên không xuất hiện trên Google, nhưng giảng viên vẫn mở bình thường).
 
+**Sự cố triển khai ngày 26/11.** Ngày 25/11 người quản lý chuyển website sang máy chủ mới, trong khi thông tin kết nối lưu trên GitHub vẫn trỏ về máy cũ, nên lần deploy ngày 26/11 báo lỗi `Permission denied (publickey)`. Nhóm đọc log để xác định nguyên nhân (máy chủ từ chối khóa SSH), cập nhật ba thông tin kết nối (`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_KNOWN_HOSTS`) và thêm loại trừ thư mục `lost+found`. Sau đó deploy chạy thành công và các trang mới đã lên web. Bài học: máy chủ và kho mã do hai bên quản lý; khóa riêng không thay đổi nhưng phải khai báo đúng nơi cần đăng nhập, và phải đọc log trước khi đoán nguyên nhân.
+
 # Ý tưởng và cơ hội phát triển
 
 **Giá trị mang lại:** giúp người mới tìm nhanh bằng bộ lọc, biết trước tổng tiền bằng công cụ tính giá và nhận gợi ý qua biểu mẫu tư vấn.
@@ -343,11 +374,14 @@ TODO: nhóm bổ sung minh chứng cho giá trị sử dụng (khảo sát nhanh
 
 - Giá, giảm giá, mã giảm giá và thông tin liên hệ là dữ liệu giả lập; hệ số giá chai 50ml (60%) là giả định của nhóm.
 - Phân loại nam/nữ/unisex trong `products.json` do nhóm tự gán theo tên sản phẩm nên chưa phải phân loại chính thức của hãng.
-- Header và footer được lặp ở 7 file HTML nên khi đổi menu phải sửa cả 7 trang.
+- Header và footer được lặp ở nhiều file HTML (19 trang) nên khi đổi menu phải sửa tất cả các trang.
 - Hai tab Tom Ford và YSL ở khối thương hiệu của trang chủ vẫn là nội dung tạm của bản thiết kế đầu (3 thẻ giống nhau, YSL chưa có ảnh); nhóm cần thay bằng sản phẩm thật.
-- Một số mục trong menu (Flash Sale, Tin tức, chính sách giao hàng/đổi trả, điều khoản) chưa có trang riêng nên đang trỏ về trang gần nhất.
+- Các mục chính sách giao hàng, đổi trả và điều khoản chưa có trang riêng; liên kết này đang trỏ về trang câu hỏi thường gặp.
+- Trang Tin tức chỉ có 6 bài nên thanh phân trang tự ẩn; mục "Đơn hàng" ở trang tài khoản luôn trống vì website chưa có bước đặt hàng.
+- Nhiều trang (Flash Sale, Tin tức, đăng nhập, thông tin tài khoản) có phần JavaScript do nhóm viết bổ sung vì thành viên chỉ gửi HTML và CSS; cần ghi rõ khi giải trình đóng góp.
 - Ảnh sản phẩm thu thập từ Internet, thuộc quyền của chủ sở hữu và chỉ dùng cho mục đích học tập.
-- Giỏ hàng chỉ lưu trong trình duyệt; chưa có đăng nhập, thanh toán và đồng bộ giữa các thiết bị.
+- Giỏ hàng và tài khoản chỉ lưu trong trình duyệt nên đổi trình duyệt hoặc xóa dữ liệu duyệt web là mất; chưa có thanh toán và đồng bộ giữa các thiết bị. Nút đăng nhập bằng Google, Facebook và "Đăng xuất khỏi tất cả thiết bị" chỉ mang tính minh họa.
+- Bộ lọc "Loại sản phẩm" (nam, nữ, unisex) ở bản giao diện gốc của nhóm chưa lọc chính xác vì thẻ sản phẩm không ghi giới tính.
 - Chưa đo Lighthouse và chưa kiểm thử với trình đọc màn hình.
 
 # Phân công và tự đánh giá đóng góp
@@ -381,4 +415,4 @@ TODO: mỗi thành viên bổ sung phần mình đã tự viết hoặc tự s�
 
 # Kết luận
 
-Dự án đã hoàn thành website STAMV Perfume gồm 7 trang liên kết, thống nhất phong cách, đáp ứng trên ba kích thước màn hình, có đầy đủ nhóm chức năng theo yêu cầu: tải dữ liệu JSON bằng AJAX, tìm kiếm, lọc, sắp xếp, phân trang, công cụ tính giá, kiểm tra biểu mẫu và giỏ hàng; sử dụng đúng phạm vi Bootstrap 4 và jQuery; có bộ kiểm thử tự động đạt toàn bộ. Điểm cần hoàn thiện trước khi nộp là điền thông tin nhóm, minh chứng đóng góp trên Git, kết quả kiểm thử thủ công, wireframe và URL triển khai.
+Dự án đã hoàn thành website STAMV Perfume gồm 19 trang HTML liên kết (trang chủ, sản phẩm, chi tiết, Flash Sale, Custom nước hoa, công cụ tính giá, giới thiệu, Tin tức và 7 bài viết, liên hệ, câu hỏi thường gặp, đăng nhập và thông tin tài khoản), thống nhất phong cách, có đầy đủ nhóm chức năng theo yêu cầu: tải dữ liệu JSON bằng AJAX, tìm kiếm, lọc, sắp xếp, phân trang, công cụ tính giá, kiểm tra biểu mẫu và giỏ hàng; sử dụng đúng phạm vi Bootstrap 4 và jQuery; có bộ kiểm thử tự động đạt toàn bộ (31/31 và 79/79); đã triển khai và chạy trên máy chủ thật với quy trình deploy tự động. Điểm cần hoàn thiện trước khi nộp là điền thông tin nhóm, minh chứng đóng góp trên Git, kết quả kiểm thử thủ công, wireframe và URL triển khai.

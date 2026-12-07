@@ -30,7 +30,7 @@ jobs:
       - name: Kiểm tra liên kết nội bộ không bị hỏng
         run: |
           missing=0
-          for f in index.html pages/*.html; do
+          for f in *.html; do
             dir=$(dirname "$f")
             for ref in $(grep -oE '(href|src)="[^"#:?]+' "$f" | sed -E 's/^(href|src)="//' | grep -vE '^(https?|mailto|tel|data)'); do
               if [ ! -e "$dir/$ref" ]; then echo "THIẾU: $f -> $ref"; missing=1; fi

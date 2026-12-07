@@ -1,0 +1,696 @@
+<!DOCTYPE HTML>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu hỏi thường gặp | STAMV Perfume</title>
+    <meta name="description" content="Giải đáp thắc mắc về thẻ thành viên VIP, bí quyết mùi hương, đặt hàng, thanh toán và bảo hành tại STAMV Perfume (nội dung mô phỏng).">
+    <!-- Font chữ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- File CSS -->
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="css/bootstrap-lite.css">
+    <link rel="stylesheet" href="css/chtg.css?v=20261123">
+    <link rel="stylesheet" href="css/chtg-extra.css">
+    <link rel="stylesheet" href="css/site-chrome.css?v=20261122">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/timkiem.css?v=20261127" />
+</head>
+<body data-root="">
+    <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN </span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG - CHẤT LƯỢNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
+    </div>
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+      <!-- LOGO -->
+
+      <div class="logo">
+        <a href="index.html">
+          <!-- bấm logo quay lại trang chủ -- -->
+          <img src="images/logo.jpg" alt="PerfumeShop" />
+        </a>
+      </div>
+
+      <!-- MENU -->
+      <nav class="main-menu collapse" id="main-menu">
+        <a href="index.html" > Trang chủ </a>
+
+        <a href="aboutus.html"> Giới thiệu </a>
+
+        <a href="product.html"> Sản phẩm </a>
+
+        <a href="flashsale.html"> Flash Sale </a>
+
+        <a href="tintuc.html">
+          Tin tức
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
+        <a href="lienhe.html"> Liên hệ </a>
+
+        <a href="cauhoi.html" class="active"> Câu hỏi thường gặp </a>
+      </nav>
+
+      <!-- CÁC NÚT BÊN PHẢI -->
+      <button type="button" class="nav-toggle" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Mở menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <div class="header-actions">
+        <a href="custom.html" class="fragrance-button">
+      
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span>
+            Custom<br />
+            Nước hoa
+          </span>
+        </a>
+
+        <a href="product.html?focus=search" class="action-icon" aria-label="Tìm kiếm sản phẩm">
+          <i class="fa-solid fa-magnifying-glass"></i></a>
+<a href="dangnhap.html" class="action-icon" aria-label="Tài khoản">
+          <i class="fa-regular fa-user"></i> 
+        </a>
+
+        <a href="#" class="action-icon cart-icon js-open-cart" role="button" aria-label="Giỏ hàng">
+          <i class="fa-solid fa-bag-shopping"></i>
+           
+
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+    <!-- BANNER CHÍNH -->
+    <section class="banner-chinh">
+        <div class="lop-anh-nen"></div>
+        <div class="noi-dung-banner">
+            <div class="nhan-banner">
+                <i class="fa-solid fa-crown"></i>
+                TRUNG TÂM HỖ TRỢ KHÁCH HÀNG CAO CẤP
+            </div>
+            <h1>
+                Giải Đáp Thắc Mắc Cùng
+                <span>STAMV Perfume</span>
+            </h1>
+            <p>
+                Tìm hiểu thêm về sản phẩm nước hoa cao cấp, quyền lợi thành viên VIP,
+                chính sách bảo hành mùi hương 100% và bí quyết lưu hương đỉnh cao.
+            </p>
+            <!-- Ô TÌM KIẾM -->
+            <div class="khung-tim-kiem">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Nhập từ khóa tìm kiếm (vd: Thẻ VIP, Đổi trả, EDP/EDT, Giao hỏa tốc...)"
+                >
+                <button type="button" id="clearSearch" class="nut-xoa an" aria-label="Xóa từ khóa tìm kiếm">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- DANH MỤC LỌC -->
+    <section class="khu-vuc-danh-muc">
+        <div class="danh-sach-danh-muc">
+            <button type="button" class="nut-danh-muc dang-chon" data-cat="all">
+                <i class="fa-solid fa-shapes"></i>
+                Tất cả
+            </button>
+            <button type="button" class="nut-danh-muc" data-cat="thanh-vien">
+                <i class="fa-solid fa-id-card"></i>
+                Thành viên VIP
+            </button>
+            <button type="button" class="nut-danh-muc" data-cat="meo-nuoc-hoa">
+                <i class="fa-solid fa-spray-can-sparkles"></i>
+                Bí quyết mùi hương
+            </button>
+            <button type="button" class="nut-danh-muc" data-cat="dat-hang">
+                <i class="fa-solid fa-truck-fast"></i>
+                Đặt hàng & Giao 2H
+            </button>
+            <button type="button" class="nut-danh-muc" data-cat="thanh-toan">
+                <i class="fa-solid fa-credit-card"></i>
+                Thanh toán & Trả góp
+            </button>
+            <button type="button" class="nut-danh-muc" data-cat="bao-hanh">
+                <i class="fa-solid fa-shield-halved"></i>
+                Bảo hành chính hãng
+            </button>
+        </div>
+    </section>
+    <!-- NỘI DUNG CÂU HỎI -->
+    <main class="noi-dung-chinh" id="main">
+        <div id="faqContainer">
+            <!-- DANH MỤC 1: THÀNH VIÊN VIP -->
+            <section class="faq-category" data-category="thanh-vien" id="vip-section">
+                <div class="banner-danh-muc banner-do">
+                    <div class="thong-tin-danh-muc">
+                        <span>CÂU LẠC BỘ ĐẶC QUYỀN STAMV</span>
+                        <h2>Hỏi Đáp Thẻ Thành Viên & Quyền Lợi VIP</h2>
+                        <p>
+                            Tích lũy điểm thưởng trên từng giọt hương, tận hưởng dịch vụ
+                            độc quyền và quà tặng cao cấp nhân dịp đặc biệt.
+                        </p>
+                    </div>
+                    <img
+                        src="images/faq-vip.jpg"
+                        alt="Sản phẩm nước hoa STAMV"
+                    >
+                </div>
+                <div class="danh-sach-cau-hoi">
+                    <!-- CÂU HỎI 1 -->
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">01</span>
+                                Làm sao để đăng ký và sở hữu thẻ thành viên STAMV?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p>
+                                    <strong>Điều kiện cấp thẻ thành viên:</strong>
+                                    Ngay khi khách hàng mua hàng trên hệ thống cửa hàng STAMV
+                                    sẽ được tự động cấp thẻ thành viên thông qua Số Điện Thoại.
+                                </p>
+                                <p class="ghi-chu">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    Không cần mang thẻ cứng vật lý, tích điểm tiện lợi
+                                    qua ứng dụng và Zalo OA.
+                                </p>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (124)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CÂU HỎI 2 -->
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">02</span>
+                                Các hạng thẻ VIP và mức chiết khấu áp dụng như thế nào?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p>
+                                    STAMV Perfume chia thành 3 mốc ưu đãi độc quyền
+                                    dựa trên tổng chi tiêu tích lũy năm:
+                                </p>
+                                <div class="danh-sach-hang-the">
+                                    <div class="hang-the">
+                                        <span>THÀNH VIÊN BẠC</span>
+                                        <strong>Chi tiêu trên 5 triệu</strong>
+                                        <p>Giảm 5% mọi đơn hàng</p>
+                                    </div>
+                                    <div class="hang-the hang-the-vang">
+                                        <span>THÀNH VIÊN VÀNG</span>
+                                        <strong>Chi tiêu trên 20 triệu</strong>
+                                        <p>Giảm 10% + Quà sinh nhật 1.000k</p>
+                                    </div>
+                                    <div class="hang-the hang-the-kim-cuong">
+                                        <span>THÀNH VIÊN KIM CƯƠNG</span>
+                                        <strong>Chi tiêu trên 50 triệu</strong>
+                                        <p>Giảm 15% + Phục vụ thử hương 1:1</p>
+                                    </div>
+                                </div>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (89)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CÂU HỎI 3 -->
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">03</span>
+                                Dịch vụ thử hương nước hoa tận nơi là gì?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p>
+                                    <strong>Đặc quyền dành riêng cho khách hàng hạng Thành Viên Kim Cương:</strong>
+                                    Chuyên gia nước hoa của STAMV sẽ đến trực tiếp không gian riêng
+                                    của quý khách cùng bộ sưu tập mẫu thử nước hoa cao cấp độc bản
+                                    để quý khách trải nghiệm mùi hương riêng tư nhất.
+                                </p>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (56)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- DANH MỤC 2: BÍ QUYẾT MÙI HƯƠNG -->
+            <section class="faq-category" data-category="meo-nuoc-hoa" id="perfume-tips">
+                <div class="banner-danh-muc banner-sang">
+                    <div class="thong-tin-danh-muc">
+                        <span>NGHỆ THUẬT MÙI HƯƠNG</span>
+                        <h2>Bí Quyết Mùi Hương & Cách Bảo Quản</h2>
+                        <p>
+                            Hướng dẫn chi tiết từ nghệ nhân mùi hương giúp bạn lưu giữ
+                            hương thơm bền lâu 12+ giờ và hiểu rõ bản chất từng dòng nước hoa.
+                        </p>
+                    </div>
+                    <img
+                        src="images/faq-tips.jpg"
+                        alt="Nước hoa và hoa hồng"
+                    >
+                </div>
+                <div class="danh-sach-cau-hoi">
+                    <!-- CÂU HỎI 1 -->
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">01</span>
+                                Cách xịt nước hoa đúng chuẩn để giữ hương thơm kéo dài trên 12 giờ?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p><strong>4 nguyên tắc lưu hương đỉnh cao từ STAMV:</strong></p>
+                                <ul class="danh-sach-goi-y">
+                                    <li>
+                                        <strong>Dưỡng ẩm trước khi xịt:</strong>
+                                        Thoa một lớp dưỡng thể không mùi hoặc Vaseline lên các điểm mạch
+                                        (cổ tay, sau tai, hõm ngực). Nước hoa bám cực tốt trên nền da ẩm.
+                                    </li>
+                                    <li>
+                                        <strong>Tuyệt đối không chà xát cổ tay:</strong>
+                                        Hành động chà xát sẽ làm gãy các phân tử hương đầu,
+                                        khiến nước hoa biến đổi mùi và nhanh bay hương.
+                                    </li>
+                                    <li>
+                                        <strong>Xịt lên quần áo/tóc:</strong>
+                                        Sợi vải giữ hương lâu hơn da khô.
+                                        Nên thử trước ra góc ẩn để tránh ố màu vải sáng.
+                                    </li>
+                                </ul>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (210)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CÂU HỎI 2 -->
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">02</span>
+                                Sự khác biệt giữa nồng độ EDP, EDT và Tinh Chất Nước Hoa?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <div class="danh-sach-nong-do">
+                                    <div class="muc-nong-do">
+                                        <h4>EDT (Nước Hoa)</h4>
+                                        <p>Nồng độ 5-15% tinh dầu. Tươi mát, nhẹ nhàng.</p>
+                                        <strong>Độ lưu hương 4 - 6 giờ</strong>
+                                    </div>
+                                    <div class="muc-nong-do">
+                                        <h4>EDP (Nước Hoa Đậm Đặc)</h4>
+                                        <p>Nồng độ 15-20% tinh dầu. Đậm đà, nồng nàn.</p>
+                                        <strong>Độ lưu hương 8 - 12 giờ</strong>
+                                    </div>
+                                    <div class="muc-nong-do muc-dac-biet">
+                                        <h4>Tinh Chất Nước Hoa</h4>
+                                        <p>Nồng độ 20-40% tinh dầu nguyên chất. Đỉnh cao nước hoa độc bản.</p>
+                                        <strong>Lưu hương trên 12 - 24 giờ</strong>
+                                    </div>
+                                </div>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (175)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- DANH MỤC 3: ĐẶT HÀNG -->
+            <section class="faq-category" data-category="dat-hang">
+                <div class="tieu-de-danh-muc">
+                    <div class="bieu-tuong-danh-muc">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h2>Đặt Hàng & Giao Hàng Hỏa Tốc</h2>
+                </div>
+                <div class="danh-sach-cau-hoi">
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">01</span>
+                                STAMV có dịch vụ giao hàng hỏa tốc trong 2H không?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p>
+                                    Có! STAMV cung cấp dịch vụ <strong>Giao Hàng Hỏa Tốc 2 Giờ</strong>
+                                    tại khu vực Nội thành Hà Nội & TP. Hồ Chí Minh.
+                                    Các đơn hàng đặt trước 17h00 sẽ được giao tận tay quý khách ngay trong ngày
+                                    với quy trình bảo bọc nẹp xốp chống xước cao cấp.
+                                </p>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (98)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- DANH MỤC 4: THANH TOÁN -->
+            <section class="faq-category" data-category="thanh-toan">
+                <div class="tieu-de-danh-muc">
+                    <div class="bieu-tuong-danh-muc">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h2>Thanh Toán & Trả Góp</h2>
+                </div>
+                <div class="danh-sach-cau-hoi">
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">01</span>
+                                Các hình thức thanh toán được hỗ trợ tại STAMV Perfume?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p>Quý khách có thể lựa chọn linh hoạt:</p>
+                                <ul class="danh-sach-goi-y">
+                                    <li>Thanh toán tiền mặt khi nhận hàng (COD).</li>
+                                    <li>Chuyển khoản ngân hàng bằng mã QR nhanh 24/7.</li>
+                                    <li>Thẻ Visa, Mastercard, JCB, AMEX.</li>
+                                    <li>Trả góp 0% lãi suất qua thẻ tín dụng.</li>
+                                </ul>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (112)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- DANH MỤC 5: BẢO HÀNH -->
+            <section class="faq-category" data-category="bao-hanh">
+                <div class="tieu-de-danh-muc">
+                    <div class="bieu-tuong-danh-muc">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2>Chính Sách Bảo Hành & Đổi Trả</h2>
+                </div>
+                <div class="danh-sach-cau-hoi">
+                    <div class="faq-item">
+                        <button type="button" class="accordion-header" aria-expanded="false">
+                            <span class="noi-dung-cau-hoi">
+                                <span class="so-cau-hoi">01</span>
+                                Cam kết chính hãng và bảo hành mùi hương 30 ngày áp dụng ra sao?
+                            </span>
+                            <span class="nut-mo-rong">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="noi-dung-tra-loi">
+                                <p>
+                                    <strong>Cam kết đền bù 200%:</strong>
+                                    STAMV cam kết 100% sản phẩm phân phối là chính hãng
+                                    có tem chống hàng giả độc quyền.
+                                    Nếu phát hiện sản phẩm bị biến chất mùi trong 30 ngày,
+                                    quý khách được <strong>Đổi Mới 1-1 Miễn Phí</strong> tận nhà.
+                                </p>
+                                <div class="phan-hoi">
+                                    <span>Câu trả lời này có hữu ích không?</span>
+                                    <button type="button" class="feedback-btn" data-vote="up">
+                                        <i class="fa-regular fa-thumbs-up"></i>
+                                        Có (280)
+                                    </button>
+                                    <button type="button" class="feedback-btn" data-vote="down">
+                                        <i class="fa-regular fa-thumbs-down"></i>
+                                        Không
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- KHÔNG TÌM THẤY KẾT QUẢ -->
+        <div id="noResults" class="khong-co-ket-qua an">
+            <div class="bieu-tuong-tim-kiem">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3>Không tìm thấy câu hỏi phù hợp</h3>
+            <p>
+                Bạn có thể thử tìm với từ khóa ngắn hơn hoặc gửi câu hỏi trực tiếp bên dưới.
+            </p>
+            <button type="button" id="resetSearch" class="nut-do">
+                <i class="fa-solid fa-rotate-left"></i>
+                Đặt lại tìm kiếm
+            </button>
+        </div>
+        <!-- FORM GỬI CÂU HỎI -->
+        <section id="ask-form" class="khu-vuc-gui-cau-hoi">
+            <div class="thong-tin-lien-he">
+                <span>DỊCH VỤ CHĂM SÓC KHÁCH HÀNG STAMV</span>
+                <h2>Gửi Câu Hỏi Trực Tiếp</h2>
+                <p>
+                    Nếu bạn có thắc mắc riêng về phối hương, đặt hàng riêng biệt cho doanh nghiệp
+                    hoặc sự kiện, hãy để lại thông tin. Chuyên viên STAMV sẽ phản hồi trong vòng 15 phút.
+                </p>
+                <div class="thong-tin-ho-tro">
+                    <div>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Thời gian phản hồi: 8:00 - 22:00 Hàng ngày</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-gem"></i>
+                        <span>Tư vấn mùi hương 1:1 theo phong cách cá nhân</span>
+                    </div>
+                </div>
+            </div>
+            <!-- FORM -->
+            <form id="faqForm" class="bieu-mau" novalidate>
+                <div class="truong-nhap form-group">
+                    <label for="hoTen">HỌ VÀ TÊN</label>
+                    <input type="text" id="hoTen" name="hoTen" placeholder="Nguyễn Văn A" autocomplete="off" maxlength="60" required>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="hang-nhap">
+                    <div class="truong-nhap form-group">
+                        <label for="soDienThoai">SỐ ĐIỆN THOẠI / ZALO</label>
+                        <input type="tel" id="soDienThoai" name="soDienThoai" placeholder="0901234xxx" autocomplete="off" inputmode="tel" required>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="truong-nhap">
+                        <label for="chuDe">CHỦ ĐỀ CẦN HỎI</label>
+                        <select id="chuDe" name="chuDe">
+                            <option>Tư vấn chọn mùi hương</option>
+                            <option>Thẻ VIP & Tích điểm</option>
+                            <option>Đơn hàng & Giao 2H</option>
+                            <option>Bảo hành & Đổi trả</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="truong-nhap form-group">
+                    <label for="noiDung">NỘI DUNG CÂU HỎI</label>
+                    <textarea id="noiDung" name="noiDung" rows="4" placeholder="Nhập thắc mắc của bạn tại đây..." maxlength="520" required></textarea>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <button type="submit" class="nut-gui-cau-hoi">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    GỬI THẮC MẮC NGAY
+                </button>
+                <div id="formToast" class="thong-bao-gui an" role="status" aria-live="polite">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Cảm ơn bạn! Câu hỏi của bạn đã được gửi thành công.
+                </div>
+            </form>
+        </section>
+    </main>
+    <!-- NÚT ZALO VÀ ĐIỆN THOẠI -->
+    <div class="nut-ho-tro">
+        <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="nut-zalo" title="Nhắn tin qua Zalo">
+            Zalo
+        </a>
+        <a href="tel:19008888" class="nut-dien-thoai" title="Đường dây nóng">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+    <footer class="chan-trang-web">
+
+  <div class="cac-cot-chan-trang">
+
+    <!-- CỘT 1 -->
+    <div class="cot-chan-trang cot-thuong-hieu">
+      <a href="index.html" class="logo-thuong-hieu-chan-trang">
+        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
+        <span class="logo-nuoc-hoa">PERFUME</span>
+      </a>
+
+      <p class="mo-ta-chan-trang">
+        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
+      </p>
+
+      <div class="mang-xa-hoi">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <!-- CỘT 2 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
+      <ul class="danh-muc-chan-trang">
+        <li><a href="index.html">Trang chủ</a></li> 
+        <li><a href="aboutus.html">Giới thiệu</a></li>
+        <li><a href="product.html">Sản phẩm</a></li>
+        <li><a href="product.html">Thương hiệu</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 3 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
+      <ul class="danh-muc-chan-trang">
+        <li><a href="cauhoi.html">Câu hỏi thường gặp</a></li>
+        <li><a href="cauhoi.html">Chính sách giao hàng</a></li> 
+        <li><a href="cauhoi.html">Chính sách đổi trả</a></li>
+        <li><a href="cauhoi.html">Điều khoản sử dụng</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 4 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
+      <ul class="danh-sach-lien-he">
+        <li>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            📍 Hà Nội, Việt Nam
+          </a>
+        </li>
+        <li>
+          <a href="tel:0123456789">
+            📞 0123 456 789
+          </a>
+        </li>
+        <li>
+          <a href="mailto:stamvperfume@gmail.com">
+            ✉ stamvperfume@gmail.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="ban-quyen">
+    © 2026 STAMV Perfume. All Rights Reserved.
+  </div>
+
+</footer>
+    <!-- File JavaScript -->
+    <script src="javascript/jquery.min.js"></script>
+    <script src="javascript/bootstrap.bundle.min.js"></script>
+    <script src="javascript/core.js?v=20261122"></script>
+    <script src="javascript/main.js?v=20261122"></script>
+    <script src="javascript/timkiem.js?v=20261128"></script>
+    <script src="javascript/validation.js"></script>
+    <script src="javascript/CHTG.js"></script>
+</body>
+</html>

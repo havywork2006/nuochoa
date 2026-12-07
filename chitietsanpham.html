@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chi tiết sản phẩm | STAMV Perfume</title>
+    <meta name="description" content="Thông tin chi tiết sản phẩm nước hoa STAMV Perfume: giá theo dung tích, thêm vào giỏ hàng." />
+    <link rel="icon" href="images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Bodoni+Moda:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-lite.css" />
+    <link rel="stylesheet" href="css/chitietsanpham.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/timkiem.css?v=20261127" />
+  </head>
+  <body data-root="">
+    <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+    <!-- THANH THÔNG BÁO -->
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <span>🚚 MIỄN PHÍ VẬN CHUYỂN</span>
+        <span>🎁 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+        <span>💎 CAM KẾT HÀNG CHÍNH HÃNG</span>
+        <span>✨ KHÁM PHÁ THẾ GIỚI NƯỚC HOA</span>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo.jpg" alt="STAMV Perfume" />
+        </a>
+      </div>
+
+      <nav class="main-menu collapse" id="main-menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="aboutus.html">Giới thiệu</a>
+        <a href="product.html" class="active">Sản phẩm</a>
+        <a href="flashsale.html">Flash Sale</a>
+        <a href="tintuc.html">Tin tức</a>
+        <a href="lienhe.html">Liên hệ</a>
+        <a href="cauhoi.html">Câu hỏi thường gặp</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Mở menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <div class="header-actions">
+        <a href="custom.html" class="fragrance-button">
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          Custom nước hoa
+        </a>
+        <a href="product.html?focus=search" class="action-icon" aria-label="Tìm kiếm sản phẩm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <a href="dangnhap.html" class="action-icon" aria-label="Tài khoản">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <a href="#" class="action-icon js-open-cart" role="button" aria-label="Giỏ hàng">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count cart-count--auto">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+
+    <!-- ĐƯỜNG DẪN -->
+    <div class="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="product.html">Sản phẩm</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span id="breadcrumb-name">Chi tiết sản phẩm</span>
+    </div>
+
+    <!-- CHI TIẾT SẢN PHẨM -->
+    <div id="detail-state" class="detail-state" aria-live="polite"></div>
+    <div class="product-detail" id="product-detail" hidden>
+      <!-- CỘT ẢNH -->
+      <section class="product-gallery">
+        <div class="main-image">
+          <img id="product-image" src="images/gucciflora.webp" alt="Nước hoa" />
+          <span class="image-label">STAMV PERFUME</span>
+        </div>
+      </section>
+
+      <!-- CỘT THÔNG TIN -->
+      <section class="product-information">
+        <p class="product-brand" id="product-brand">GUCCI</p>
+
+        <h1 id="product-name">Gucci Flora EDT</h1>
+
+        <div class="product-rating">
+          <span>★★★★★</span>
+          <small>Thông tin sản phẩm</small>
+        </div>
+
+        <div class="product-price">
+          <span id="product-price">2.900.000 VNĐ</span>
+          <del id="product-old-price">3.500.000 VNĐ</del>
+        </div>
+
+        <p class="product-description">
+          Khám phá thế giới mùi hương tinh tế cùng STAMV Perfume. Một lựa chọn
+          nước hoa giúp bạn thể hiện phong cách và dấu ấn riêng trong từng
+          khoảnh khắc.
+        </p>
+
+        <div class="product-divider"></div>
+
+        <!-- THÔNG TIN MÙI HƯƠNG -->
+        <div class="scent-information">
+          <h3>THÔNG TIN MÙI HƯƠNG</h3>
+
+          <div class="scent-row">
+            <span class="scent-label">Hương đầu</span>
+            <span>Hương thơm mở đầu</span>
+          </div>
+
+          <div class="scent-row">
+            <span class="scent-label">Hương giữa</span>
+            <span>Hương thơm chủ đạo</span>
+          </div>
+
+          <div class="scent-row">
+            <span class="scent-label">Hương cuối</span>
+            <span>Hương thơm lưu lại</span>
+          </div>
+        </div>
+
+        <div class="product-divider"></div>
+
+        <!-- CHỌN DUNG TÍCH -->
+        <div class="option-group">
+          <label for="detail-size">Dung tích:</label>
+          <select id="detail-size">
+            <option value="50ml">50ml</option>
+            <option value="100ml">100ml</option>
+          </select>
+        </div>
+
+        <!-- SỐ LƯỢNG -->
+        <div class="option-group">
+          <label>Số lượng:</label>
+          <div class="quantity-control">
+            <button type="button" id="decrease">−</button>
+            <input type="number" id="quantity" value="1" min="1" />
+            <button type="button" id="increase">+</button>
+          </div>
+        </div>
+
+        <!-- NÚT MUA HÀNG -->
+        <div class="purchase-buttons">
+          <button type="button" class="add-cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            THÊM VÀO GIỎ HÀNG
+          </button>
+
+          <button type="button" class="buy-now">MUA NGAY</button>
+        </div>
+
+        <div class="product-policies">
+          <p>
+            <i class="fa-solid fa-shield-halved"></i> Cam kết sản phẩm chính
+            hãng
+          </p>
+          <p>
+            <i class="fa-solid fa-truck-fast"></i> Hỗ trợ giao hàng toàn quốc
+          </p>
+          <p><i class="fa-solid fa-headset"></i> Tư vấn và hỗ trợ khách hàng</p>
+        </div>
+      </section>
+    </div>
+
+    
+  
+
+<!-- =========================
+     PHẦN 3: CHÂN TRANG
+     ========================= -->
+</main>
+
+<footer class="chan-trang-web">
+
+  <div class="cac-cot-chan-trang">
+
+    <!-- CỘT 1 -->
+    <div class="cot-chan-trang cot-thuong-hieu">
+      <a href="index.html" class="logo-thuong-hieu-chan-trang">
+        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
+        <span class="logo-nuoc-hoa">PERFUME</span>
+      </a>
+
+      <p class="mo-ta-chan-trang">
+        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
+      </p>
+
+      <div class="mang-xa-hoi">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <!-- CỘT 2 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
+      <ul class="danh-muc-chan-trang">
+        <li><a href="index.html">Trang chủ</a></li> 
+        <li><a href="aboutus.html">Giới thiệu</a></li>
+        <li><a href="product.html">Sản phẩm</a></li>
+        <li><a href="product.html">Thương hiệu</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 3 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
+      <ul class="danh-muc-chan-trang">
+        <li><a href="cauhoi.html">Câu hỏi thường gặp</a></li>
+        <li><a href="cauhoi.html">Chính sách giao hàng</a></li> 
+        <li><a href="cauhoi.html">Chính sách đổi trả</a></li>
+        <li><a href="cauhoi.html">Điều khoản sử dụng</a></li>
+      </ul>
+    </div>
+
+    <!-- CỘT 4 -->
+    <div class="cot-chan-trang">
+      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
+      <ul class="danh-sach-lien-he">
+        <li>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            📍 Hà Nội, Việt Nam
+          </a>
+        </li>
+        <li>
+          <a href="tel:0123456789">
+            📞 0123 456 789
+          </a>
+        </li>
+        <li>
+          <a href="mailto:stamvperfume@gmail.com">
+            ✉ stamvperfume@gmail.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="ban-quyen">
+    © 2026 STAMV Perfume. All Rights Reserved.
+  </div>
+
+</footer>
+
+    <script src="javascript/jquery.min.js"></script>
+    <script src="javascript/bootstrap.bundle.min.js"></script>
+    <script src="javascript/core.js?v=20261122"></script>
+    <script src="javascript/main.js?v=20261122"></script>
+    <script src="javascript/timkiem.js?v=20261128"></script>
+    <script src="javascript/chitietsanpham.js"></script>
+  </body>
+</html>

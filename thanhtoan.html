@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán - STAMV Perfume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/thanhtoan.css" />
+  </head>
+  <body data-root="">
+    <header class="tt-dau">
+      <a href="index.html" class="tt-logo">STAMV PERFUME</a>
+      <a href="product.html" class="tt-quay-lai">← Tiếp tục mua sắm</a>
+    </header>
+
+    <main class="tt-chinh">
+      <h1>Thanh toán</h1>
+
+      <section id="tt-trong" class="tt-khung tt-giua" hidden>
+        <p>Giỏ hàng đang trống.</p>
+        <a href="product.html" class="tt-nut">Chọn sản phẩm</a>
+      </section>
+
+      <section id="tt-xong" class="tt-khung tt-giua" hidden>
+        <h2>Đặt hàng thành công</h2>
+        <p id="tt-xong-noi-dung"></p>
+        <a href="index.html" class="tt-nut">Về trang chủ</a>
+        <a href="thongtintaikhoan.html" class="tt-lien-ket"
+          >Xem đơn hàng trong tài khoản</a
+        >
+      </section>
+
+      <div id="tt-noi-dung" class="tt-luoi" hidden>
+        <form id="tt-form" class="tt-khung" novalidate>
+          <h2>Thông tin giao hàng</h2>
+          <label for="tt-ten">Họ và tên</label>
+          <input id="tt-ten" type="text" autocomplete="name" />
+          <label for="tt-sdt">Số điện thoại</label>
+          <input
+            id="tt-sdt"
+            type="tel"
+            autocomplete="tel"
+            placeholder="Ví dụ: 0912345678"
+          />
+          <label for="tt-dia-chi">Địa chỉ nhận hàng</label>
+          <input
+            id="tt-dia-chi"
+            type="text"
+            autocomplete="street-address"
+            placeholder="Số nhà, đường, phường/xã, tỉnh/thành"
+          />
+          <label for="tt-ghi-chu">Ghi chú (không bắt buộc)</label>
+          <textarea id="tt-ghi-chu" rows="3" maxlength="300"></textarea>
+
+          <h2>Phương thức thanh toán</h2>
+          <label class="tt-chon"
+            ><input
+              type="radio"
+              name="tt-cach"
+              value="Thanh toán khi nhận hàng"
+              checked
+            />
+            Thanh toán khi nhận hàng (COD)</label
+          >
+          <label class="tt-chon"
+            ><input
+              type="radio"
+              name="tt-cach"
+              value="Chuyển khoản ngân hàng"
+            />
+            Chuyển khoản ngân hàng</label
+          >
+
+          <p id="tt-loi" class="tt-loi" role="alert"></p>
+          <button type="submit" class="tt-nut">Đặt hàng</button>
+        </form>
+
+        <aside class="tt-khung">
+          <h2>Đơn hàng của bạn</h2>
+          <ul id="tt-ds" class="tt-ds"></ul>
+          <p class="tt-dong">
+            <span>Tạm tính</span><span id="tt-tam-tinh"></span>
+          </p>
+          <p class="tt-dong">
+            <span>Phí vận chuyển</span><span id="tt-phi"></span>
+          </p>
+          <p class="tt-dong tt-tong">
+            <span>Tổng cộng</span><span id="tt-tong"></span>
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <script src="javascript/jquery.min.js"></script>
+    <script src="javascript/core.js"></script>
+    <script src="javascript/thanhtoan.js"></script>
+  </body>
+</html>
