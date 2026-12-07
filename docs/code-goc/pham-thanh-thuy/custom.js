@@ -253,7 +253,7 @@ summaryMiddle.textContent = middleNoteSelect.value;
 
         if (!arrowBtn) return;
 
-        arrowBtn.addEventListener("click", function (e) {
+        arrowBtn.addEventListener("click", function (e) {//Áp dụng công thức gợi ý
 
             e.preventDefault();
             e.stopPropagation();
