@@ -169,7 +169,7 @@ button, input, select { font: inherit; }
 
 .scent-selection {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));//tương ứng với 3 tầng hương (Hương đầu – Hương giữa – Hương cuối)
     gap: 12px;
     margin: 20px 0 30px;
 }
