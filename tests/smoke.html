@@ -63,7 +63,7 @@
           check("Trang chủ: bấm giỏ hàng mở modal có 1 dòng", w.document.getElementById("cartModal").classList.contains("show") && q(w, "#cartBody .cart-line").length === 1);
 
           /* Danh mục */
-          w = await open("pages/products.html");
+          w = await open("product.html");
           check("Danh mục: 20 thẻ ở trang 1", q(w, "#product-grid .san-pham").length === 20, q(w, "#product-grid .san-pham").length);
           check("Danh mục: phân trang có 5 trang", q(w, "#pagination .nut-so").length === 5, q(w, "#pagination .nut-so").length);
           check("Danh mục: tiêu đề hiện (100)", /\(100\)/.test(w.document.getElementById("product-title").textContent));
@@ -94,15 +94,15 @@
           await wait(300);
           check("Danh mục: sang trang 2 vẫn có 20 thẻ", q(w, "#product-grid .san-pham").length === 20 && /Trang 2 \/ 5/.test(w.document.getElementById("product-summary").textContent), w.document.getElementById("product-summary").textContent);
 
-          w = await open("pages/products.html?category=nu");
+          w = await open("product.html?category=nu");
           var allNu = q(w, "#product-grid .san-pham").length;
           check("Danh mục: ?category=nu chỉ hiện nước hoa nữ (ít hơn 100)", allNu > 0 && allNu < 100 && w.document.querySelector('input[data-filter="type"][value="nu"]').checked, allNu);
-          w = await open("pages/products.html?flash=1");
+          w = await open("product.html?flash=1");
           check("Danh mục: ?flash=1 hiện Flash Sale", /FLASH SALE/.test(w.document.getElementById("product-title").textContent) && q(w, "#product-grid .san-pham").length > 0);
 
           /* Chi tiết */
           window.localStorage.removeItem("stamv_cart_v2"); // xóa giỏ hàng của các bước trước
-          w = await open("pages/product-detail.html?id=dior-sauvage-edt");
+          w = await open("chitietsanpham.html?id=dior-sauvage-edt");
           check("Chi tiết: hiện đúng tên sản phẩm", w.document.getElementById("product-name").textContent === "Sauvage EDT", w.document.getElementById("product-name").textContent);
           check("Chi tiết: nội dung chính hiển thị", !w.document.getElementById("product-detail").hidden);
           var p100 = w.document.getElementById("product-price").textContent;
@@ -112,13 +112,13 @@
           w.document.querySelector(".add-cart").click();
           await wait(200);
           check("Chi tiết: thêm vào giỏ cập nhật huy hiệu", w.document.querySelector(".cart-count").textContent === "1", w.document.querySelector(".cart-count").textContent);
-          w = await open("pages/product-detail.html?id=khong-ton-tai");
+          w = await open("chitietsanpham.html?id=khong-ton-tai");
           check("Chi tiết: id sai -> thông báo lỗi", !!w.document.querySelector("#detail-state .state-box--error") && w.document.getElementById("product-detail").hidden);
-          w = await open("pages/product-detail.html?ten=Gucci%20Flora%20EDT&thuongHieu=GUCCI&hinhAnh=assets/images/gucciflora.webp&gia=2900000&giaCu=3500000");
+          w = await open("chitietsanpham.html?ten=Gucci%20Flora%20EDT&thuongHieu=GUCCI&hinhAnh=images/gucciflora.webp&gia=2900000&giaCu=3500000");
           check("Chi tiết: tương thích liên kết kiểu cũ (ten, gia...)", w.document.getElementById("product-name").textContent === "Gucci Flora EDT" && w.document.getElementById("product-price").textContent === "2.900.000đ", w.document.getElementById("product-price").textContent);
 
           /* Công cụ tính */
-          w = await open("pages/calculator.html");
+          w = await open("calculator.html");
           check("Tính giá: danh sách sản phẩm được nạp", q(w, "#calcProduct option").length > 50);
           w.document.querySelector("#calcProduct").selectedIndex = 1;
           setVal(w, "#calcQty", "2");
@@ -131,7 +131,7 @@
           check("Tính giá: số lượng 0 -> báo lỗi cạnh trường", w.document.querySelector("#calcQty").classList.contains("is-invalid") && w.document.querySelector("#calcOutput").hidden);
 
           /* Form liên hệ */
-          w = await open("pages/contact.html");
+          w = await open("lienhe.html");
           submit(w, "#contact-form");
           await wait(200);
           check("Liên hệ: gửi form rỗng -> 3 trường bắt buộc báo lỗi", q(w, "#contact-form .is-invalid").length === 3, q(w, "#contact-form .is-invalid").length);
@@ -147,7 +147,7 @@
           check("Liên hệ: form hợp lệ -> hiện thông báo thành công", !!w.document.querySelector("#contact-result .alert-success"));
 
           /* Câu hỏi thường gặp (trang của nhóm, JS của nhóm) */
-          w = await open("pages/faq.html");
+          w = await open("cauhoi.html");
           // một câu "đang hiển thị" khi chính nó và danh mục chứa nó đều không bị ẩn bằng style.display
           var visible = function (win) {
             return [].filter.call(q(win, ".faq-item"), function (el) {
@@ -157,7 +157,7 @@
           var opened = function (win) { return q(win, ".accordion-content.active").length; };
           check("FAQ: có 8 câu hỏi", q(w, ".faq-item").length === 8, q(w, ".faq-item").length);
           check("FAQ: dùng header/footer chung (menu 7 mục, giỏ hàng, footer)", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".js-open-cart") && !!w.document.querySelector(".chan-trang-web") && !w.document.querySelector(".dau-trang"), q(w, ".main-menu a").length);
-          check("FAQ: menu đánh dấu trang hiện tại", !!w.document.querySelector('.main-menu a.active[href="faq.html"]'));
+          check("FAQ: menu đánh dấu trang hiện tại", !!w.document.querySelector('.main-menu a.active[href="cauhoi.html"]'));
           w.document.querySelector(".js-open-cart").click();
           await wait(700);
           check("FAQ: bấm giỏ hàng ở header mở modal", w.document.getElementById("cartModal").classList.contains("show"));
@@ -202,7 +202,7 @@
 
           /* Custom nước hoa */
           window.localStorage.removeItem("stamv_cart_v2");
-          w = await open("pages/custom.html");
+          w = await open("custom.html");
           var txt = function (win, sel) { return win.document.querySelector(sel).textContent.trim(); };
           check("Custom: dùng header/footer chung và có đủ 4 thẻ gợi ý", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".chan-trang-web") && q(w, ".suggest-card").length === 4, q(w, ".suggest-card").length);
           check("Custom: giá mặc định 50ml = 1.299.000đ", txt(w, "#total-price") === "1.299.000đ", txt(w, "#total-price"));
@@ -232,7 +232,7 @@
           check("Custom: giỏ hàng chung hiện đúng giá 890.000đ (30ml) của sản phẩm Custom", /Nước hoa Custom/.test(txt(w, "#cartBody")) && /890\.000đ/.test(txt(w, "#cartBody")), txt(w, "#cartBody").slice(0, 120));
           /* Flash Sale */
           window.localStorage.removeItem("stamv_cart_v2");
-          w = await open("pages/flashsale.html");
+          w = await open("flashsale.html");
           var visibleFlash = function () { return Array.prototype.filter.call(q(w, ".the-sp-sale"), function (c) { return !c.hidden; }).length; };
           check("Flash Sale: dùng header/footer chung, có 8 thẻ và 5 nút khung giờ", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".chan-trang-web") && q(w, ".the-sp-sale").length === 8 && q(w, ".nut-khung-gio").length === 5, q(w, ".the-sp-sale").length);
           check("Flash Sale: đồng hồ đếm ngược hiện khung giờ", /^Khung \d\d:00/.test(txt(w, "#nhan-gio-dem-nguoc")) && /^\d\d$/.test(txt(w, "#seconds")), txt(w, "#nhan-gio-dem-nguoc"));
@@ -253,11 +253,11 @@
           check("Flash Sale: Mua ngay mở giỏ hàng với giá Flash Sale", /\.190\.000đ|\.0{3}đ/.test(txt(w, "#cartBody")) && w.document.querySelector(".cart-count").textContent === "2", txt(w, "#cartBody").slice(0, 120));
           q(w, ".the-sp-sale .ten-sp-sale")[0].click();
           await wait(1800);
-          check("Flash Sale: bấm tên sản phẩm mở trang chi tiết đúng sản phẩm", /product-detail\.html\?ten=/.test(w.location.href) && txt(w, "#product-name") !== "" && /Gucci|Dior|YSL|Tom|Chanel/i.test(txt(w, "#product-name")), w.location.href.slice(-80) + " | " + txt(w, "#product-name"));
+          check("Flash Sale: bấm tên sản phẩm mở trang chi tiết đúng sản phẩm", /chitietsanpham\.html\?ten=/.test(w.location.href) && txt(w, "#product-name") !== "" && /Gucci|Dior|YSL|Tom|Chanel/i.test(txt(w, "#product-name")), w.location.href.slice(-80) + " | " + txt(w, "#product-name"));
           /* Tài khoản: đăng ký, đăng nhập */
           window.localStorage.removeItem("stamv_tai_khoan");
           window.sessionStorage.removeItem("stamv_phien_dang_nhap");
-          w = await open("pages/dangnhap.html");
+          w = await open("dangnhap.html");
           var setField = function (id, v) { w.document.getElementById(id).value = v; };
           var sendSubmit = function (id) { w.document.getElementById(id).dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true })); };
           check("Tài khoản: biểu tượng người dùng ở header dẫn tới trang đăng nhập", true);
@@ -291,7 +291,7 @@
           check("Tìm kiếm: gõ 'gucci' hiện 1-5 gợi ý sản phẩm", q(w, ".stamv-search-item").length >= 1 && q(w, ".stamv-search-item").length <= 5, q(w, ".stamv-search-item").length);
           w.document.getElementById("stamv-header-search-form").dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
           await wait(2500);
-          check("Tìm kiếm: gửi từ trang chủ chuyển sang products.html?q=gucci và lọc đúng", /products\.html\?q=gucci/.test(w.location.href) && q(w, "#product-grid .san-pham").length > 0 && Array.prototype.every.call(q(w, "#product-grid .san-pham"), function (c) { return /gucci/i.test(c.textContent); }), w.location.href.slice(-40) + " | " + q(w, "#product-grid .san-pham").length);
+          check("Tìm kiếm: gửi từ trang chủ chuyển sang product.html?q=gucci và lọc đúng", /product\.html\?q=gucci/.test(w.location.href) && q(w, "#product-grid .san-pham").length > 0 && Array.prototype.every.call(q(w, "#product-grid .san-pham"), function (c) { return /gucci/i.test(c.textContent); }), w.location.href.slice(-40) + " | " + q(w, "#product-grid .san-pham").length);
           q(w, ".header-actions .fa-magnifying-glass")[0].closest("a").click();
           await wait(300);
           var tkInput2 = w.document.getElementById("stamv-header-search-input");
@@ -301,7 +301,7 @@
           check("Tìm kiếm: ngay tại trang Sản phẩm, lọc lại chỉ còn Dior", q(w, "#product-grid .san-pham").length > 0 && Array.prototype.every.call(q(w, "#product-grid .san-pham"), function (c) { return /dior/i.test(c.textContent); }), q(w, "#product-grid .san-pham").length);          /* Thông tin tài khoản */
           window.localStorage.setItem("stamv_tai_khoan", JSON.stringify([{ name: "Nguyen Van A", email: "a@gmail.com", hash: "x", created: "2026" }]));
           window.sessionStorage.setItem("stamv_phien_dang_nhap", JSON.stringify({ name: "Nguyen Van A", email: "a@gmail.com" }));
-          w = await open("pages/thongtintaikhoan.html");
+          w = await open("thongtintaikhoan.html");
           check("Hồ sơ: hiện tên, email và chữ cái avatar", txt(w, "#display-user-name") === "Nguyen Van A" && txt(w, "#display-user-email") === "a@gmail.com" && txt(w, "#profile-avatar-initial") === "N", txt(w, "#display-user-name"));
           w.document.getElementById("btn-edit-name").click();
           w.document.getElementById("input-edit-name").value = "Tran Thi B";
@@ -315,13 +315,13 @@
           await wait(1200);
           check("Hồ sơ: đăng xuất xóa phiên và về trang đăng nhập", /dangnhap\.html/.test(w.location.pathname) && !window.sessionStorage.getItem("stamv_phien_dang_nhap"), w.location.pathname);
           window.localStorage.removeItem("stamv_tai_khoan");          /* Tin tức và bài viết */
-          w = await open("pages/tintuc.html");
+          w = await open("tintuc.html");
           var visNews = function () { return Array.prototype.filter.call(q(w, ".the-bai-viet"), function (c) { return !c.hidden; }).length; };
           check("Tin tức: dùng header/footer chung, có 6 bài và menu Tin tức đang chọn", q(w, ".main-menu a").length >= 7 && !!w.document.querySelector(".chan-trang-web") && visNews() === 6 && !!w.document.querySelector('.main-menu a.active[href$="tintuc.html"]'), visNews());
           q(w, '.nut-chuyen-muc[data-cat="review"]')[0].click();
           await wait(100);
           check("Tin tức: lọc chuyên mục Review còn 2 bài", visNews() === 2, visNews());
-          w = await open("pages/baiviet1.html");
+          w = await open("baiviet1.html");
           check("Bài viết: có mục lục, thân bài và 3 bài liên quan", !!w.document.querySelector(".muc-luc") && !!w.document.querySelector(".than-bai") && q(w, ".bai-lien-quan .the-bai-viet").length === 3);
           check("Bài viết: ảnh chính tải được", Array.prototype.every.call(w.document.images, function (im) { return im.complete && im.naturalWidth > 0; }));          document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
           document.getElementById("summary").className = failed ? "fail" : "pass";

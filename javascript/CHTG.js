@@ -1,5 +1,5 @@
 // =====================================
-// chtg.js - Trang "Câu hỏi thường gặp"
+// CHTG.js - Trang "Câu hỏi thường gặp"
 // Code của nhóm (CHTG.js). Các chỗ do tích hợp vào website thêm/sửa được đánh dấu
 // bằng chú thích [TÍCH HỢP]:
 //  - Server có CSP "script-src 'self'" nên không dùng được onclick="..." trong HTML:

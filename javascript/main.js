@@ -101,9 +101,9 @@
       '<div class="modal-footer">' +
       '<p class="cart-total mb-0">Tạm tính: <strong id="cartTotal">0đ</strong></p>' +
       '<div class="cart-actions">' +
-      '<a class="btn btn-link" href="' + Stamv.root + 'pages/calculator.html">Tính giá chi tiết</a>' +
+      '<a class="btn btn-link" href="' + Stamv.root + 'calculator.html">Tính giá chi tiết</a>' +
       '<button type="button" class="btn btn-outline-danger btn-sm" id="cartClear">Xóa giỏ</button>' +
-      '<button type="button" class="btn btn-danger btn-sm" id="cartCheckout">Thanh toán (mô phỏng)</button>' +
+      '<button type="button" class="btn btn-danger btn-sm" id="cartCheckout">Thanh toán</button>' +
       "</div></div></div></div></div>";
     $("body").append(html);
   }
@@ -126,7 +126,7 @@
 
       var $row = $("<div>", { class: "list-group-item cart-line" });
       $row.append(
-        $("<img>", { src: Stamv.root + (line.image || "assets/images/logo.jpg"), alt: "", width: 64, height: 64 })
+        $("<img>", { src: Stamv.root + (line.image || "images/logo.jpg"), alt: "", width: 64, height: 64 })
       );
       $row.append(
         $("<div>", { class: "cart-line__info" }).append(
@@ -196,7 +196,8 @@
     });
 
     $("#cartCheckout").on("click", function () {
-      Stamv.toast("Đây là website mô phỏng học tập, không có thanh toán thật.");
+      if (!Stamv.cart.count()) { Stamv.toast("Giỏ hàng đang trống."); return; }
+      window.location.href = Stamv.root + "thanhtoan.html";
     });
   }
 

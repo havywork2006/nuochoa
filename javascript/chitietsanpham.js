@@ -1,5 +1,5 @@
 /**
- * product-detail.js - Trang chi tiết sản phẩm.
+ * chitietsanpham.js - Trang chi tiết sản phẩm.
  *  - Ưu tiên đọc ?id= (sản phẩm trong products.json, tải bằng AJAX)
  *  - Tương thích bản gốc: ?ten=&thuongHieu=&hinhAnh=&gia=&giaCu= (thẻ ở trang chủ)
  * Có trạng thái đang tải / không tìm thấy / lỗi.
@@ -38,7 +38,7 @@
       key: name.toLowerCase(),
       name: name.slice(0, 120),
       brand: (Stamv.getParam("thuongHieu") || "").slice(0, 40),
-      image: /^assets\/images\/[\w.-]+$/.test(image) ? image : "assets/images/logo.jpg", // chỉ nhận ảnh nội bộ
+      image: /^images\/[\w.-]+$/.test(image) ? image : "images/logo.jpg", // chỉ nhận ảnh nội bộ
       price: price,
       oldPrice: Stamv.parsePrice(Stamv.getParam("giaCu")),
     };
@@ -55,7 +55,7 @@
     if (!$(".detail-calc").length) {
       $(".purchase-buttons").after(
         $("<p>", { class: "detail-calc" }).append(
-          $("<a>", { href: Stamv.root + "pages/calculator.html" + (p.id ? "?id=" + encodeURIComponent(p.id) : "") }).text(
+          $("<a>", { href: Stamv.root + "calculator.html" + (p.id ? "?id=" + encodeURIComponent(p.id) : "") }).text(
             "Tính giá đơn hàng chi tiết →"
           )
         )

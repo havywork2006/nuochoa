@@ -8,7 +8,7 @@
 
   var Stamv = (window.Stamv = window.Stamv || {});
 
-  /** Tiền tố đường dẫn: "" ở trang gốc, "../" ở thư mục pages/. */
+  /** Tiền tố đường dẫn: "" ở trang gốc, "../" ở thư mục . */
   Stamv.root = document.body.getAttribute("data-root") || "";
 
   /** Hệ số giá theo dung tích (giá niêm yết trong JSON là của chai 100ml). */
@@ -77,7 +77,7 @@
   function loadJson(name) {
     if (!requests[name]) {
       requests[name] = $.ajax({
-        url: Stamv.root + "assets/data/" + name + ".json",
+        url: Stamv.root + "data/" + name + ".json",
         dataType: "json",
         cache: true,
       }).then(function (data) {
@@ -177,7 +177,7 @@
 
   /** Địa chỉ trang chi tiết cho một thẻ sản phẩm. */
   Stamv.detailUrl = function (info) {
-    var base = Stamv.root + "pages/product-detail.html?";
+    var base = Stamv.root + "chitietsanpham.html?";
     if (info.id) {
       return base + "id=" + encodeURIComponent(info.id);
     }

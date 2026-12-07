@@ -1,5 +1,5 @@
 /**
- * products.js - Trang danh mục: tải products.json bằng AJAX rồi tìm kiếm,
+ * product.js - Trang danh mục: tải products.json bằng AJAX rồi tìm kiếm,
  * lọc (mức giá, loại sản phẩm, thương hiệu), sắp xếp và phân trang (20 sp/trang).
  * Trạng thái được đồng bộ lên URL, ví dụ:
  *   ?brand=DIOR&gender=nam&price=2-6&sort=price-asc&page=2&q=sauvage

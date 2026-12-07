@@ -350,7 +350,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ].join("|"),
                 name: "Nước hoa Custom",
                 brand: description.slice(0, 160),
-                image: "assets/images/custom.jpg",
+                image: "images/custom.jpg",
                 price: price,
                 unitPrice: price
             },

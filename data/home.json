@@ -3,35 +3,35 @@
                        {
                            "brand":  "DIOR",
                            "name":  "Dior Homme Sport",
-                           "image":  "assets/images/diorhomesport.webp",
+                           "image":  "images/diorhomesport.webp",
                            "price":  2600000,
                            "oldPrice":  2860000
                        },
                        {
                            "brand":  "YVES SAINT LAURENT",
                            "name":  "YSL MYSLF EDP",
-                           "image":  "assets/images/yslmyslf.webp",
+                           "image":  "images/yslmyslf.webp",
                            "price":  3190000,
                            "oldPrice":  4000000
                        },
                        {
                            "brand":  "GUCCI",
                            "name":  "Gucci Bloom Deluxe Edition EDP",
-                           "image":  "assets/images/guccibloom.webp",
+                           "image":  "images/guccibloom.webp",
                            "price":  5500000,
                            "oldPrice":  6200000
                        },
                        {
                            "brand":  "CHANEL",
                            "name":  "Chanel Coco Mademoiselle EDP",
-                           "image":  "assets/images/chnaelcoco.jpg",
+                           "image":  "images/chnaelcoco.jpg",
                            "price":  5300000,
                            "oldPrice":  6200000
                        },
                        {
                            "brand":  "TOM FORD",
                            "name":  "Tom Ford Bitter Peach",
-                           "image":  "assets/images/tomfordbitter.jpg",
+                           "image":  "images/tomfordbitter.jpg",
                            "price":  4700000,
                            "oldPrice":  5500000
                        }
@@ -40,35 +40,35 @@
                    {
                        "brand":  "DIOR",
                        "name":  "Dior Homme Sport",
-                       "image":  "assets/images/diorhomesport.webp",
+                       "image":  "images/diorhomesport.webp",
                        "price":  2700000,
                        "oldPrice":  3200000
                    },
                    {
                        "brand":  "YVES SAINT LAURENT",
                        "name":  "YSL MYSLF EDP",
-                       "image":  "assets/images/yslmyslf.webp",
+                       "image":  "images/yslmyslf.webp",
                        "price":  3190000,
                        "oldPrice":  4000000
                    },
                    {
                        "brand":  "GUCCI",
                        "name":  "Gucci Bloom Deluxe Edition EDP",
-                       "image":  "assets/images/guccibloom.webp",
+                       "image":  "images/guccibloom.webp",
                        "price":  5500000,
                        "oldPrice":  6200000
                    },
                    {
                        "brand":  "CHANEL",
                        "name":  "Chanel Coco Mademoiselle EDP",
-                       "image":  "assets/images/chnaelcoco.jpg",
+                       "image":  "images/chnaelcoco.jpg",
                        "price":  5300000,
                        "oldPrice":  6200000
                    },
                    {
                        "brand":  "TOM FORD",
                        "name":  "Tom Ford Bitter Peach",
-                       "image":  "assets/images/tomfordbitter.jpg",
+                       "image":  "images/tomfordbitter.jpg",
                        "price":  4700000,
                        "oldPrice":  5500000
                    }
@@ -77,35 +77,35 @@
                        {
                            "brand":  "DIOR",
                            "name":  "Dior Homme Sport",
-                           "image":  "assets/images/diorhomesport.webp",
+                           "image":  "images/diorhomesport.webp",
                            "price":  2700000,
                            "oldPrice":  3200000
                        },
                        {
                            "brand":  "YVES SAINT LAURENT",
                            "name":  "YSL MYSLF EDP",
-                           "image":  "assets/images/yslmyslf.webp",
+                           "image":  "images/yslmyslf.webp",
                            "price":  3190000,
                            "oldPrice":  4000000
                        },
                        {
                            "brand":  "GUCCI",
                            "name":  "Gucci Bloom Deluxe Edition EDP",
-                           "image":  "assets/images/guccibloom.webp",
+                           "image":  "images/guccibloom.webp",
                            "price":  5500000,
                            "oldPrice":  6200000
                        },
                        {
                            "brand":  "CHANEL",
                            "name":  "Chanel Coco Mademoiselle EDP",
-                           "image":  "assets/images/chnaelcoco.jpg",
+                           "image":  "images/chnaelcoco.jpg",
                            "price":  5500000,
                            "oldPrice":  6200000
                        },
                        {
                            "brand":  "TOM FORD",
                            "name":  "Tom Ford Bitter Peach",
-                           "image":  "assets/images/tomfordbitter.jpg",
+                           "image":  "images/tomfordbitter.jpg",
                            "price":  4700000,
                            "oldPrice":  5500000
                        }
@@ -114,35 +114,35 @@
                   {
                       "brand":  "TOM FORD",
                       "name":  "Tom Ford Jasmin Rouge",
-                      "image":  "assets/images/jasminerouge.jpg",
+                      "image":  "images/jasminerouge.jpg",
                       "price":  3200000,
                       "oldPrice":  4500000
                   },
                   {
                       "brand":  "YVES SAINT LAURENT",
                       "name":  "YSL Mon Paris EDP",
-                      "image":  "assets/images/monparis-1.jpg",
+                      "image":  "images/monparis-1.jpg",
                       "price":  2190000,
                       "oldPrice":  3500000
                   },
                   {
                       "brand":  "GUCCI",
                       "name":  "Gucci Bloom Acqua Di Fiori EDT",
-                      "image":  "assets/images/guccibloomaqua.webp",
+                      "image":  "images/guccibloomaqua.webp",
                       "price":  2500000,
                       "oldPrice":  3500000
                   },
                   {
                       "brand":  "CHANEL",
                       "name":  "Chanel Coco Mademoiselle EDP",
-                      "image":  "assets/images/chnaelcoco.jpg",
+                      "image":  "images/chnaelcoco.jpg",
                       "price":  5300000,
                       "oldPrice":  6200000
                   },
                   {
                       "brand":  "DIOR",
                       "name":  "Dior Addict EDP",
-                      "image":  "assets/images/dioraddict.webp",
+                      "image":  "images/dioraddict.webp",
                       "price":  2800000,
                       "oldPrice":  3500000
                   }
@@ -151,35 +151,35 @@
                    {
                        "brand":  "TOM FORD",
                        "name":  "Tom Ford Noir Extreme EDP",
-                       "image":  "assets/images/tomfordnoir.webp",
+                       "image":  "images/tomfordnoir.webp",
                        "price":  4200000,
                        "oldPrice":  5500000
                    },
                    {
                        "brand":  "YVES SAINT LAURENT",
                        "name":  "YSL Y EDT",
-                       "image":  "assets/images/yslydt.jpg",
+                       "image":  "images/yslydt.jpg",
                        "price":  2290000,
                        "oldPrice":  3300000
                    },
                    {
                        "brand":  "GUCCI",
                        "name":  "Gucci Guilty Pour Homme EDT",
-                       "image":  "assets/images/gucciguilty.jpg",
+                       "image":  "images/gucciguilty.jpg",
                        "price":  2000000,
                        "oldPrice":  2500000
                    },
                    {
                        "brand":  "CHANEL",
                        "name":  "Chanel Allure Homme EDT",
-                       "image":  "assets/images/channelallure.jpg",
+                       "image":  "images/channelallure.jpg",
                        "price":  4850000,
                        "oldPrice":  5300000
                    },
                    {
                        "brand":  "DIOR",
                        "name":  "Dior Homme Intense",
-                       "image":  "assets/images/diorhomeintense.jpg",
+                       "image":  "images/diorhomeintense.jpg",
                        "price":  4000000,
                        "oldPrice":  4500000
                    }

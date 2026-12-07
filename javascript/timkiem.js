@@ -1,8 +1,8 @@
 /**
  * timkiem.js - Thanh tìm kiếm nước hoa trên header (bấm kính lúp), dùng chung mọi trang.
- *  - Gõ tới đâu gợi ý sản phẩm tới đó (tối đa 5, đọc từ assets/data/products.json bằng AJAX)
+ *  - Gõ tới đâu gợi ý sản phẩm tới đó (tối đa 5, đọc từ data/products.json bằng AJAX)
  *  - Ở trang Sản phẩm: lọc ngay danh sách (dùng ô tìm kiếm sẵn có của trang)
- *  - Ở trang khác: chuyển sang products.html?q=<từ khóa>
+ *  - Ở trang khác: chuyển sang product.html?q=<từ khóa>
  *  - Bấm một gợi ý: mở trang chi tiết sản phẩm đó
  *  - Nút tài khoản: hiện tên người dùng khi đã đăng nhập
  * Không dùng onclick / script nội tuyến (phù hợp CSP của máy chủ).
@@ -95,7 +95,7 @@
           }
         } else {
           window.location.href =
-            Stamv.root + "pages/products.html" + (kw ? "?q=" + encodeURIComponent(kw) : "");
+            Stamv.root + "product.html" + (kw ? "?q=" + encodeURIComponent(kw) : "");
         }
       }
 

@@ -8,11 +8,11 @@
 
   var Stamv = window.Stamv;
   var VIDEOS = {
-    gucci: "assets/video/gucci.mp4",
-    chanel: "assets/video/chanel.mp4",
-    dior: "assets/video/dior.mp4",
-    tomford: "assets/video/tomford.mp4",
-    ysl: "assets/video/ysl.mp4",
+    gucci: "video_nen/gucci.mp4",
+    chanel: "video_nen/chanel.mp4",
+    dior: "video_nen/dior.mp4",
+    tomford: "video_nen/tomford.mp4",
+    ysl: "video_nen/ysl.mp4",
   };
 
   function init() {

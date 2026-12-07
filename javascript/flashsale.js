@@ -222,7 +222,7 @@
             gia: String(giaTri(the, "data-price")),
             giaCu: giaCu
         });
-        window.location.href = "product-detail.html?" + tham.toString();
+        window.location.href = "chitietsanpham.html?" + tham.toString();
     }
 
     Array.prototype.forEach.call(cacThe, function (the) {

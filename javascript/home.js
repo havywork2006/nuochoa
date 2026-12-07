@@ -1,6 +1,6 @@
 /**
  * home.js - Trang chủ: tải các khối sản phẩm (nổi bật, mới, flash sale,
- * nước hoa nữ, nước hoa nam) từ assets/data/home.json bằng AJAX và dựng
+ * nước hoa nữ, nước hoa nam) từ data/home.json bằng AJAX và dựng
  * thẻ sản phẩm có cùng cấu trúc HTML như bản gốc.
  * Có đủ trạng thái: đang tải, thành công, rỗng, lỗi (kèm nút thử lại).
  */
