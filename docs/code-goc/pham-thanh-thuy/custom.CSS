@@ -225,7 +225,7 @@ button, input, select { font: inherit; }
 /* =====================================================
    ENGRAVING OPTIONS
    ===================================================== */
-
+//Khắc tên lên chai (.engraving-options): Gồm ô nhập liệu có bộ đếm ký tự neo góc phải (#engrave-counter)
 .engraving-options {
     border-top: 1px solid #eee;
     border-bottom: 1px solid #eee;
