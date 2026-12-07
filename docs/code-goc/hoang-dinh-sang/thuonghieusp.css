@@ -1,0 +1,252 @@
+/* --- 1. RESET CSS & CẤU HÌNH TOÀN TRANG --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #171717;
+  min-height: 100vh; /*chiều cao tối thiểu bằng chiều cao màn hình*/
+  display: flex; /* kích hoạt flexbox */
+  justify-content: center; /* căn khung chính vào giữa theo chiều ngang */
+  align-items: center; /* căn khung chính vào giữa theo chiều dọc */
+  padding: 40px 20px; /*tạo khoảng cách xung quanh khung chính để tránh sát mép màn hình*/
+}
+
+/* --- 2. KHUNG CHỨA CHÍNH (XẾP DỌC TỪ TRÊN XUỐNG) --- */
+.thuong-hieu-nuoc-hoa {
+  width: 100%;
+  max-width: 1200px;
+  display: flex; /* bật flexbox toàn trang */
+  flex-direction: column; /* Ép xếp dọc 4 khối */
+  gap: 32px;
+}
+
+/* --- 3. KHỐI TIÊU ĐỀ --- */
+.tieu-de-thuong-hieu {
+  text-align: center;
+}
+
+.tieu-de-chinh {
+  color: #a51d32;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0; /* bỏ lề dưới tiêu đề chính để giảm khoảng cách với mô tả */
+}
+
+.mo-ta-chung {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.6; /* tăng khoảng cách dòng để dễ đọc hơn */
+  max-width: 800px; /* giới hạn chiều rộng mô tả để tránh quá dài */
+  margin: 0 auto; /* căn giữa mô tả */
+}
+
+/* --- 4. KHỐI THẺ THƯƠNG HIỆU & VIDEO NỀN --- */
+.the-thuong-hieu {
+  position: relative; /* Điểm tựa định vị cho video và lớp phủ */
+  overflow: hidden;   /* Cắt phần video thừa ra ngoài góc bo */
+  border-radius: 12px; /* Bo góc cho khối thương hiệu */
+  min-height: 520px; /* Chiều cao tối thiểu để video hiển thị đẹp */
+  display: flex; /* Sử dụng flexbox để căn giữa nội dung */
+  align-items: center; /* Căn giữa theo chiều dọc */
+  justify-content: center; /* Căn giữa theo chiều ngang */
+  box-shadow: 0 10px 30px rgba(234, 229, 230, 0.645);  /* Tạo bóng mờ cho khối thương hiệu */
+}
+
+/* Video nền */
+.video-nen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Tràn đều không bị vỡ tỉ lệ */
+  object-position: center;
+}
+
+
+/* --- 5. THANH NÚT CHUYỂN TAB --- */
+.thanh-chuyen-tab {
+  display: grid; /* Sử dụng grid để tạo 5 cột nút tab */
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.nut-tab {
+  background-color: #ffffff;
+  color: #171717;
+  border: 1px solid #a72222;
+  padding: 18px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px; /* khoảng cách giữa các chữ cái */
+  cursor: pointer; /* Đổi biểu tượng con trỏ thành dạng bàn tay */ 
+  transition: all 0.3s ease; /* tạo chuyển đổi trạng thái trng 0.3 giây */
+  text-align: center;
+}
+
+.nut-tab:hover:not(.dang-chon) { /* áp dụng hiệu ứng hover cho các nút tab (mới rê chuột qua chứ chưa chọn), ngoại trừ nút nào đang được chọn (áp dụng cho đến khi rê chuột qua) */
+  border-color: #A51D32;
+  color:#ffffff;
+  background-color: rgba(165, 29, 49, 0.626); /* tạo màu nền mờ khi rê chuột vào nút tab */
+}
+
+.nut-tab.dang-chon { /* áp dụng khi đã chọn tab */
+  background-color: #a51d32;
+  color: #ffffff;
+  border-color: #a51d32;
+}
+
+/* --- 6. KHU VỰC SẢN PHẨM --- */
+.khu-vuc-san-pham {
+  margin-top: 10px; 
+}
+
+.danh-sach-san-pham {
+  display: none; /* ẩn danh sách sản phẩm khi tab chưa được chọn */
+  grid-template-columns: repeat(3, 1fr); /* chia làm 3 cột sản phẩm bằng nhau */
+  gap: 24px;
+}
+
+.danh-sach-san-pham.dang-chon {
+  display: grid; /* Hiển thị danh sách sản phẩm khi tab được chọn */
+  animation: hienlen 0.4s ease-in-out; /* dùng để tạo hiệu ứng mờ dần khi danh sách sản phẩm xuất hiện */
+}
+
+@keyframes hienlen { 
+  from {
+    opacity: 0; /* bắt đầu từ trạng thái trong suốt */
+    transform: translateY(12px); /* xuất hiện từ dưới lên 12px */
+  }
+  to {
+    opacity: 1; /* kết thúc hiện hoàn toàn */
+    transform: translateY(0); /* kết thúc tại vị trí ban đầu */
+  }
+}
+
+/* --- THẺ SẢN PHẨM --- */
+.san-pham {
+  background-color: #ffffff;
+  border: 1px solid #b51919;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.san-pham:hover {
+  transform: translateY(-6px); /* nảy lên 6px khi rê chuột vào thẻ sản phẩm */
+  box-shadow: 0 12px 24px rgba(163, 29, 36, 0.08); /* tạo bóng mờ khi phía ngoài khi rê chuột vào thẻ sản phẩm */
+  border-color: #a51d32; /* đổi màu viền khi rê chuột vào thẻ sản phẩm */
+}
+
+.anh-san-pham {
+  width: 100%; /* Chiều rộng 100% thẻ sản phẩm */
+  height: 220px; /* Chiều cao cố định 180px */
+  background-color: #ffffff;
+  border-radius: 8px; /* Bo góc cho khung ảnh */
+  display: flex; /* Sử dụng flexbox để căn giữa nội dung */
+  justify-content: center; /* Căn giữa ảnh theo chiều ngang */
+  align-items: center; /* Căn giữa ảnh theo chiều dọc */
+  margin-bottom: 18px;
+  overflow: hidden; /* Cắt phần ảnh thừa ra ngoài góc bo */
+}
+
+.anh-san-pham img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* Giữ tỉ lệ ảnh và cắt phần thừa */
+  padding: 10px;/* Loại bỏ lề trong để ảnh chiếm toàn bộ khung */ 
+}
+
+/* Hiệu ứng phóng to nhẹ khi di chuột vào thẻ sản phẩm */
+.san-pham:hover .anh-san-pham img {
+  transform: scale(1.06); /* Phóng to ảnh lên 6% khi hover */
+}
+
+.ten-san-pham {
+  font-size: 16px;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 6px;
+}
+
+.thong-so-san-pham {
+  font-size: 12px;
+  color: #666666;
+  margin-bottom: 12px;
+}
+
+.gia-san-pham {
+  font-size: 16px;
+  font-weight: 700;
+  color: #a51d32;
+  margin-bottom: 16px;
+}
+
+.nhom-nut {
+  display: flex;
+  gap: 8px; /* Khoảng cách giữa các nút */
+  width: 100%; /* Chiều rộng nhóm nút bằng chiều rộng thẻ sản phẩm */
+}
+
+.nut-them-vao-gio-hang{
+  width: 100%;
+  padding: 10px 0;
+  background-color: transparent;
+  color: #171717;
+  border: 1px solid #171717;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nut-them-vao-gio-hang:hover {
+  background-color: #a51d32;
+  color: #ffffff;
+  border-color: #a51d32;
+}
+
+.nut-mua-ngay {
+  width: 100%;
+  padding: 10px 0;
+  background-color: transparent;
+  color: #171717;
+  border: 1px solid #171717;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nut-mua-ngay:hover {
+  background-color: #a51d32;
+  color: #ffffff;
+  border-color: #a51d32;
+}
+
+/* --- RESPONSIVE CHO ĐIỆN THOẠI --- */ 
+@media (max-width: 768px) { 
+  .thanh-chuyen-tab {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .danh-sach-san-pham {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .the-thuong-hieu {
+    padding: 40px 24px; 
+  }
+}
