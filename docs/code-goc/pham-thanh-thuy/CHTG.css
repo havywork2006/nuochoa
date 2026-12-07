@@ -1344,7 +1344,7 @@ button {
         height: 52px;
     }
 }
-
+//Đảm bảo giao diện phức tạp (nhiều lưới 2–3 cột, chữ tiêu đề 65–70px) không bị vỡ trên điện thoại.
 @media (max-width: 480px) {
     .thanh-thong-bao {
         font-size: 9px;
