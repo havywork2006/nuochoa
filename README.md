@@ -12,7 +12,6 @@ Website bán nước hoa **mô phỏng** (Front-End thuần) cho bài tập lớ
 | Thành viên | MSSV | Vai trò     | Phần phụ trách                                     |
 | ---------- | ---- | ----------- | -------------------------------------------------- |
 | TODO       | TODO | Nhóm trưởng | Giao diện, CSS                                     |
-| TODO       | TODO | Thành viên  | `calculator.js`, `validation.js`                   |
 | TODO       | TODO | Thành viên  | `products.json`, `product.js`, `chitietsanpham.js` |
 | TODO       | TODO | Thành viên  | Tài liệu, kiểm thử, deploy                         |
 
@@ -25,7 +24,7 @@ Giao diện là thiết kế gốc của nhóm (CSS riêng từng trang). Các c
 | Trang chủ          | `index.html`               | Hero, giới thiệu, **tab thương hiệu đổi video nền**, **5 khối sản phẩm tải bằng AJAX** (`home.json`), đánh giá, custom                                                                                               |
 | Sản phẩm           | `product.html`             | **Tìm kiếm** (không phân biệt hoa/thường, dấu), **bộ lọc** mức giá / loại / thương hiệu, **5 kiểu sắp xếp**, phân trang 20 sp, trạng thái lưu trên URL                                                               |
 | Chi tiết           | `chitietsanpham.html?id=…` | Đọc `id` từ query string, chọn dung tích/số lượng, thêm giỏ, mua ngay                                                                                                                                                |
-| Tính giá           | `calculator.html`          | **Công cụ tính** giá đơn hàng: dung tích, số lượng, mã giảm giá, phí giao hàng                                                                                                                                       |
+                                                                                                                                       |
 | Custom nước hoa    | `custom.html`              | Trang do nhóm thiết kế: chọn tầng hương (đầu/giữa/cuối), **khắc tên lên chai xem trước trực tiếp** (nội dung, kiểu chữ, màu), chọn dung tích (giá đổi theo), thẻ gợi ý tổ hợp, **thêm vào giỏ hàng chung**           |
 | Giới thiệu         | `aboutus.html`             | Câu chuyện thương hiệu, mùi hương, giá trị                                                                                                                                                                           |
 | Câu hỏi thường gặp | `cauhoi.html`              | Trang do nhóm thiết kế, dùng header/footer chung của website: **tìm kiếm**, **lọc theo danh mục**, accordion, nút phản hồi, **form gửi câu hỏi có kiểm tra dữ liệu** (JavaScript do nhóm viết: `javascript/CHTG.js`) |
