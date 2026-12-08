@@ -101,7 +101,6 @@
       '<div class="modal-footer">' +
       '<p class="cart-total mb-0">Tạm tính: <strong id="cartTotal">0đ</strong></p>' +
       '<div class="cart-actions">' +
-      '<a class="btn btn-link" href="' + Stamv.root + 'calculator.html">Tính giá chi tiết</a>' +
       '<button type="button" class="btn btn-outline-danger btn-sm" id="cartClear">Xóa giỏ</button>' +
       '<button type="button" class="btn btn-danger btn-sm" id="cartCheckout">Thanh toán</button>' +
       "</div></div></div></div></div>";

@@ -21,9 +21,15 @@
 
   function refreshPrice() {
     var size = selectedSize();
-    $("#product-price").text(Stamv.formatVND(Stamv.priceForSize(product.price, size)));
+    $("#product-price").text(
+      Stamv.formatVND(Stamv.priceForSize(product.price, size)),
+    );
     var oldPrice = Stamv.priceForSize(product.oldPrice, size);
-    $("#product-old-price").text(oldPrice > Stamv.priceForSize(product.price, size) ? Stamv.formatVND(oldPrice) : "");
+    $("#product-old-price").text(
+      oldPrice > Stamv.priceForSize(product.price, size)
+        ? Stamv.formatVND(oldPrice)
+        : "",
+    );
   }
 
   function fromQuery() {
@@ -49,18 +55,11 @@
     $("#breadcrumb-name").text(p.name);
     $("#product-brand").text(p.brand);
     $("#product-name").text(p.name);
-    $("#product-image").attr({ src: Stamv.root + p.image, alt: (p.brand + " " + p.name).trim() });
+    $("#product-image").attr({
+      src: Stamv.root + p.image,
+      alt: (p.brand + " " + p.name).trim(),
+    });
     refreshPrice();
-
-    if (!$(".detail-calc").length) {
-      $(".purchase-buttons").after(
-        $("<p>", { class: "detail-calc" }).append(
-          $("<a>", { href: Stamv.root + "calculator.html" + (p.id ? "?id=" + encodeURIComponent(p.id) : "") }).text(
-            "Tính giá đơn hàng chi tiết →"
-          )
-        )
-      );
-    }
     $("#detail-state").empty();
     $("#product-detail").prop("hidden", false);
   }
@@ -80,7 +79,15 @@
 
     $(".add-cart").on("click", function () {
       Stamv.cart.add(product, selectedSize(), currentQty());
-      Stamv.toast("Đã thêm " + currentQty() + " × " + product.name + " (" + selectedSize() + "ml) vào giỏ hàng.");
+      Stamv.toast(
+        "Đã thêm " +
+          currentQty() +
+          " × " +
+          product.name +
+          " (" +
+          selectedSize() +
+          "ml) vào giỏ hàng.",
+      );
     });
     $(".buy-now").on("click", function () {
       Stamv.cart.add(product, selectedSize(), currentQty());
@@ -107,7 +114,12 @@
       if (legacy) {
         show(legacy);
       } else {
-        $state.append(Stamv.stateBox("error", "Chưa chọn sản phẩm. Hãy quay lại danh mục để chọn một mùi hương."));
+        $state.append(
+          Stamv.stateBox(
+            "error",
+            "Chưa chọn sản phẩm. Hãy quay lại danh mục để chọn một mùi hương.",
+          ),
+        );
       }
       return;
     }
@@ -117,14 +129,28 @@
       .done(function (products) {
         var found = Stamv.findProduct(products, id);
         if (!found) {
-          $state.empty().append(Stamv.stateBox("error", "Không tìm thấy sản phẩm này. Có thể liên kết đã cũ."));
+          $state
+            .empty()
+            .append(
+              Stamv.stateBox(
+                "error",
+                "Không tìm thấy sản phẩm này. Có thể liên kết đã cũ.",
+              ),
+            );
           return;
         }
         found.key = found.id;
         show(found);
       })
       .fail(function () {
-        $state.empty().append(Stamv.stateBox("error", "Không tải được dữ liệu sản phẩm. Vui lòng thử lại sau."));
+        $state
+          .empty()
+          .append(
+            Stamv.stateBox(
+              "error",
+              "Không tải được dữ liệu sản phẩm. Vui lòng thử lại sau.",
+            ),
+          );
       });
   }
 

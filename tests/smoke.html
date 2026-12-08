@@ -118,17 +118,6 @@
           check("Chi tiết: tương thích liên kết kiểu cũ (ten, gia...)", w.document.getElementById("product-name").textContent === "Gucci Flora EDT" && w.document.getElementById("product-price").textContent === "2.900.000đ", w.document.getElementById("product-price").textContent);
 
           /* Công cụ tính */
-          w = await open("calculator.html");
-          check("Tính giá: danh sách sản phẩm được nạp", q(w, "#calcProduct option").length > 50);
-          w.document.querySelector("#calcProduct").selectedIndex = 1;
-          setVal(w, "#calcQty", "2");
-          submit(w, "#calcForm");
-          await wait(200);
-          check("Tính giá: hiện kết quả có đơn vị đ", !w.document.querySelector("#calcOutput").hidden && w.document.querySelector("#outTotal").textContent.indexOf("đ") > -1);
-          setVal(w, "#calcQty", "0");
-          submit(w, "#calcForm");
-          await wait(200);
-          check("Tính giá: số lượng 0 -> báo lỗi cạnh trường", w.document.querySelector("#calcQty").classList.contains("is-invalid") && w.document.querySelector("#calcOutput").hidden);
 
           /* Form liên hệ */
           w = await open("lienhe.html");
