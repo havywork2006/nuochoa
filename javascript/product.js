@@ -5,11 +5,11 @@
  *   ?brand=DIOR&gender=nam&price=2-6&sort=price-asc&page=2&q=sauvage
  * Hỗ trợ liên kết cũ: ?category=nam|nu|unisex, ?cat=..., ?flash=1.
  */
-(function (window, $) {
-  "use strict";
+(function (window, $) { // khai báo vùng hoạt động riêng của các biến trong file, ko ảnh hưởng tới các file khác
+  "use strict"; //báo lỗi nếu chưa khai báo biến
 
-  var Stamv = window.Stamv;
-  var PAGE_SIZE = 20;
+  var Stamv = window.Stamv; // kho dữ liệu dùng chung
+  var PAGE_SIZE = 20; // 20 sản phẩm mỗi trang
   var FLASH_MIN_DISCOUNT = 12; // % giảm tối thiểu để xếp vào Flash Sale
 
   var PRICE_RANGES = {
@@ -20,7 +20,7 @@
     "20+": [20000000, Infinity],
   };
   var TYPES = ["nam", "nu", "unisex"];
-  var SORTERS = {
+  var SORTERS = { //Tập hợp các hàm quy tắc sắp xếp
     "default": null,
     "name-asc": function (a, b) { return a.name.localeCompare(b.name, "vi"); },
     "name-desc": function (a, b) { return b.name.localeCompare(a.name, "vi"); },
@@ -28,43 +28,43 @@
     "price-desc": function (a, b) { return b.price - a.price; },
   };
 
-  var all = [];
-  var state = { q: "", brand: [], type: [], price: [], sort: "default", page: 1, flash: false };
+  var all = []; //Mảng rỗng chờ chứa toàn bộ danh sách sản phẩm sau khi tải xong từ products.json.
+  var state = { q: "", brand: [], type: [], price: [], sort: "default", page: 1, flash: false }; // lưu bộ lọc hiện tại của khách hang
 
   /* ---------- Lọc + sắp xếp (hàm thuần, dễ kiểm thử) ---------- */
 
   function inPriceRanges(price, keys) {
-    if (!keys.length) {
-      return true;
+    if (!keys.length) { //chưa chọn bộ lọc giá
+      return true;  // hiển thị mặc định  
     }
-    for (var i = 0; i < keys.length; i++) {
-      var range = PRICE_RANGES[keys[i]];
-      if (range && price >= range[0] && price < range[1]) {
-        return true;
+    for (var i = 0; i < keys.length; i++) { //duyệt qua từng khoảng giá tăng dần
+      var range = PRICE_RANGES[keys[i]]; //tra cứu trên bảng Khoảng Giá 
+      if (range && price >= range[0] && price < range[1]) { // đưa ra khoảng giá phù hợp 
+        return true; // hiển thị sản phẩm
       }
     }
-    return false;
+    return false; //ko có khoảng nào thì ko hiển thị
   }
 
-  function applyFilters(products, s) {
-    var keyword = Stamv.normalizeText(s.q);
-    var result = $.grep(products, function (p) {
-      if (s.flash && p.discount < FLASH_MIN_DISCOUNT) {
+  function applyFilters(products, s) { //điều kiện lọc đa điều kiện, products là tất cả sản phẩm, s là điều kiện
+    var keyword = Stamv.normalizeText(s.q); //gọi hàm để chuẩn hóa chuỗi chữ: chữ thường, ko dấu, ko khoảng trắng đầu cuối -> lưu vào keyword 
+    var result = $.grep(products, function (p) { //vòng lặp duyệt hết tất cả sản phẩm thỏa mãn điều kiện -> danh sách sản phẩm là Result 
+      if (s.flash && p.discount < FLASH_MIN_DISCOUNT) { // điều kiện flash sale
         return false;
       }
-      if (keyword && Stamv.normalizeText(p.brand + " " + p.name).indexOf(keyword) === -1) {
+      if (keyword && Stamv.normalizeText(p.brand + " " + p.name).indexOf(keyword) === -1) { //nếu từ khóa nhập vào ko tồn tại 
         return false;
       }
-      if (s.brand.length && $.inArray(p.brand, s.brand) === -1) {
+      if (s.brand.length && $.inArray(p.brand, s.brand) === -1) { //lọc hãng. Nếu hãng của sản phẩm ko giống hãng người dung chọn thì xóa
         return false;
       }
-      if (s.type.length && $.inArray(p.gender, s.type) === -1) {
+      if (s.type.length && $.inArray(p.gender, s.type) === -1) { //nếu người dùng có chọn giới tính  VÀ giới tính của sản phẩm  không nằm trong danh sách giới tính đã chọn loại bỏ sản phẩm
         return false;
       }
-      return inPriceRanges(p.price, s.price);
+      return inPriceRanges(p.price, s.price); //kiểm tra giá
     });
-    var sorter = SORTERS[s.sort];
-    return sorter ? result.slice().sort(sorter) : result;
+    var sorter = SORTERS[s.sort]; // tra cứu bảng quy tắc (giá giảm, tăng, tên A-Z,...)
+    return sorter ? result.slice().sort(sorter) : result; // đưa ra bảng kết quả
   }
 
   /* ---------- Hiển thị ---------- */
