@@ -9,13 +9,13 @@
 }
 
 body.login-page {
-  min-height: 100vh;
+  min-height: 100vh; /* chiều cao tối thiểu bằng 100% màn hình */
   background: linear-gradient(135deg, #fdfbfb 0%, #f3ecec 100%);
-  display: flex;
+  display: flex; /* Sử dụng Flexbox để căn giữa nội dung */
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 20px; 
   color: #222222;
 }
 
@@ -24,7 +24,7 @@ body.login-page {
   position: absolute;
   top: 24px;
   left: 30px;
-  text-decoration: none;
+  text-decoration: none; /* Loại bỏ gạch chân */
   color: #333333;
   font-size: 14px;
   font-weight: 600;
@@ -33,7 +33,7 @@ body.login-page {
   gap: 8px;
   transition: color 0.2s ease;
 }
-
+ /* Thêm hiệu ứng hover cho nút quay lại cửa hàng */
 .login-page .back-home:hover {
   color: #ad1f2b;
 }
@@ -100,12 +100,12 @@ body.login-page {
   display: none;
 }
 
-.login-page .auth-form.active {
+.login-page .auth-form.active { /* Hiển thị form khi active */
   display: block;
   animation: fadeInAuth 0.3s ease;
 }
 
-@keyframes fadeInAuth {
+@keyframes fadeInAuth { /*hiệu ứng hiển thị form */ 
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -116,12 +116,12 @@ body.login-page {
   }
 }
 
-.login-page .form-group {
-  margin-bottom: 16px;
+.login-page .form-group { 
+  margin-bottom: 16px; /* Tạo khoảng trống bên ngoài viền của phần tử (đẩy phần tử khác ra xa). */
 }
 
 .login-page .form-group label {
-  display: block;
+  display: block; /* Hiển thị nhãn dưới dạng khối để chiếm toàn bộ chiều rộng */
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 6px;
@@ -205,7 +205,7 @@ body.login-page {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: background 0.2s ease, transform 0.15s ease; /* Thêm hiệu ứng khi nhấn nút */
 }
 
 .login-page .btn-submit:hover {
@@ -226,8 +226,8 @@ body.login-page {
 }
 
 .login-page .divider::before,
-.login-page .divider::after {
-  content: "";
+.login-page .divider::after { /* Tạo các đường ngang bên trái và bên phải của chữ "hoặc" */
+  content: ""; 
   position: absolute;
   top: 50%;
   width: 32%;
@@ -295,7 +295,7 @@ body.login-page {
   border: 1px solid #c3e6cb;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 480px) { 
   .login-page .back-home {
     position: static;
     margin-bottom: 16px;
@@ -305,12 +305,4 @@ body.login-page {
   .login-page .auth-container {
     padding: 28px 20px;
   }
-}
-/* Màu biểu tượng mạng xã hội (thay cho style nội tuyến để phù hợp CSP) */
-.login-page .icon-google {
-  color: #db4437;
-}
-
-.login-page .icon-facebook {
-  color: #1877f2;
 }
