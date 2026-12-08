@@ -816,7 +816,7 @@ button {
     color: #9CA3AF;
 }
 
-.truong-nhap textarea {
+.truong-nhap textarea {/* Chỉ cho phép người dùng kéo giãn ô nhập theo chiều dọc, tránh kéo ngang làm vỡ khung */
     resize: vertical;
 }
 
