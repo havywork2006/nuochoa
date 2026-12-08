@@ -460,7 +460,7 @@ button {
 
 /* Nội dung trả lời */
 //Hiệu ứng đóng/mở câu trả lời
-.accordion-content {
+.accordion-content {/* Khi JS thêm class 'active' lúc bấm vào câu hỏi */
     max-height: 0;
     overflow: hidden;
     opacity: 0;
