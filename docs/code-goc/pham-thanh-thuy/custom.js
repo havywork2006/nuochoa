@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {//DOM-Truy xuất to�
 
         const engravedName = engraveInput.value.trim();
 
-        textOverlay.textContent = engravedName || "your name";//Khắc tên trực tiếp
+        textOverlay.textContent = engravedName || "your name";// Toán tử OR (||): Nếu có chữ thì hiện chữ đó, nếu ô trống thì hiện chữ mặc định "your name"
 
         // Cập nhật bộ đếm ký tự
         if (engraveCounter) {
