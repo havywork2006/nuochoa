@@ -21,7 +21,7 @@
  26      $("#product-old-price").text(oldPrice > Stamv.priceForSize(product.price, size) ? Stamv.formatVND(oldPrice) : "");
  27    }
  28  
- 29    function fromQuery() {
+ 29    function fromQuery() { //đọc kiểu link cũ
  30      var name = Stamv.getParam("ten");
  31      var price = Stamv.parsePrice(Stamv.getParam("gia"));
  32      if (!name || !price) {
@@ -31,7 +31,7 @@
  36      return {
  37        id: "",
  38        key: name.toLowerCase(),
- 39        name: name.slice(0, 120),
+ 39        name: name.slice(0, 120), // cắt bớt độ dài
  40        brand: (Stamv.getParam("thuongHieu") || "").slice(0, 40),
  41        image: /^images\/[\w.-]+$/.test(image) ? image : "images/logo.jpg", // chỉ nhận ảnh nội bộ
  42        price: price,
@@ -61,7 +61,7 @@
  66    }
  67  
  68    function bindEvents() {
- 69      $("#detail-size").on("change", refreshPrice);
+ 69      $("#detail-size").on("change", refreshPrice); //tính lại giá
  70  
  71      $("#increase").on("click", function () {
  72        $("#quantity").val(Math.min(20, currentQty() + 1));
