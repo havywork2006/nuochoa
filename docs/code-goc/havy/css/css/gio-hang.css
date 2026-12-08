@@ -1,0 +1,267 @@
+/* gio-hang.css - giao diện cửa sổ giỏ hàng + thông báo (dùng chung mọi trang).
+   Màu theo bảng màu chung của website: đỏ #b51f2b, rượu vang #5c0a13, vàng #d9a441. */
+
+/* Huy hiệu số lượng cho trang chưa có sẵn kiểu (ví dụ trang chi tiết) */
+.header-actions .action-icon {
+    position: relative;
+}
+
+.header-actions .action-icon .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -3px;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: #b51f2b;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+body.gio-hang-dang-mo {
+    overflow: hidden;
+}
+
+.gio-hang-khung[hidden] {
+    display: none;
+}
+
+.gio-hang-khung {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    font-family: "Montserrat", sans-serif;
+}
+
+.gio-hang-nen {
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 23, 23, 0.55);
+}
+
+.gio-hang-hop {
+    position: relative;
+    width: min(440px, 100%);
+    max-height: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
+}
+
+.gio-hang-dau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.gio-hang-dau h2 {
+    margin: 0;
+    color: #5c0a13;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.gio-hang-dong {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #171717;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.gio-hang-dong:hover {
+    color: #ffffff;
+    background: #b51f2b;
+    border-color: #b51f2b;
+}
+
+.gio-hang-than {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 24px;
+}
+
+.gio-hang-trong {
+    padding: 40px 0;
+    text-align: center;
+    color: #666666;
+    font-size: 14px;
+}
+
+.gio-hang-dong-sp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.gio-hang-dong-sp img {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+}
+
+.gio-hang-thong-tin {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.gio-hang-thong-tin strong {
+    color: #171717;
+    font-size: 14px;
+}
+
+.gio-hang-thong-tin small {
+    color: #777777;
+}
+
+.gio-hang-gia {
+    color: #b51f2b;
+    font-weight: 700;
+}
+
+.gio-hang-so-luong {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gio-hang-so-luong button,
+.gio-hang-bo {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #171717;
+}
+
+.gio-hang-so-luong button:hover,
+.gio-hang-bo:hover {
+    color: #ffffff;
+    background: #b51f2b;
+    border-color: #b51f2b;
+}
+
+.gio-hang-so-luong span {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.gio-hang-chan {
+    padding: 18px 24px 24px;
+    border-top: 1px solid #eeeeee;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gio-hang-tong {
+    margin: 0;
+    font-size: 15px;
+}
+
+.gio-hang-tong strong {
+    color: #b51f2b;
+    font-size: 20px;
+}
+
+.gio-hang-hanh-dong {
+    display: flex;
+    gap: 10px;
+}
+
+.gio-hang-nut-phu,
+.gio-hang-nut-chinh {
+    flex: 1;
+    padding: 13px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gio-hang-nut-phu {
+    border: 1px solid #b51f2b;
+    background: #ffffff;
+    color: #b51f2b;
+}
+
+.gio-hang-nut-phu:hover {
+    color: #ffffff;
+    background: #b51f2b;
+}
+
+.gio-hang-nut-chinh {
+    border: 1px solid #b51f2b;
+    background: #b51f2b;
+    color: #ffffff;
+}
+
+.gio-hang-nut-chinh:hover {
+    background: #8f1721;
+    border-color: #8f1721;
+}
+
+/* Thông báo nhỏ ở góc màn hình */
+#gio-hang-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    max-width: 340px;
+    padding: 14px 20px;
+    color: #ffffff;
+    background: #171717;
+    border-left: 4px solid #d9a441;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+}
+
+#gio-hang-toast.hien {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+    .gio-hang-dau,
+    .gio-hang-than,
+    .gio-hang-chan {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .gio-hang-hanh-dong {
+        flex-direction: column;
+    }
+}
