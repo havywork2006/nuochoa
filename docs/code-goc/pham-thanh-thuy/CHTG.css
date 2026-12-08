@@ -36,13 +36,13 @@ button,
 input,
 select,
 textarea {
-    font-family: inherit;
+    font-family: inherit;//Bắt buộc các ô nhập liệu và nút bấm dùng chung font của trang (vì mặc định trình duyệt dùng font riêng)/
 }
 button {
-    cursor: pointer;
+    cursor: pointer;//* Đổi con trỏ chuột thành hình bàn tay khi rà vào nút */
 }
 .an {
-    display: none !important;
+    display: none !important;//Ẩn hoàn toàn khỏi giao diện; !important đảm bảo ghi đè mọi lệnh display khác */
 }
 
 /* =====================================
@@ -65,8 +65,8 @@ button {
     background:
         linear-gradient(
             to bottom,
-            rgba(66, 10, 15, 0.78),
-            rgba(66, 10, 15, 0.96)
+            rgba(66, 10, 15, 0.78),/*Phủ lớp màu đỏ đậm mờ 78% ở trên*/
+            rgba(66, 10, 15, 0.96)/*đậm dần lên 96%*/
         ),
         url("https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&q=80&w=2000");
     background-size: cover;
@@ -118,8 +118,9 @@ button {
         #8C6E19
     );
     background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;/* Tương thích trình duyệt Chrome/Safari */
+    -webkit-text-fill-color: transparent;/* Làm màu chữ gốc trong suốt để lộ lớp nền vàng bên dưới */
+}
 }
 .noi-dung-banner p {
     max-width: 850px;
@@ -260,7 +261,7 @@ button {
     min-height: 250px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between;///* Đẩy chữ sang trái, ảnh sang phải */
     gap: 30px;
     padding: 40px 50px;
     border-radius: 35px;
@@ -328,13 +329,14 @@ button {
     object-fit: cover;
     border-radius: 25px;
     border: 3px solid var(--vang-chinh);
-    transform: rotate(3deg);
+    transform: rotate(3deg);//* Xoay nghiêng bức ảnh 3 độ tạo cảm giác nghệ thuật */
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     transition: 0.4s;
 }
 
 .banner-danh-muc img:hover {
-    transform: rotate(0deg) scale(1.03);
+    transform: rotate(0deg) scale(1.03);/* Khi di chuột vào thì xoay thẳng lại và phóng to nhẹ */
+}
 }
 
 
@@ -951,26 +953,6 @@ button {
 }
 
 @media (max-width: 768px) {
-    .khung-dau-trang {
-        height: auto;
-        min-height: 80px;
-        padding: 12px 15px;
-    }
-
-    .logo-bieu-tuong {
-        width: 48px;
-        height: 48px;
-        font-size: 22px;
-    }
-
-    .logo-noi-dung span {
-        font-size: 25px;
-    }
-
-    .logo-noi-dung small {
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
 
     .menu-chinh {
         display: none;
