@@ -13,7 +13,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 20px;
+    scroll-padding-top: 20px;/* Chừa khoảng trống 20px ở mép trên khi cuộn tới mục tiêu */
 }
 
 body {
@@ -70,12 +70,12 @@ button, input, select { font: inherit; }
 .hero-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1;/* Ép khung ảnh luôn là hình vuông tỷ lệ 1:1 */
     object-fit: cover;
     border-radius: 12px;
 }
 
-/* QUY TRÌNH */
+/* QUY TRÌNH  4 bước*/
 .steps-section, .suggestions-section {
     padding: 60px 5%;
     text-align: center;
@@ -136,11 +136,11 @@ button, input, select { font: inherit; }
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 35px;
-    align-items: start;
+    align-items: start;/* Căn 2 cột bằng mép trên cùng */
 }
 
 /* =====================================================
-   LEFT PANEL
+   4. LEFT PANEL-CỘT TRÁI: BẢNG TÙY CHỌN
    ===================================================== */
 
 .builder-options {
@@ -223,7 +223,7 @@ button, input, select { font: inherit; }
 }
 
 /* =====================================================
-   ENGRAVING OPTIONS
+  5.TÙY CHỌN KHẮC TÊN LÊN CHAI- ENGRAVING OPTIONS
    ===================================================== */
 //Khắc tên lên chai (.engraving-options): Gồm ô nhập liệu có bộ đếm ký tự neo góc phải (#engrave-counter)
 .engraving-options {
@@ -361,7 +361,7 @@ button, input, select { font: inherit; }
     transition: 0.2s;
 }
 
-.color-btn.active {
+.color-btn.active {/* Tạo vòng tròn viền đôi nổi bật cho màu đang được chọn */
     outline: 2px solid #92243a;
     outline-offset: 3px;
     border-color: #fff;
@@ -369,7 +369,7 @@ button, input, select { font: inherit; }
 }
 
 /* =====================================================
-   BOTTLE SIZE
+   6. Chọn dung tích chai-BOTTLE SIZE
    ===================================================== */
 
 .bottle-size-section {
@@ -432,7 +432,7 @@ button, input, select { font: inherit; }
     font-weight: 600;
 }
 /* =====================================================
-   RIGHT PANEL - PREVIEW
+   7. CỘT PHẢI: KHUNG XEM TRƯỚC-RIGHT PANEL - PREVIEW
    ===================================================== */
 
 .builder-preview {
@@ -463,8 +463,8 @@ button, input, select { font: inherit; }
 }
 
 /* =====================================================
-   LUXURY PERFUME BOTTLE
-   GIỮ NGUYÊN THIẾT KẾ CHAI MÔ PHỎNG
+8. VẼ CHAI NƯỚC HOA 3D BẰNG THUẦN CSS-   LUXURY PERFUME BOTTLE
+
    ===================================================== */
 
 .bottle-mockup {
@@ -707,7 +707,7 @@ button, input, select { font: inherit; }
 }
 
 /* =====================================================
-   SCENT SUMMARY
+   9. BẢNG TÓM TẮT MÙI HƯƠNG & THANH MUA HÀNG-SCENT SUMMARY
    ===================================================== */
 
 .scent-summary-card {
@@ -759,7 +759,7 @@ background: #fff;
 }
 
 /* =====================================================
-   PRICE + ADD TO CART
+   10. GỢI Ý TỔ HỢP HƯƠNG & THÔNG BÁO GIỎ HÀNG-PRICE + ADD TO CART
    ===================================================== */
 
 .purchase-bottom {
