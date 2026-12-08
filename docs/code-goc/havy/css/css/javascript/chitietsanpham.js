@@ -5,16 +5,16 @@
  10    var Stamv = window.Stamv;
  11    var product = null;
  12  
- 13    function selectedSize() {
- 14      return parseInt($("#detail-size").val(), 10) || Stamv.DEFAULT_SIZE;
+ 13    function selectedSize() { //dung tích đang chọn
+ 14      return parseInt($("#detail-size").val(), 10) || Stamv.DEFAULT_SIZE; 
  15    }
  16  
- 17    function currentQty() {
+ 17    function currentQty() { // số lượng, nằm trong 1-20
  18      var qty = parseInt($("#quantity").val(), 10);
  19      return Math.min(Math.max(qty >= 1 ? qty : 1, 1), 20);
  20    }
  21  
- 22    function refreshPrice() {
+ 22    function refreshPrice() { // tính lại giá
  23      var size = selectedSize();
  24      $("#product-price").text(Stamv.formatVND(Stamv.priceForSize(product.price, size)));
  25      var oldPrice = Stamv.priceForSize(product.oldPrice, size);
