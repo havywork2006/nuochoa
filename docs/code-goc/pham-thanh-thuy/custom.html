@@ -57,7 +57,7 @@
                     <h4>Hương đầu</h4>
                     <span class="scent-note">Tươi mát, nhẹ nhàng</span>
 
-                    <select id="top-note">
+                    <select id="top-note"><!-- Menu thả xuống (Dropdown) chọn Hương đầu; id="top-note" để JS bắt sự kiện thay đổi -->
                         <option value="Táo Xanh & Bạc Hà" selected>Táo Xanh & Bạc Hà</option>
                         <option value="Cam Bergamot & Chanh">Cam Bergamot & Chanh</option>
                         <option value="Quả Mọng & Quýt">Quả Mọng & Quýt</option>
@@ -117,7 +117,7 @@
                         <input type="text"
                                id="engrave-input"
                                placeholder="Ví dụ: STAMV - Signature"
-                               maxlength="20">
+                               maxlength="20">//!-- Thuộc tính maxlength="20" khóa cứng không cho gõ quá 20 ký tự -->
 
                         <span id="engrave-counter">0/20</span>
                     </div>
@@ -252,7 +252,7 @@
                                 your name
                             </div>
 
-                            <div class="bottle-sub-type">
+                            <div class="bottle-sub-type"><!-- Thẻ này sẽ đổi chữ, đổi font và đổi màu trực tiếp khi người dùng thao tác bên cột trái -->
                                 EAU DE PARFUM
                             </div>
 </div>
@@ -401,86 +401,7 @@
     </div>
 
     <script src="custom.js"></script>// gắn thêm link js
-  <footer class="chan-trang-web">
 
-  <div class="cac-cot-chan-trang">
-
-    <!-- CỘT 1 -->
-    <div class="cot-chan-trang cot-thuong-hieu">
-      <a href="../index.html" class="logo-thuong-hieu-chan-trang">
-        <span class="chu-logo">ST<span class="chu-a-logo">A</span>MV</span>
-        <span class="logo-nuoc-hoa">PERFUME</span>
-      </a>
-
-      <p class="mo-ta-chan-trang">
-        STAMV Perfume - nơi phân luồng và khám phá các thương hiệu nước hoa nổi tiếng.
-      </p>
-
-      <div class="mang-xa-hoi">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
-      </div>
-    </div>
-
-    <!-- CỘT 2 -->
-    <div class="cot-chan-trang">
-      <h4 class="tieu-de-chan-trang">KHÁM PHÁ</h4> 
-      <ul class="danh-muc-chan-trang">
-        <li><a href="../index.html">Trang chủ</a></li> 
-        <li><a href="about.html">Giới thiệu</a></li>
-        <li><a href="products.html">Sản phẩm</a></li>
-        <li><a href="products.html">Thương hiệu</a></li>
-      </ul>
-    </div>
-
-    <!-- CỘT 3 -->
-    <div class="cot-chan-trang">
-      <h4 class="tieu-de-chan-trang">HỖ TRỢ</h4>
-      <ul class="danh-muc-chan-trang">
-        <li><a href="faq.html">Câu hỏi thường gặp</a></li>
-        <li><a href="faq.html">Chính sách giao hàng</a></li> 
-        <li><a href="faq.html">Chính sách đổi trả</a></li>
-        <li><a href="faq.html">Điều khoản sử dụng</a></li>
-      </ul>
-    </div>
-
-    <!-- CỘT 4 -->
-    <div class="cot-chan-trang">
-      <h4 class="tieu-de-chan-trang">LIÊN HỆ</h4>
-      <ul class="danh-sach-lien-he">
-        <li>
-          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
-            📍 Hà Nội, Việt Nam
-          </a>
-        </li>
-        <li>
-          <a href="tel:0123456789">
-            📞 0123 456 789
-          </a>
-        </li>
-        <li>
-          <a href="mailto:stamvperfume@gmail.com">
-            ✉ stamvperfume@gmail.com
-          </a>
-        </li>
-      </ul>
-    </div>
-
-  </div>
-
-  <div class="ban-quyen">
-    © 2026 STAMV Perfume. All Rights Reserved.
-  </div>
-
-</footer>
-
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/core.js?v=20261122"></script>
-    <script src="../assets/js/main.js?v=20261122"></script>
-    <script src="../assets/js/timkiem.js?v=20261128"></script>
-    <script src="../assets/js/cs.js?v=20261122"></script>
 
 </body>
 </html>
