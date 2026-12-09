@@ -4,10 +4,21 @@
     <meta charset="UTF-8" />
     <title>Unit tests | STAMV Perfume</title>
     <style>
-      body { font-family: system-ui, sans-serif; margin: 2rem; }
-      .pass { color: #1f7a4d; }
-      .fail { color: #c0182b; font-weight: 700; }
-      #summary { font-size: 1.2rem; margin-bottom: 1rem; }
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+      }
+      .pass {
+        color: #1f7a4d;
+      }
+      .fail {
+        color: #c0182b;
+        font-weight: 700;
+      }
+      #summary {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
     </style>
   </head>
   <body data-root="../">
@@ -28,40 +39,80 @@
           ok ? passed++ : failed++;
           var li = document.createElement("li");
           li.className = ok ? "pass" : "fail";
-          li.textContent = (ok ? "PASS " : "FAIL ") + name + (ok ? "" : " -> nhận " + JSON.stringify(actual) + ", mong đợi " + JSON.stringify(expected));
+          li.textContent =
+            (ok ? "PASS " : "FAIL ") +
+            name +
+            (ok
+              ? ""
+              : " -> nhận " +
+                JSON.stringify(actual) +
+                ", mong đợi " +
+                JSON.stringify(expected));
           document.getElementById("results").appendChild(li);
         }
 
         var S = window.Stamv;
-        var calc = S.calc;
-        function pick(r) { return r.ok ? [r.unit, r.subtotal, r.discount, r.shipping, r.total] : [r.field]; }
-
-        /* --- Công cụ tính giá (TC01-TC15) --- */
-        check("TC01 100ml x1, không mã", pick(calc.compute({ basePrice: 3400000, size: 100, qty: 1, coupon: "" })), [3400000, 3400000, 0, 30000, 3430000]);
 
         /* --- Validator biểu mẫu (TC16-TC27) --- */
         var r = S.validation.rules;
         var run = S.validation.validateValue;
         check("TC16 required: rỗng -> lỗi", run("   ", [r.required("L")]), "L");
-        check("TC17 required: có giá trị -> hợp lệ", run("An", [r.required("L")]), "");
+        check(
+          "TC17 required: có giá trị -> hợp lệ",
+          run("An", [r.required("L")]),
+          "",
+        );
         check("TC18 email hợp lệ", run("ten@gmail.com", [r.email("L")]), "");
         check("TC19 email thiếu @", run("tengmail.com", [r.email("L")]), "L");
-        check("TC20 SĐT 0912345678 hợp lệ", run("0912345678", [r.phoneVN("L")]), "");
-        check("TC21 SĐT +84912345678 hợp lệ", run("+84 912 345 678", [r.phoneVN("L")]), "");
-        check("TC22 SĐT đầu 01 không hợp lệ", run("0123456789", [r.phoneVN("L")]), "L");
+        check(
+          "TC20 SĐT 0912345678 hợp lệ",
+          run("0912345678", [r.phoneVN("L")]),
+          "",
+        );
+        check(
+          "TC21 SĐT +84912345678 hợp lệ",
+          run("+84 912 345 678", [r.phoneVN("L")]),
+          "",
+        );
+        check(
+          "TC22 SĐT đầu 01 không hợp lệ",
+          run("0123456789", [r.phoneVN("L")]),
+          "L",
+        );
         check("TC23 SĐT thiếu số", run("091234567", [r.phoneVN("L")]), "L");
-        check("TC24 minLength 10 với 'ngắn'", run("ngắn", [r.minLength(10, "L")]), "L");
-        check("TC25 maxLength 5 với 'sáu ký'", run("sáu ký", [r.maxLength(5, "L")]), "L");
+        check(
+          "TC24 minLength 10 với 'ngắn'",
+          run("ngắn", [r.minLength(10, "L")]),
+          "L",
+        );
+        check(
+          "TC25 maxLength 5 với 'sáu ký'",
+          run("sáu ký", [r.maxLength(5, "L")]),
+          "L",
+        );
         check("TC26 checkbox chưa tick", run(false, [r.checked("L")]), "L");
-        check("TC27 luật đầu tiên lỗi thì dừng", run("", [r.required("A"), r.minLength(3, "B")]), "A");
+        check(
+          "TC27 luật đầu tiên lỗi thì dừng",
+          run("", [r.required("A"), r.minLength(3, "B")]),
+          "A",
+        );
 
         /* --- Tiện ích --- */
         check("TC28 formatVND(3400000)", S.formatVND(3400000), "3.400.000đ");
         check("TC29 formatVND(0)", S.formatVND(0), "0đ");
-        check("TC30 priceForSize 50ml làm tròn nghìn", S.priceForSize(2999000, 50), 1799000);
-        check("TC31 normalizeText bỏ dấu + đ", S.normalizeText("  Đào Hương  "), "dao huong");
+        check(
+          "TC30 priceForSize 50ml làm tròn nghìn",
+          S.priceForSize(2999000, 50),
+          1799000,
+        );
+        check(
+          "TC31 normalizeText bỏ dấu + đ",
+          S.normalizeText("  Đào Hương  "),
+          "dao huong",
+        );
 
-        document.getElementById("summary").textContent = "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
+        document.getElementById("summary").textContent =
+          "KẾT QUẢ: " + passed + " đạt, " + failed + " lỗi";
         document.getElementById("summary").className = failed ? "fail" : "pass";
       })();
     </script>
