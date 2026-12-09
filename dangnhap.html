@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tài Khoản - STAMV Perfume</title>
 
-    <link rel="icon" href="images/logo.jpg" />
-    <link rel="stylesheet" href="css/dangnhap.css?v=20261126" />
+    <link rel="icon" href="images/logo.jpg" />   <link rel="stylesheet" href="css/dangnhap.css?v=20261126" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,22 +30,10 @@
       </div>
 
       <div class="auth-tabs">
-        <button
-          type="button"
-          class="tab-btn active"
-          id="tab-login"
-          role="tab"
-          aria-selected="true"
-        >
+        <button type="button" class="tab-btn active" id="tab-login" role="tab" aria-selected="true">
           Đăng nhập
         </button>
-        <button
-          type="button"
-          class="tab-btn"
-          id="tab-register"
-          role="tab"
-          aria-selected="false"
-        >
+        <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false">
           Đăng ký
         </button>
       </div>
@@ -59,12 +46,7 @@
           <label for="login-email">Email</label>
           <div class="input-wrapper">
             <i class="fa-regular fa-envelope left-icon"></i>
-            <input
-              type="email"
-              id="login-email"
-              placeholder="Nhập email của bạn"
-              required
-            />
+            <input type="email" id="login-email" placeholder="Nhập email của bạn" required />
           </div>
         </div>
 
@@ -72,23 +54,13 @@
           <label for="login-password">Mật khẩu</label>
           <div class="input-wrapper">
             <i class="fa-solid fa-lock left-icon"></i>
-            <input
-              type="password"
-              id="login-password"
-              placeholder="Nhập mật khẩu"
-              required
-            />
-            <i
-              class="fa-regular fa-eye toggle-password"
-              data-target="login-password"
-            ></i>
+            <input type="password" id="login-password" placeholder="Nhập mật khẩu" required />
+            <i class="fa-regular fa-eye toggle-password" data-target="login-password"></i>
           </div>
         </div>
 
         <div class="form-options">
-          <label
-            ><input type="checkbox" id="remember-me" /> Ghi nhớ đăng nhập</label
-          >
+          <label><input type="checkbox" id="remember-me" /> Ghi nhớ đăng nhập</label>
           <a href="#" id="quen-mat-khau">Quên mật khẩu?</a>
         </div>
 
@@ -108,60 +80,35 @@
       <!-- FORM ĐĂNG KÝ -->
       <form id="form-register" class="auth-form">
         <div class="form-group">
-          <label for="reg-name">Họ và tên</label>
-          <div class="input-wrapper">
+          <label for="reg-name">Họ và tên</label> <!-- nhập tên -->
+          <div class="input-wrapper">                                 <!-- ô nhập dữ liệu đầu vào -->
             <i class="fa-regular fa-user left-icon"></i>
-            <input
-              type="text"
-              id="reg-name"
-              placeholder="Nguyễn Văn A"
-              required
-            />
+            <input type="text" id="reg-name" placeholder="Nguyễn Văn A" required />
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group">  <!-- nhập emial -->
           <label for="reg-email">Email</label>
           <div class="input-wrapper">
             <i class="fa-regular fa-envelope left-icon"></i>
-            <input
-              type="email"
-              id="reg-email"
-              placeholder="example@gmail.com"
-              required
-            />
+            <input type="email" id="reg-email" placeholder="example@gmail.com" required />
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group"> <!-- nhập mật khẩu -->
           <label for="reg-password">Mật khẩu</label>
           <div class="input-wrapper">
             <i class="fa-solid fa-lock left-icon"></i>
-            <input
-              type="password"
-              id="reg-password"
-              placeholder="Tối thiểu 6 ký tự"
-              minlength="6"
-              required
-            />
-            <i
-              class="fa-regular fa-eye toggle-password"
-              data-target="reg-password"
-            ></i>
+            <input type="password" id="reg-password" placeholder="Tối thiểu 6 ký tự" minlength="6" required />
+            <i class="fa-regular fa-eye toggle-password" data-target="reg-password"></i>
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group"> <!-- xác nhận mật khẩu -->
           <label for="reg-confirm">Xác nhận mật khẩu</label>
           <div class="input-wrapper">
             <i class="fa-solid fa-shield-halved left-icon"></i>
-            <input
-              type="password"
-              id="reg-confirm"
-              placeholder="Nhập lại mật khẩu"
-              minlength="6"
-              required
-            />
+            <input type="password" id="reg-confirm" placeholder="Nhập lại mật khẩu" minlength="6" required />
           </div>
         </div>
 

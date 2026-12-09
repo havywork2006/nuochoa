@@ -267,113 +267,119 @@ nav .active {
     background: #f3e8e6;
 }
 
-/* FOOTER */
-footer {
-    padding: 45px 8% 0;
-    background: #211b1b;
-    color: white;
+/* =====================================================
+   4. PHẦN CHÂN TRANG (FOOTER)
+===================================================== */
+.chan-trang-web {
+  padding: 60px 20px 25px;
+  background: #171717;
+  color: #ffffff;
 }
 
-.footer-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 35px;
-    padding-bottom: 35px;
+.cac-cot-chan-trang {
+  max-width: 1280px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  align-items: flex-start;
 }
 
-.footer-logo {
-    color: white;
+.cot-chan-trang {
+  display: flex;
+  flex-direction: column;
 }
 
-.footer-logo span {
-    color: #d85a60;
+.logo-thuong-hieu-chan-trang {
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  text-decoration: none;
+  width: fit-content;
 }
 
-.footer-content p {
-    margin-top: 15px;
-    color: #c3b9b9;
-    font-size: 12px;
+.chu-logo {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
 }
 
-.footer-content h3 {
-    margin-bottom: 12px;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 13px;
+.chu-a-logo {
+  color: #A51D32;
 }
 
-.footer-content > div > a:not(.logo) {
-    display: block;
-    margin-bottom: 8px;
-    color: #c3b9b9;
-    font-size: 12px;
+.logo-nuoc-hoa {
+  color: #888888;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 4px;
 }
 
-.footer-content a:hover {
-    color: white;
+.mo-ta-chan-trang {
+  max-width: 280px;
+  margin: 0 0 18px 0;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.copyright {
-    padding: 18px 0;
-    border-top: 1px solid #493c3c;
-    color: #c3b9b9;
-    font-size: 10px;
+.mang-xa-hoi {
+  display: flex;
+  gap: 15px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .header {
-        flex-direction: column;
-        gap: 18px;
-    }
+.mang-xa-hoi a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #EEEEEE;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
 
-    nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 20px;
-    }
+.mang-xa-hoi a:hover {
+  color: #A51D32;
+  transform: translateX(4px);
+}
 
-    .hero {
-        padding: 70px 6%;
-    }
+.tieu-de-chan-trang {
+  margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
 
-    .section {
-        padding: 60px 6%;
-    }
+.danh-muc-chan-trang,
+.danh-sach-lien-he {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-    .story,
-    .notes,
-    .value-list {
-        grid-template-columns: 1fr;
-    }
+.danh-muc-chan-trang a,
+.danh-sach-lien-he a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #888888;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
 
-    .story {
-        gap: 30px;
-    }
+.danh-muc-chan-trang a:hover,
+.danh-sach-lien-he a:hover {
+  color: #A51D32;
+  transform: translateX(4px);
+}
 
-    .story-image {
-        height: 320px;
-    }
-
-    .story-text h2,
-    .values h2,
-    .fragrance h2,
-    .cta h2 {
-        font-size: 32px;
-    }
-
-    .fragrance {
-        padding: 60px 6%;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-content > div:first-child {
-        grid-column: 1 / -1;
-    }
-
-    footer {
-        padding: 40px 6% 0;
-    }
+.ban-quyen {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Sửa đường kẻ chân trang hợp màu nền tối */
+  text-align: center;
+  color: #888888;
+  font-size: 14px;
 }

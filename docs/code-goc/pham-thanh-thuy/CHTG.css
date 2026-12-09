@@ -36,139 +36,15 @@ button,
 input,
 select,
 textarea {
-    font-family: inherit;
+    font-family: inherit;//Bắt buộc các ô nhập liệu và nút bấm dùng chung font của trang (vì mặc định trình duyệt dùng font riêng)/
 }
 button {
-    cursor: pointer;
+    cursor: pointer;//* Đổi con trỏ chuột thành hình bàn tay khi rà vào nút */
 }
 .an {
-    display: none !important;
+    display: none !important;//Ẩn hoàn toàn khỏi giao diện; !important đảm bảo ghi đè mọi lệnh display khác */
 }
-/* =====================================
-   2. THANH THÔNG BÁO
-===================================== */
-.thanh-thong-bao {
-    background: linear-gradient(
-        90deg,
-        #420A0F,
-        #80151E,
-        #420A0F
-    );
-    color: var(--vang-nhat);
-    text-align: center;
-    padding: 10px 15px;
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-.thanh-thong-bao i {
-    margin-right: 8px;
-    color: var(--vang-chinh);
-}
-/* =====================================
-   3. HEADER
-===================================== */
-.dau-trang {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid #eee;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
-}
-.khung-dau-trang {
-    max-width: 1400px;
-    height: 100px;
-    margin: auto;
-    padding: 0 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-/* Logo */
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-.logo-bieu-tuong {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        var(--do-nhat),
-        var(--do-dam)
-    );
-    color: var(--vang-nhat);
-    border: 1px solid var(--vang-chinh);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    font-weight: bold;
-    box-shadow: 0 5px 15px rgba(66, 10, 15, 0.2);//bo các góc
-}
-.logo-noi-dung span {
-    display: block;
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--do-chinh);
-    line-height: 1;
-}
-//thiết kế khung logo//
-.logo-noi-dung small {
-    display: block;
-    color: var(--do-nhat);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-top: 5px;
-}
-/* Menu */
-.menu-chinh {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-.menu-chinh a {
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: #3F4655;
-    transition: 0.3s;
-}
-.menu-chinh a:hover {
-    color: var(--do-nhat);
-}
-/* Nút gọi điện */
-.nut-goi {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 15px 28px;
-    border-radius: 40px;
-    background: linear-gradient(
-        135deg,
-        var(--do-nhat),
-        var(--do-chinh)
-    );
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    box-shadow: 0 5px 15px rgba(155, 27, 40, 0.25);
-    transition: 0.3s;
-}
-.nut-goi:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(155, 27, 40, 0.35);
-}
-.nut-goi i {
-    color: var(--vang-nhat);
-}
+
 /* =====================================
    4. BANNER CHÍNH
 ===================================== */
@@ -189,8 +65,8 @@ button {
     background:
         linear-gradient(
             to bottom,
-            rgba(66, 10, 15, 0.78),
-            rgba(66, 10, 15, 0.96)
+            rgba(66, 10, 15, 0.78),/*Phủ lớp màu đỏ đậm mờ 78% ở trên*/
+            rgba(66, 10, 15, 0.96)/*đậm dần lên 96%*/
         ),
         url("https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&q=80&w=2000");
     background-size: cover;
@@ -242,8 +118,9 @@ button {
         #8C6E19
     );
     background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;/* Tương thích trình duyệt Chrome/Safari */
+    -webkit-text-fill-color: transparent;/* Làm màu chữ gốc trong suốt để lộ lớp nền vàng bên dưới */
+}
 }
 .noi-dung-banner p {
     max-width: 850px;
@@ -254,7 +131,7 @@ button {
     font-weight: 300;
 }
 /* Ô tìm kiếm */
-
+//đặt ngay tâm điểm thị giác của Banner.
 .khung-tim-kiem {
     position: relative;
     max-width: 850px;
@@ -384,7 +261,7 @@ button {
     min-height: 250px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between;///* Đẩy chữ sang trái, ảnh sang phải */
     gap: 30px;
     padding: 40px 50px;
     border-radius: 35px;
@@ -452,13 +329,14 @@ button {
     object-fit: cover;
     border-radius: 25px;
     border: 3px solid var(--vang-chinh);
-    transform: rotate(3deg);
+    transform: rotate(3deg);//* Xoay nghiêng bức ảnh 3 độ tạo cảm giác nghệ thuật */
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     transition: 0.4s;
 }
 
 .banner-danh-muc img:hover {
-    transform: rotate(0deg) scale(1.03);
+    transform: rotate(0deg) scale(1.03);/* Khi di chuột vào thì xoay thẳng lại và phóng to nhẹ */
+}
 }
 
 
@@ -581,8 +459,8 @@ button {
 }
 
 /* Nội dung trả lời */
-
-.accordion-content {
+//Hiệu ứng đóng/mở câu trả lời
+.accordion-content {/* Khi JS thêm class 'active' lúc bấm vào câu hỏi */
     max-height: 0;
     overflow: hidden;
     opacity: 0;
@@ -938,7 +816,7 @@ button {
     color: #9CA3AF;
 }
 
-.truong-nhap textarea {
+.truong-nhap textarea {/* Chỉ cho phép người dùng kéo giãn ô nhập theo chiều dọc, tránh kéo ngang làm vỡ khung */
     resize: vertical;
 }
 
@@ -1039,91 +917,6 @@ button {
 .nut-dien-thoai:hover {
     transform: scale(1.1);
 }
-
-
-/* =====================================
-   13. FOOTER
-===================================== */
-
-.chan-trang {
-    background: var(--do-dam);
-    color: #F3EAD7;
-    border-top: 1px solid rgba(212, 175, 55, 0.3);
-    padding: 55px 25px 0;
-}
-
-.noi-dung-chan-trang {
-    max-width: 1400px;
-    margin: auto;
-    padding-bottom: 45px;
-    display: grid;
-    grid-template-columns: 2fr 1.3fr 1fr;
-    gap: 50px;
-}
-
-.gioi-thieu-thuong-hieu h3 {
-    color: white;
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.gioi-thieu-thuong-hieu p {
-    max-width: 500px;
-    color: #E8D7B5;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.chan-trang h4 {
-    color: var(--vang-chinh);
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    margin-bottom: 20px;
-}
-
-.lien-he-vip p {
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-.lien-he-vip i {
-    color: var(--vang-chinh);
-    margin-right: 10px;
-}
-
-.danh-sach-mang-xa-hoi {
-    display: flex;
-    gap: 12px;
-}
-
-.danh-sach-mang-xa-hoi a {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
-    font-size: 17px;
-    transition: 0.3s;
-}
-
-.danh-sach-mang-xa-hoi a:hover {
-    background: var(--vang-chinh);
-    color: var(--do-dam);
-}
-
-.ban-quyen {
-    padding: 25px 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    text-align: center;
-    color: #B9B9B9;
-    font-size: 13px;
-}
-
-
 /* =====================================
    14. GIAO DIỆN ĐIỆN THOẠI
 ===================================== */
@@ -1160,26 +953,6 @@ button {
 }
 
 @media (max-width: 768px) {
-    .khung-dau-trang {
-        height: auto;
-        min-height: 80px;
-        padding: 12px 15px;
-    }
-
-    .logo-bieu-tuong {
-        width: 48px;
-        height: 48px;
-        font-size: 22px;
-    }
-
-    .logo-noi-dung span {
-        font-size: 25px;
-    }
-
-    .logo-noi-dung small {
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
 
     .menu-chinh {
         display: none;
@@ -1344,7 +1117,7 @@ button {
         height: 52px;
     }
 }
-
+//Đảm bảo giao diện phức tạp (nhiều lưới 2–3 cột, chữ tiêu đề 65–70px) không bị vỡ trên điện thoại.
 @media (max-width: 480px) {
     .thanh-thong-bao {
         font-size: 9px;

@@ -1043,90 +1043,122 @@ button {
     transform: scale(1.1);
 }
 
-
-/* =====================================
-   13. FOOTER
-===================================== */
-
-.chan-trang {
-    background: #420A0F;
-    color: #F3EAD7;
-    border-top: 1px solid rgba(212, 175, 55, 0.3);
-    padding: 55px 25px 0;
+/* =====================================================
+   4. PHẦN CHÂN TRANG (FOOTER)
+===================================================== */
+.chan-trang-web {
+  padding: 60px 20px 25px;
+  background: #171717;
+  color: #ffffff;
 }
 
-.noi-dung-chan-trang {
-    max-width: 1400px;
-    margin: auto;
-    padding-bottom: 45px;
-    display: grid;
-    grid-template-columns: 2fr 1.3fr 1fr;
-    gap: 50px;
+.cac-cot-chan-trang {
+  max-width: 1280px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  align-items: flex-start;
 }
 
-.gioi-thieu-thuong-hieu h3 {
-    color: white;
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    margin-bottom: 20px;
+.cot-chan-trang {
+  display: flex;
+  flex-direction: column;
 }
 
-.gioi-thieu-thuong-hieu p {
-    max-width: 500px;
-    color: #E8D7B5;
-    font-size: 15px;
-    line-height: 1.8;
+.logo-thuong-hieu-chan-trang {
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  text-decoration: none;
+  width: fit-content;
 }
 
-.chan-trang h4 {
-    color: #D4AF37;
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    margin-bottom: 20px;
+.chu-logo {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
 }
 
-.lien-he-vip p {
-    margin-bottom: 12px;
-    font-size: 14px;
+.chu-a-logo {
+  color: #A51D32;
 }
 
-.lien-he-vip i {
-    color: #D4AF37;
-    margin-right: 10px;
+.logo-nuoc-hoa {
+  color: #888888;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 4px;
 }
 
-.danh-sach-mang-xa-hoi {
-    display: flex;
-    gap: 12px;
+.mo-ta-chan-trang {
+  max-width: 280px;
+  margin: 0 0 18px 0;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.danh-sach-mang-xa-hoi a {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
-    font-size: 17px;
-    transition: 0.3s;
+.mang-xa-hoi {
+  display: flex;
+  gap: 15px;
 }
 
-.danh-sach-mang-xa-hoi a:hover {
-    background: #D4AF37;
-    color: #420A0F;
+.mang-xa-hoi a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #EEEEEE;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.mang-xa-hoi a:hover {
+  color: #A51D32;
+  transform: translateX(4px);
+}
+
+.tieu-de-chan-trang {
+  margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.danh-muc-chan-trang,
+.danh-sach-lien-he {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.danh-muc-chan-trang a,
+.danh-sach-lien-he a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #888888;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.danh-muc-chan-trang a:hover,
+.danh-sach-lien-he a:hover {
+  color: #A51D32;
+  transform: translateX(4px);
 }
 
 .ban-quyen {
-    padding: 25px 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    text-align: center;
-    color: #B9B9B9;
-    font-size: 13px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Sửa đường kẻ chân trang hợp màu nền tối */
+  text-align: center;
+  color: #888888;
+  font-size: 14px;
 }
-
-
 /* =====================================
    14. GIAO DIỆN ĐIỆN THOẠI
 ===================================== */

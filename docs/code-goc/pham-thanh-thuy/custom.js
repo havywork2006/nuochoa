@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {//DOM-Truy xuất toàn bộ ô nhập liệu, nút chọn font/màu, radio dung tích, thẻ <select> ẩn, 3 dropdown tầng hương và khung hiển thị tóm tắt.
 
     // =================================================
     // 1. KHAI BÁO CÁC PHẦN TỬ
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const engravedName = engraveInput.value.trim();
 
-        textOverlay.textContent = engravedName || "your name";
+        textOverlay.textContent = engravedName || "your name";// Toán tử OR (||): Nếu có chữ thì hiện chữ đó, nếu ô trống thì hiện chữ mặc định "your name"
 
         // Cập nhật bộ đếm ký tự
         if (engraveCounter) {
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
 btn.classList.remove("active");
                 });
 
-                this.classList.add("active");
+                this.classList.add("active");//Đổi Font chữ khắc
 
                 const selectedColor = this.getAttribute("data-color");
 
@@ -209,7 +209,7 @@ btn.classList.remove("active");
     // 7. ĐỒNG BỘ TẦNG HƯƠNG VỚI BẢNG CHI TIẾT
     // =================================================
 
-    function updateSummary() {
+    function updateSummary() {//Đồng bộ tầng hương
 
         if (summaryTop && topNoteSelect) {
             summaryTop.textContent = topNoteSelect.value;
@@ -253,7 +253,7 @@ summaryMiddle.textContent = middleNoteSelect.value;
 
         if (!arrowBtn) return;
 
-        arrowBtn.addEventListener("click", function (e) {
+        arrowBtn.addEventListener("click", function (e) {//Áp dụng công thức gợi ý
 
             e.preventDefault();
             e.stopPropagation();

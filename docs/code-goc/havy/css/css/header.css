@@ -2,10 +2,10 @@
    RESET
 ===================================================== */
 
-* {
+* { // chọn toàn cục
   margin: 0; /* Xóa khoảng cách mặc định của các phần tử */
   padding: 0; /* Xóa khoảng cách mặc định của các phần tử */
-  box-sizing: border-box; /* Đặt box-sizing để tính toán kích thước phần tử bao gồm padding và border */
+  box-sizing: border-box; /* Đặt box-sizing để tính toán kích thước phần tử bao gồm padding và border */ 
 }
 
 html {
@@ -19,7 +19,7 @@ body {
 }
 
 a {
-  text-decoration: none;
+  text-decoration: none; // liên kết html hay có gạch chân, làm như thế này sẽ kh định dạng nauawx //
   color: inherit;
 }
 
@@ -30,14 +30,14 @@ img {
 
 button {
   font-family: inherit;
-  cursor: pointer;
+  cursor: pointer; // đưa chuột vào sẽ trở thành bàn tay
 }
 .top-bar {
   height: 50px;
   background-color: black;
   color: white;
-  display: flex;
-  align-items: center;
+  display: flex; // mặc định xếp theo chiều ngang 
+  align-items: center; // căn giữa nằm theo chiều dọc //
   overflow: hidden;
 }
 .top-bar-content {
